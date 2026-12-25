@@ -1,3 +1,12 @@
+---
+title: Architecture
+note_type: design
+status: active
+created: 2026-12-24
+updated: 2026-12-24
+tags:
+  - development
+---
 # Architecture
 
 One Python process on this Mac serves the interface and a JSON API at `127.0.0.1:8765`. Nothing is reachable from the network.
@@ -10,10 +19,17 @@ One Python process on this Mac serves the interface and a JSON API at `127.0.0.1
 | Storage guard | `backend/app/storage.py` | Blocks downloads that would fill the disk |
 | Logs | `backend/app/logs.py` | JSON, redacted, about 8 MB at most |
 | Market hours | `backend/app/market_hours.py` | Scheduled NYSE sessions |
+| Downloads | `backend/app/ingest/client.py` | The only way out to the internet: allowed hosts, speed limits, retries |
+| Sources | `ingest/sec.py`, `ingest/alpaca.py` | Turn each source's answer into rows |
+| Statements | `backend/app/fundamentals/` | Tags to statement lines, years and quarters |
+| Prices | `backend/app/prices.py` | Adjusts for splits and dividends when asked |
+| Keys | `backend/app/keychain.py` | Reads and writes the macOS Keychain |
 
-**Planned modules:** `ingest/` (M2), `fundamentals/` and `valuation/` (M3), `portfolio/` (M4), `discovery/` (M5), `options/` (M6), `macro/` (M7), `research/` and `evals/` (M8).
+**Planned modules:** `valuation/` (M3), `vault/` for Obsidian and `explain/` for help text (M3B; `explain/` starts in M3), `portfolio/` (M4), `discovery/` (M5), `options/` (M6), `macro/`, `briefs/` and `scheduler/` (M7), `research/` and `evals/` (M8).
 
 ## Data rules
+- Statements are worked out from `facts` on request, never stored, so a mapping fix corrects every year at once.
+- `fetches` records when each address was last read. Data under 6 hours old (24 for the ticker list) is not downloaded again.
 - Company identity is an internal ID. Tickers are dated because they get reused.
 - `facts` holds every reported version. Join `filings.filed_on` to ask what was known on a date.
 - `prices_daily` holds prices as traded; adjusted prices are calculated from `corporate_actions`.
@@ -21,11 +37,25 @@ One Python process on this Mac serves the interface and a JSON API at `127.0.0.1
 - Theses, predictions and outcomes cannot be updated or deleted; the database refuses.
 - Real and hypothetical portfolios cannot be converted into each other.
 
+## Obsidian
+```mermaid
+flowchart LR
+  DB[("Database")] --> Events["What changed?"]
+  Events --> Filter["Worth keeping?"]
+  Filter --> Template["Note template"]
+  Template --> Writer["Safe writer"]
+  Writer --> Vault["Obsidian vault"]
+  Vault -->|"conflicts, moved notes"| Writer
+```
+Planned from M3B. Numbers flow only from the database to notes. Rules are in [Obsidian](OBSIDIAN.md). The writer is the only code allowed to touch the vault.
+
 ## Security
 - Only local host names are accepted, which stops DNS-rebinding attacks.
 - Changes need a matching `Origin`, so other websites cannot make them.
 - Pages may load only Almanac's own scripts, styles and fonts.
 - Data files are readable only by this macOS user. FileVault encrypts the disk.
+- Redirects are refused, so the contact email reaches only sec.gov and keys reach only data.alpaca.markets.
+- Keys are kept in the Keychain. No route returns them.
 - There is no login: anyone using this unlocked Mac account can open the app.
 
 ## External drive (M9)

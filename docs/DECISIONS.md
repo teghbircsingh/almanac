@@ -1,6 +1,15 @@
+---
+title: Decisions
+note_type: decisions
+status: active
+created: 2026-12-24
+updated: 2026-12-24
+tags:
+  - development
+---
 # Decisions
 
-All dated 2026-12-24.
+## Foundation (2026-12-24)
 
 1. **SQLite alone for now.** One file, easy to back up. DuckDB waits for large archives.
 2. **Official macro publishers, not FRED.** FRED's terms forbid caching.
@@ -11,3 +20,49 @@ All dated 2026-12-24.
 7. **NYSE hours from rules, tested on published dates.** No network needed.
 8. **"Almanac" is a working name.** Trademark not checked; change before sharing publicly.
 9. **Data lives in `data/` inside the project,** ignored by Git. Override with `ALMANAC_DATA_DIR`.
+
+## 10. Obsidian is a view of the data, not a second database (2026-12-24)
+**Problem:** two places that can both change a number will eventually disagree.
+**Chosen:** numbers flow one way, from database to notes. Personal writing belongs to Obsidian and is never changed.
+**Alternatives:** full two-way sync (conflicts, and edited history); Obsidian as the only store (no safe calculations).
+**Good:** simple, and history stays trustworthy. **Bad:** correcting a figure must be done in Almanac.
+**Later:** Almanac could read personal notes for search, if the user asks.
+
+## 11. A separate vault on this Mac (2026-12-24)
+**Problem:** two of the user's existing vaults are in iCloud Drive, so notes there leave the Mac.
+**Chosen:** recommend a new local vault; amounts are excluded until the user opts in.
+**Alternatives:** a folder in an existing vault, still allowed with a warning.
+**Good:** private, and no risk to existing notes. **Bad:** notes will not appear on a phone.
+
+## 12. Status is a property, not a folder (2026-12-24)
+**Problem:** moving a thesis from Active to Archived would move its file.
+**Chosen:** ten folders, with stage stored in the note's `status`.
+**Alternatives:** the requested tree of 17 folders and about 100 subfolders.
+**Good:** steady links and easy searching. **Bad:** browsing by stage uses a list note rather than a folder.
+
+## 13. Obsidian foundation as M3B (2026-12-24)
+**Problem:** notes need real company data, but bolting sync on at the end would mean reworking each feature.
+**Chosen:** build it right after the first useful version; each later milestone adds its own notes.
+**Alternatives:** build now (nothing to write about); build last (heavy rework).
+**Good:** milestone numbers stay the same. **Bad:** the portfolio milestone comes slightly later.
+
+## 14. Project docs are the original; the vault gets a copy (2026-12-24)
+**Problem:** Git and Obsidian both want to hold the docs.
+**Chosen:** edit in `docs/`, which already opens in Obsidian; mirror to the vault from M3B.
+**Good:** docs change together with code. **Bad:** edits made in the mirrored copy will be flagged, not merged.
+
+## 15. Statements are calculated on request, not stored (2026-12-24)
+**Problem:** mapping company tags to standard lines will need fixing as new companies appear.
+**Chosen:** store only what was reported, and work out statements each time (a few hundredths of a second).
+**Alternatives:** store finished statements (faster, but every fix needs a rebuild and old errors linger).
+**Good:** one fix corrects all years. **Bad:** screening thousands of companies in M5 may need a saved summary.
+
+## 16. Unavailable rather than nearly right (2026-12-24)
+**Problem:** a tag can cover only part of a line, such as McDonald's quarterly "cost of revenue".
+**Chosen:** leave the line empty unless the figure is the whole line.
+**Good:** no quietly wrong margins. **Bad:** more gaps, which M3 must explain on the page.
+
+## 17. The Mac's own Keychain tool for keys (2026-12-24)
+**Problem:** price keys must not sit in the database, backups or logs.
+**Chosen:** the built-in `security` command, with the key sent through standard input.
+**Good:** nothing extra to install. **Bad:** other programs run by this user could also ask the Keychain for it.

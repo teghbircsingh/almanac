@@ -1,0 +1,80 @@
+---
+title: How Almanac works
+note_type: explanation
+status: active
+created: 2026-12-24
+updated: 2026-12-24
+tags:
+  - development
+---
+# How Almanac works
+
+**In one sentence:** a small program on your Mac answers questions from a web page, and keeps everything it knows in one file.
+
+```mermaid
+flowchart LR
+  You --> Browser["Interface<br/>React, in your browser"]
+  Browser -->|asks| API["API<br/>Python, on your Mac"]
+  API -->|answers| Browser
+  API <--> DB[("Database<br/>one SQLite file")]
+  DB --> Backups
+  SEC["SEC filings"] --> API
+  Prices["Prices from Alpaca"] --> API
+  Sources["Macro<br/>planned"] -.-> API
+  API -.->|planned| Vault["Obsidian notes"]
+```
+
+Solid lines work today. Dotted lines are planned.
+
+## What happens when you open Home
+1. `start.command` starts a Python program.
+2. Your browser loads the page from it.
+3. The page asks `/api/market`, `/api/settings` and `/api/status`.
+4. Python works out the market schedule, reads the database and replies.
+5. The page turns the replies into words.
+
+## The ideas behind it
+**Frontend and backend.** The frontend is what you see (`frontend/src`). The backend does the work (`backend/app`). Like a restaurant: dining room and kitchen. Keeping financial math in the kitchen means every page gets the same answer.
+
+**API.** The menu of requests the frontend may make. `GET /api/status` means "tell me how things are". You can see one yourself: open http://127.0.0.1:8765/api/market while Almanac runs.
+
+**`127.0.0.1`.** An address that always means "this same computer". Other devices cannot reach it, which is what keeps Almanac private.
+
+**Database and SQLite.** A database stores facts in tables with rules. SQLite keeps it all in one file, `data/almanac.db`. We chose it because it needs no setup and is easy to back up. The rules matter: ours refuses to edit an old prediction, even if the code asks.
+
+**Migration.** A numbered set of instructions that upgrades the database, such as `0001_foundation.sql`. Once used, it is never edited, so every copy upgrades the same way.
+
+**React and TypeScript.** React builds the page from reusable parts, such as `Card`. TypeScript is JavaScript that checks for mistakes, like using text where a number belongs, before the app runs.
+
+**Tests.** Small programs that check the real one. For example:
+
+```python
+assert _easter(2027) - timedelta(days=2) == date(2027, 3, 26)  # Good Friday
+```
+
+Passing tests prove only what they check. The first restore bug passed every test and was found by using the app.
+
+**Version control (Git).** Saved snapshots of the code. `m1` is the first. It does not include your `data/` folder; backups cover that.
+
+**Data pipeline.** The steps from a source to something usable: download, check, store, then calculate. Each step refuses bad input, so a broken download changes nothing. Ours starts in `backend/app/ingest`.
+
+**Rate limit.** How often a source lets you ask. The SEC allows 10 requests a second; we send at most 5. If a source says "too many requests", we wait as long as it asks, up to a minute.
+
+**Cache.** Keeping an answer so you need not ask again. After a download, Almanac uses its saved copy for 6 hours.
+
+**API key.** A password for programs. Alpaca's two keys prove a request is yours. They live in the macOS Keychain, the same place Safari keeps passwords.
+
+**XBRL tag.** A label companies must attach to each number they file, such as `NetIncomeLoss`. Labels let a program read a report, but companies choose different ones, so we keep a list of which labels mean the same thing.
+
+**Restatement.** When a company later changes a number it already reported. Almanac keeps both, because an investor at the time saw only the first. Apple's 2018 earnings per share were reported as $11.91, and later as $2.98 after a 4-for-1 split.
+
+**Adjusted price.** After a 4-for-1 split a $500 share becomes four $125 shares. Nobody lost money, so older prices are divided by four to make a fair chart.
+
+**Environment variable.** A setting passed to a program from outside. `ALMANAC_PORT=8766` runs Almanac at a different address without changing code.
+
+## If something looks wrong
+1. Is the Terminal window still open?
+2. Does http://127.0.0.1:8765/api/health answer? If yes, the backend is fine.
+3. Read the last lines of `data/logs/almanac.log`.
+
+**Related:** [Architecture](ARCHITECTURE.md) · [Setup](SETUP.md) · [Decisions](DECISIONS.md)

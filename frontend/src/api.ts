@@ -16,6 +16,7 @@ export type Source = {
   license: string;
   status: "planned" | "active" | "disabled";
   last_success_at: string | null;
+  last_error: string | null;
 };
 export type Status = {
   version: string;
@@ -29,6 +30,14 @@ export type Status = {
   last_backup_at: string | null;
   backup_count: number;
   sources: Source[];
+};
+export type Company = {
+  id: number;
+  name: string;
+  ticker: string | null;
+  facts_updated_at: string | null;
+  last_price_on: string | null;
+  fact_count: number;
 };
 export type Settings = { display_name: string; sec_contact_email: string };
 

@@ -27,6 +27,10 @@ const responses: Record<string, unknown> = {
     sources: [],
   },
 };
+responses["/api/companies"] = [
+  { id: 1, name: "Example Co", ticker: "EXM", facts_updated_at: null, last_price_on: "2026-12-23", fact_count: 1234 },
+];
+responses["/api/keys/alpaca"] = { saved: false };
 const calls: [string, RequestInit | undefined][] = [];
 let offline = false;
 let rejectSave = false;
@@ -109,6 +113,32 @@ test("settings save, and show the server's reason when rejected", async () => {
   rejectSave = true;
   await userEvent.click(screen.getByRole("button", { name: "Save" }));
   await screen.findByText("Enter a valid email");
+});
+
+test("company data shows its size, price date and any missing prices", async () => {
+  open("/settings");
+  await screen.findByText(/End-of-day prices to Dec 23, 2026/);
+  await screen.findByText("1,234");
+  await userEvent.type(screen.getByLabelText("Ticker"), "exm");
+  await userEvent.click(screen.getByRole("button", { name: "Download" }));
+  await screen.findByText(/financials are up to date/);
+  const post = calls.find(([url, init]) => url === "/api/companies" && init?.method === "POST")!;
+  expect(JSON.parse(String(post[1]!.body))).toEqual({ ticker: "exm" });
+});
+
+test("price keys are hidden while typing, sent once, then cleared", async () => {
+  open("/settings");
+  const secret = (await screen.findByLabelText("Secret key")) as HTMLInputElement;
+  expect(secret.type).toBe("password");
+  await userEvent.type(screen.getByLabelText("Key ID"), "TESTKEY");
+  await userEvent.type(secret, "testsecret");
+  rejectSave = true;
+  await userEvent.click(screen.getByRole("button", { name: "Test and save" }));
+  await screen.findByText("Enter a valid email");
+  rejectSave = false;
+  await userEvent.click(screen.getByRole("button", { name: "Test and save" }));
+  await screen.findByText("Keys tested and saved in your Keychain.");
+  expect(document.body.innerHTML).not.toContain("testsecret");
 });
 
 test("direction never relies on colour", () => {

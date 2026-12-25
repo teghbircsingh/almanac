@@ -1,11 +1,9 @@
 import { type FormEvent, useState } from "react";
 import { Link } from "react-router";
 import { request, type Settings as Saved, type Status, useApi } from "../api";
+import { Companies, field, PriceKeys } from "../components/data";
 import { Badge, Button, Card, Loading, Page, Problem } from "../components/ui";
 import { dateTime, gigabytes } from "../format";
-
-const field =
-  "mt-1 block min-h-11 w-full rounded-xl border border-control bg-card px-4 text-ink";
 
 function Profile({ saved, onSaved }: { saved: Saved; onSaved: (s: Saved) => void }) {
   const [form, setForm] = useState(saved);
@@ -53,7 +51,7 @@ function Profile({ saved, onSaved }: { saved: Saved; onSaved: (s: Saved) => void
           />
         </label>
         <p id="email-help" className="mt-2 text-sm text-muted">
-          Stored on this Mac and sent only to sec.gov, starting in milestone 2.
+          Stored on this Mac and sent only to sec.gov, whose rules ask who is downloading.
         </p>
       </div>
       <div className="flex items-center gap-4">
@@ -96,6 +94,9 @@ export function Settings() {
             <Loading label="Loading settings…" />
           )}
         </Card>
+
+        <Companies onChanged={status.reload} />
+        <PriceKeys onChanged={status.reload} />
 
         {status.error && !status.data && (
           <Problem message={status.error} onRetry={status.reload} />
@@ -143,6 +144,14 @@ export function Settings() {
                       <p className="text-muted">
                         {source.data_types}. {source.limitations}
                       </p>
+                      {source.last_success_at && (
+                        <p className="text-sm text-muted">
+                          Last download {dateTime(source.last_success_at)}
+                        </p>
+                      )}
+                      {source.last_error && (
+                        <p className="text-sm text-negative">Last problem: {source.last_error}</p>
+                      )}
                     </div>
                     <Badge tone={source.status === "active" ? "good" : "neutral"}>
                       {source.status === "active"

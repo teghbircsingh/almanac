@@ -4,16 +4,20 @@ import re
 import sqlite3
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
+from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import __version__, db, storage
+from . import __version__, db, keychain, storage
 from .config import Config, load_config
+from .fundamentals.statements import statements
+from .ingest import alpaca, sec
+from .ingest.client import NoDataError, SourceError
 from .logs import setup_logging
 from .market_hours import market_status
 
@@ -49,6 +53,30 @@ class SettingsUpdate(BaseModel):
         if value and not re.fullmatch(r"[\w.+-]+@[\w-]+(\.[\w-]+)+", value, re.ASCII):
             raise ValueError("Enter a valid email address, or leave it empty.")
         return value
+
+
+class AlpacaKeys(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True, hide_input_in_errors=True)
+
+    key_id: SecretStr = Field(max_length=200)
+    secret: SecretStr = Field(max_length=200)
+
+
+class CompanyRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    ticker: str = Field(min_length=1, max_length=10)
+
+
+COMPANIES = """
+SELECT companies.id, companies.name, industry, cik, facts_updated_at,
+    (SELECT ticker FROM ticker_history JOIN securities ON securities.id = security_id
+     WHERE company_id = companies.id AND valid_to IS NULL ORDER BY security_id LIMIT 1) AS ticker,
+    (SELECT max(day) FROM prices_daily JOIN securities ON securities.id = security_id
+     WHERE company_id = companies.id) AS last_price_on,
+    (SELECT count(*) FROM facts WHERE company_id = companies.id) AS fact_count
+FROM companies
+"""
 
 
 def read_settings(conn: sqlite3.Connection) -> dict[str, str]:
@@ -103,6 +131,18 @@ def create_app(config: Config | None = None) -> FastAPI:
             {"detail": "Almanac could not read its database. Your backups are not affected."}, 503
         )
 
+    @app.exception_handler(SourceError)
+    async def source_problem(_: Request, error: SourceError) -> JSONResponse:
+        return JSONResponse({"detail": str(error)}, 404 if isinstance(error, NoDataError) else 502)
+
+    @app.exception_handler(storage.StorageLimitError)
+    async def storage_problem(_: Request, error: storage.StorageLimitError) -> JSONResponse:
+        return JSONResponse({"detail": str(error)}, 507)
+
+    @app.exception_handler(keychain.KeychainError)
+    async def keychain_problem(_: Request, error: keychain.KeychainError) -> JSONResponse:
+        return JSONResponse({"detail": str(error)}, 400)
+
     @app.get("/api/health")
     def health() -> dict:
         return {"app": "almanac", "version": __version__}
@@ -146,6 +186,62 @@ def create_app(config: Config | None = None) -> FastAPI:
                     (key, value),
                 )
             return read_settings(conn)
+
+    # Keys go in, but no route ever sends one back.
+    @app.get("/api/keys/alpaca")
+    def alpaca_keys() -> dict:
+        return {"saved": alpaca.has_keys()}
+
+    @app.put("/api/keys/alpaca")
+    def save_alpaca_keys(keys: AlpacaKeys) -> dict:
+        previous = {name: keychain.read(name) for name in (alpaca.KEY_ID, alpaca.SECRET)}
+        try:
+            keychain.save(alpaca.KEY_ID, keys.key_id.get_secret_value())
+            keychain.save(alpaca.SECRET, keys.secret.get_secret_value())
+            alpaca.check_keys(config)
+        except Exception:
+            # Keep whatever worked before, rather than a pair that was refused.
+            for name, value in previous.items():
+                keychain.save(name, value) if value else keychain.delete(name)
+            raise
+        return {"saved": True}
+
+    @app.delete("/api/keys/alpaca")
+    def delete_alpaca_keys() -> dict:
+        keychain.delete(alpaca.KEY_ID)
+        keychain.delete(alpaca.SECRET)
+        with db.session(config.db_path) as conn:
+            conn.execute("UPDATE sources SET status = 'planned' WHERE id = 'alpaca'")
+        return {"saved": False}
+
+    @app.get("/api/companies")
+    def companies() -> list[dict]:
+        with db.session(config.db_path) as conn:
+            return [dict(row) for row in conn.execute(f"{COMPANIES} ORDER BY companies.name")]
+
+    @app.post("/api/companies")
+    def load_company(wanted: CompanyRequest) -> dict:
+        """Financials first. A price problem is reported, but does not undo them."""
+        company_id = sec.load_company(config, wanted.ticker)
+        price_problem = None
+        try:
+            alpaca.load_prices(config, company_id)
+        except (SourceError, storage.StorageLimitError, keychain.KeychainError) as error:
+            price_problem = str(error)
+        with db.session(config.db_path) as conn:
+            row = conn.execute(f"{COMPANIES} WHERE companies.id = ?", (company_id,)).fetchone()
+        return {**dict(row), "price_problem": price_problem}
+
+    @app.get("/api/companies/{company_id}/statements")
+    def company_statements(
+        company_id: int,
+        period: Literal["annual", "quarterly"] = "annual",
+        as_of: date | None = None,
+    ) -> dict:
+        with db.session(config.db_path) as conn:
+            if not conn.execute("SELECT 1 FROM companies WHERE id = ?", (company_id,)).fetchone():
+                raise HTTPException(404, "That company has not been loaded.")
+            return statements(conn, company_id, period, as_of.isoformat() if as_of else None)
 
     @app.post("/api/backups", status_code=201)
     def create_backup() -> dict:

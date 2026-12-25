@@ -1,3 +1,12 @@
+---
+title: AI evaluations
+note_type: design
+status: planned
+created: 2026-12-24
+updated: 2026-12-24
+tags:
+  - development
+---
 # AI evaluations
 
 No AI feature exists yet, so there are no results. Planned for M8.

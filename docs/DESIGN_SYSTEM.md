@@ -1,3 +1,12 @@
+---
+title: Design system
+note_type: design
+status: active
+created: 2026-12-24
+updated: 2026-12-24
+tags:
+  - development
+---
 # Design system
 
 **Idea:** a calm morning research journal. See it live at `/design`. Colors live in `frontend/src/styles.css`; shared parts in `components/ui.tsx`.

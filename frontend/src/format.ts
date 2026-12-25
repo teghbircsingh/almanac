@@ -24,6 +24,14 @@ export function dateTime(iso: string): string {
   });
 }
 
+/** A date with no time, such as a trading day. Never shifted by the time zone. */
+export function calendarDate(day: string): string {
+  return new Date(`${day}T00:00:00Z`).toLocaleDateString("en-US", {
+    timeZone: "UTC",
+    dateStyle: "medium",
+  });
+}
+
 export function marketSentence(
   market: { is_open: boolean; changes_at: string; early_close: boolean; holiday: string | null },
   now: Date,

@@ -2,10 +2,10 @@ import { Check, Circle } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { type Market, type Settings, type Status, useApi } from "../api";
-import { Badge, Card, Loading, Page, Problem } from "../components/ui";
+import { Card, Loading, Page, Problem } from "../components/ui";
 import { dateTime, gigabytes, greeting, longDate, marketSentence } from "../format";
 
-function Step(props: { done: boolean; title: string; detail: string; later?: string }) {
+function Step(props: { done: boolean; title: string; detail: string }) {
   const Icon = props.done ? Check : Circle;
   return (
     <li className="flex gap-4 py-4">
@@ -19,11 +19,6 @@ function Step(props: { done: boolean; title: string; detail: string; later?: str
         <span className="sr-only">{props.done ? " (done)" : " (not done)"}</span>
         <p className="text-muted">{props.detail}</p>
       </div>
-      {props.later && (
-        <div>
-          <Badge>{props.later}</Badge>
-        </div>
-      )}
     </li>
   );
 }
@@ -80,10 +75,13 @@ export function Home() {
                   detail="The SEC asks for one before it shares filings. It goes nowhere else."
                 />
                 <Step
-                  done={false}
-                  title="Connect company financials and prices"
-                  detail="Search for a company and read its real numbers."
-                  later="Milestone 2"
+                  done={
+                    !!status.data?.sources.some(
+                      (s) => s.id === "sec-edgar" && s.status === "active",
+                    )
+                  }
+                  title="Download your first company"
+                  detail="Its reported financials, from Settings. Pages to read them come next."
                 />
               </ul>
               <Link

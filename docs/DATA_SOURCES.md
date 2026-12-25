@@ -1,11 +1,20 @@
+---
+title: Data sources
+note_type: reference
+status: active
+created: 2026-12-24
+updated: 2026-12-24
+tags:
+  - development
+---
 # Data sources
 
-The live registry is the `sources` table, shown in Settings. **No source is connected yet.** Findings below are from 2026-12-24.
+The live registry is the `sources` table, shown in Settings. **SEC EDGAR and Alpaca are connected.** Findings below are from 2026-12-24.
 
 | Source | Use | Checked | Limits and notes |
 |---|---|---|---|
-| SEC EDGAR | Filings, financials | `data.sec.gov` tested | 10 requests/s. `www.sec.gov` returned 403 without a contact email in the User-Agent |
-| Alpaca free | Prices since 2016, options | Docs read | 200 calls/min; latest 15 min excluded; options quotes modified, history from Feb 2024. Account needed |
+| SEC EDGAR | Filings, financials | In use | 10 requests/s; we use 5. `data.sec.gov` answers without an email; `www.sec.gov` (ticker list, documents) returns 403 without one |
+| Alpaca free | Prices since 2016, options | Docs read | 200 calls/min; latest 15 min excluded; options quotes modified, history from Feb 2024. In use with paper-account keys, at half the limit |
 | Tiingo free | Longer price history | Pricing page read | 500 symbols/month, 50/hour, 1,000/day, 1 GB/month; personal use only |
 | US Treasury | Yields | Tested | Daily |
 | BLS | Inflation, jobs | Tested without a key | 25 queries/day, or 500 with free registration |
@@ -20,5 +29,13 @@ The live registry is the `sources` table, shown in Settings. **No source is conn
 - **GDELT:** returned 429 (too many requests) on our first call. Backup only.
 - **No verified free source:** call transcripts, analyst estimates, real options quotes, web traffic, app rankings.
 
+## What the SEC data leaves out
+- Figures split by share class or business segment.
+- How precisely a number was rounded, so a later "57.0 billion" can look like a change from 57.048 billion.
+- Some recent foreign reports. TSMC's 2025 report has about 3,350 tagged figures; the service returns 2.
+- Tickers from the past. We record each ticker from the day we first see it.
+
 ## Sizes measured
+Twelve companies (295,000 facts) took 13 MB in the real database, about 1 MB each.
+
 Apple's company facts: 3.9 MB raw, 0.28 MB on the wire. Apple plus JPMorgan (76,000 facts) took 3.1 MB in a compact SQLite test table; the real schema has not been measured.
