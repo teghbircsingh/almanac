@@ -1,0 +1,24 @@
+# Data sources
+
+The live registry is the `sources` table, shown in Settings. **No source is connected yet.** Findings below are from 2026-12-24.
+
+| Source | Use | Checked | Limits and notes |
+|---|---|---|---|
+| SEC EDGAR | Filings, financials | `data.sec.gov` tested | 10 requests/s. `www.sec.gov` returned 403 without a contact email in the User-Agent |
+| Alpaca free | Prices since 2016, options | Docs read | 200 calls/min; latest 15 min excluded; options quotes modified, history from Feb 2024. Account needed |
+| Tiingo free | Longer price history | Pricing page read | 500 symbols/month, 50/hour, 1,000/day, 1 GB/month; personal use only |
+| US Treasury | Yields | Tested | Daily |
+| BLS | Inflation, jobs | Tested without a key | 25 queries/day, or 500 with free registration |
+| New York Fed | Overnight rates | Tested | Terms to confirm |
+| Cboe | VIX history | Tested | Terms to confirm |
+| BEA | GDP, PCE | Not tested | Free key needed |
+| USAspending, Federal Register, GitHub | Alternative data | Reachable | M5 |
+| NYSE calendar | Market hours | 2026-2028 dates match our rules | Taken from a search summary of NYSE's page |
+
+## Rejected or limited
+- **FRED:** legal terms forbid storing or caching through the API, and use in developing AI. https://fred.stlouisfed.org/legal/
+- **GDELT:** returned 429 (too many requests) on our first call. Backup only.
+- **No verified free source:** call transcripts, analyst estimates, real options quotes, web traffic, app rankings.
+
+## Sizes measured
+Apple's company facts: 3.9 MB raw, 0.28 MB on the wire. Apple plus JPMorgan (76,000 facts) took 3.1 MB in a compact SQLite test table; the real schema has not been measured.

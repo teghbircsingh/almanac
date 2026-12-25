@@ -1,0 +1,63 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/newsreader";
+
+/* Contrast of these colours is checked by src/tokens.test.ts. */
+@theme {
+  --color-*: initial;
+  --color-cream: #f8f6f0;
+  --color-ivory: #f1eee6;
+  --color-card: #fffdf8;
+  --color-ink: #202923;
+  --color-muted: #5a665d;
+  --color-accent: #426b54;
+  --color-accent-deep: #345643;
+  --color-positive: #2f6e4e;
+  --color-negative: #a34a39;
+  --color-gold: #7d6536;
+  --color-gold-soft: #b69a62;
+  --color-line: #e5e0d5;
+  --color-control: #83897f;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-serif: "Newsreader Variable", Georgia, serif;
+  --radius-card: 16px;
+}
+
+@layer base {
+  body {
+    @apply bg-cream text-ink font-sans text-[15px] leading-relaxed antialiased;
+  }
+  h1,
+  h2 {
+    @apply font-serif font-medium tracking-tight text-balance;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  h1:focus {
+    outline: none;
+  }
+}
+
+@layer utilities {
+  .figures {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter {
+    animation: rise 240ms ease-out;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+}

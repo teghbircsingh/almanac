@@ -1,0 +1,21 @@
+# Design system
+
+**Idea:** a calm morning research journal. See it live at `/design`. Colors live in `frontend/src/styles.css`; shared parts in `components/ui.tsx`.
+
+| Token | Hex | Use |
+|---|---|---|
+| cream / ivory / card | `#F8F6F0` `#F1EEE6` `#FFFDF8` | Page / navigation / surfaces |
+| ink / muted | `#202923` `#5A665D` | Main / supporting text |
+| accent | `#426B54` | Actions |
+| positive / negative | `#2F6E4E` `#A34A39` | Gains / losses and errors |
+| gold / gold-soft | `#7D6536` `#B69A62` | Caution text / decoration only |
+| line / control | `#E5E0D5` `#83897F` | Dividers / input borders |
+
+Muted, positive, negative and gold are darker than the original brief so text reaches 4.5:1 contrast. A test enforces it.
+
+- **Type:** Newsreader for headings, Inter for everything else, `figures` class for aligned numbers. Fonts are bundled.
+- **Direction:** always arrow, sign and hidden word as well as color (`Change`).
+- **States:** use `Loading`, `Problem` and `EmptyState`. An unbuilt page says so.
+- **Layout:** 16px card corners, no shadows, no cards inside cards, 44px minimum touch targets.
+- **Access:** skip link, visible focus, focus moves to the page heading, reduced motion respected.
+- **Copy:** plain, short, American spelling, no hype.
