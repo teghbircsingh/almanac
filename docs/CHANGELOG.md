@@ -9,6 +9,14 @@ tags:
 ---
 # Changelog
 
+## 0.3.0, in progress (2026-12-24): company pages, M3 part 1
+- **What changed:** search for a company, download it, and read its price history, key figures and statements. Select any figure to see its filing, date, method and earlier versions. Question marks open plain-language help.
+- **Why:** numbers are only useful if you can see where they came from and what they mean.
+- **What you can do now:** open Companies in the menu. Restart Almanac first, so the new server code runs.
+- **New figures:** debt, interest, stock-based pay, SG&A, depreciation and short-term investments. Old per-share figures are restated for splits.
+- **Checked:** 255 yearly and 192 quarterly figures match printed reports.
+- **Limits:** no valuation or summary yet. See [Issues](ISSUES.md) 14 to 18.
+
 ## 0.2.0 (2026-12-24): real company data
 - **What changed:** Almanac downloads any US-listed company's reported financials from the SEC and turns them into yearly and quarterly statements. It also downloads daily prices since 2016 with your Alpaca keys.
 - **Why:** every later feature depends on numbers that can be trusted and traced to a filing.

@@ -4,17 +4,19 @@ import re
 import sqlite3
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from dataclasses import asdict
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import __version__, db, keychain, storage
+from . import __version__, companies, db, keychain, storage
 from .config import Config, load_config
+from .explain import ENTRIES
 from .fundamentals.statements import statements
 from .ingest import alpaca, sec
 from .ingest.client import NoDataError, SourceError
@@ -30,6 +32,7 @@ SECURITY_HEADERS = {
     "Referrer-Policy": "no-referrer",
     "Cross-Origin-Resource-Policy": "same-origin",
 }
+NOT_LOADED = "That company has not been loaded."
 DEFAULT_SETTINGS = {"display_name": "", "sec_contact_email": ""}
 
 
@@ -214,8 +217,29 @@ def create_app(config: Config | None = None) -> FastAPI:
             conn.execute("UPDATE sources SET status = 'planned' WHERE id = 'alpaca'")
         return {"saved": False}
 
+    @app.get("/api/explain")
+    def explain() -> list[dict]:
+        return [asdict(entry) for entry in ENTRIES]
+
+    @app.get("/api/search")
+    def search(q: str = Query(default="", max_length=80)) -> dict:
+        """Reads the saved list only. Filling it is a separate, deliberate request."""
+        with db.session(config.db_path) as conn:
+            count = conn.execute("SELECT count(*) FROM sec_listings").fetchone()[0]
+            return {
+                "listed": count,
+                "has_email": bool(read_settings(conn)["sec_contact_email"]),
+                "results": companies.search(conn, q),
+            }
+
+    @app.post("/api/listings")
+    def refresh_listings() -> dict:
+        sec.refresh_listings(config)
+        with db.session(config.db_path) as conn:
+            return {"listed": conn.execute("SELECT count(*) FROM sec_listings").fetchone()[0]}
+
     @app.get("/api/companies")
-    def companies() -> list[dict]:
+    def list_companies() -> list[dict]:
         with db.session(config.db_path) as conn:
             return [dict(row) for row in conn.execute(f"{COMPANIES} ORDER BY companies.name")]
 
@@ -232,6 +256,20 @@ def create_app(config: Config | None = None) -> FastAPI:
             row = conn.execute(f"{COMPANIES} WHERE companies.id = ?", (company_id,)).fetchone()
         return {**dict(row), "price_problem": price_problem}
 
+    @app.get("/api/companies/{company_id}")
+    def company_overview(company_id: int) -> dict:
+        with db.session(config.db_path) as conn:
+            if (found := companies.overview(conn, company_id)) is None:
+                raise HTTPException(404, NOT_LOADED)
+            return found
+
+    @app.get("/api/companies/{company_id}/prices")
+    def company_prices(company_id: int) -> dict:
+        with db.session(config.db_path) as conn:
+            if not conn.execute("SELECT 1 FROM companies WHERE id = ?", (company_id,)).fetchone():
+                raise HTTPException(404, NOT_LOADED)
+            return companies.price_history(conn, company_id)
+
     @app.get("/api/companies/{company_id}/statements")
     def company_statements(
         company_id: int,
@@ -240,7 +278,7 @@ def create_app(config: Config | None = None) -> FastAPI:
     ) -> dict:
         with db.session(config.db_path) as conn:
             if not conn.execute("SELECT 1 FROM companies WHERE id = ?", (company_id,)).fetchone():
-                raise HTTPException(404, "That company has not been loaded.")
+                raise HTTPException(404, NOT_LOADED)
             return statements(conn, company_id, period, as_of.isoformat() if as_of else None)
 
     @app.post("/api/backups", status_code=201)

@@ -70,6 +70,12 @@ Passing tests prove only what they check. The first restore bug passed every tes
 
 **Adjusted price.** After a 4-for-1 split a $500 share becomes four $125 shares. Nobody lost money, so older prices are divided by four to make a fair chart.
 
+**Ratio or margin.** One figure divided by another, so companies of different sizes can be compared. If $100 of sales leaves $25 of operating profit, the operating margin is 25%. The formulas are in `backend/app/fundamentals/metrics.py`.
+
+**Market value.** The share price times the number of shares: what the market says the whole company costs. We use the average share count from the latest report, so we say "about".
+
+**Query.** A question put to the database. Typing "apple" in search asks for every listing whose name or ticker matches, best match first.
+
 **Environment variable.** A setting passed to a program from outside. `ALMANAC_PORT=8766` runs Almanac at a different address without changing code.
 
 ## If something looks wrong

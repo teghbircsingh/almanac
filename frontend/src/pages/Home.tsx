@@ -81,7 +81,7 @@ export function Home() {
                     )
                   }
                   title="Download your first company"
-                  detail="Its reported financials, from Settings. Pages to read them come next."
+                  detail="Search for one under Companies, then read what it reported."
                 />
               </ul>
               <Link

@@ -94,3 +94,87 @@ export function useApi<T>(path: string, refreshMs?: number) {
 
   return { data, error, reload, setData };
 }
+
+export type Listing = {
+  ticker: string;
+  name: string;
+  exchange: string | null;
+  cik: number;
+  company_id: number | null;
+};
+export type SearchResult = { listed: number; has_email: boolean; results: Listing[] };
+export type Entry = {
+  id: string;
+  title: string;
+  what: string;
+  why: string;
+  watch_out: string;
+  formula: string | null;
+  related: string[];
+};
+export type Metric = {
+  id: string;
+  unit: "percent" | "times" | "money";
+  lines: string[];
+  history: { label: string; end: string; value: number | null; missing: string | null }[];
+  filed_on: string | null;
+  url: string | null;
+};
+export type Overview = {
+  id: number;
+  name: string;
+  cik: number;
+  ticker: string | null;
+  exchange: string | null;
+  industry: string | null;
+  is_financial: boolean;
+  facts_updated_at: string | null;
+  currency: string | null;
+  price: { day: string; close: number; change: number | null; previous_day: string | null } | null;
+  market_cap: {
+    value: number | null;
+    missing: string | null;
+    notes: string[];
+    shares?: number;
+    shares_period?: string;
+    shares_filed_on?: string;
+    shares_url?: string;
+  };
+  metrics: Metric[];
+  warnings: string[];
+};
+/** [day, close as traded, split-adjusted, total return] */
+export type PriceDay = [string, number, number, number];
+export type Prices = {
+  source: string;
+  currency: string;
+  freshness: string;
+  days: PriceDay[];
+  events: { kind: string; effective_on: string; ratio: string | null; cash_amount: string | null }[];
+  spin_offs: number;
+};
+export type Figure = {
+  value: number;
+  filed_on: string;
+  form: string;
+  url: string;
+  tag: string;
+  basis: "reported" | "calculated";
+  method: string | null;
+  original_value: number | null;
+  earlier: { value: number; filed_on: string; form: string; url: string }[];
+  notes: string[];
+};
+export type Line = {
+  id: string;
+  label: string;
+  statement: "income" | "balance" | "cash_flow";
+  unit: "money" | "per_share" | "shares";
+};
+export type Statements = {
+  currency: string | null;
+  kind: "annual" | "quarterly";
+  lines: Line[];
+  periods: { start: string; end: string; label: string; figures: Record<string, Figure> }[];
+  warnings: string[];
+};

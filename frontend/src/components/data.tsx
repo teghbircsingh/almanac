@@ -161,7 +161,7 @@ export function Companies({ onChanged }: { onChanged: () => void }) {
       {!companies.error && !companies.data && <Loading label="Loading companies…" />}
       {companies.data?.length === 0 && (
         <p className="text-muted">
-          Nothing downloaded yet. Company pages that show this data arrive in milestone 3.
+          Nothing downloaded yet. You can also search by name under Companies.
         </p>
       )}
       <ul className="divide-y divide-line">

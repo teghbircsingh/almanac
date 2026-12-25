@@ -25,11 +25,11 @@ tags:
 ## Feature status
 | Status | Features |
 |---|---|
-| Verified (tests, and used in the running app) | Start and stop, Home, Settings, backup and restore, phone layout, SEC company download, statement mapping, price download, adjusted prices, Keychain storage |
+| Verified (tests, and used in the running app) | Start and stop, Home, Settings, backup and restore, phone layout, SEC company download, statement mapping, price download, adjusted prices, Keychain storage, company search, company page, price chart, figure sources, metric help |
 | Tested (automated only) | Storage guard, log redaction, crash recovery, append-only history, web protections |
 | Implemented, waiting for data | Tables for portfolios and theses |
-| In progress | Nothing |
-| Planned | Everything in M3 to M9 |
+| In progress | M3: valuation and research summary (part 2) |
+| Planned | Everything in M3B to M9 |
 | Blocked | Nothing |
 | Deferred | Desktop wrapper, local AI model, brokerage connection |
 | Not possible free | Licensed transcripts, analyst estimates, real options quotes |
@@ -45,6 +45,24 @@ A feature moves up only when it works. No completion percentages.
 - [x] Daily prices tried with a real Alpaca account
 - [x] Source health updates in Settings
 - [x] Compare 12 companies with filings: Microsoft, NVIDIA, JPMorgan, Progressive, Costco, McDonald's, Caterpillar, Berkshire, Rivian, Figma, TSMC, Apple
+
+## M3 checklist
+Split into two sessions, because valuation depends on the part 1 figures being right.
+
+**Part 1**
+- [x] Search by ticker or name, with a download on demand
+- [x] Company page: price chart, key figures, statements
+- [x] Source, filing date, method, notes and earlier versions for each figure
+- [x] New lines: debt, interest, stock pay, SG&A, depreciation, short-term investments
+- [x] Older per-share figures restated for later splits
+- [x] Latest 10-Q of 11 companies checked against the printed report
+- [x] Plain-language help, stored ready for M3B
+
+**Part 2**
+- [ ] Valuation by business type, with scenarios and sensitivities
+- [ ] Reverse DCF and historical multiples
+- [ ] Research summary made by code from stored facts
+- [ ] DCF calculator in Tools
 
 ## Extra ideas approved with the plan
 Filing diff · growth base rates · kill criteria · time machine · pre-mortem · decision vs. outcome review

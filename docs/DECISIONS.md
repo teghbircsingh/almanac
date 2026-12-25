@@ -66,3 +66,19 @@ tags:
 **Problem:** price keys must not sit in the database, backups or logs.
 **Chosen:** the built-in `security` command, with the key sent through standard input.
 **Good:** nothing extra to install. **Bad:** other programs run by this user could also ask the Keychain for it.
+
+## 18. Companies gets its own page in the menu (2026-12-24)
+**Problem:** search needs a home, but Discover (M5) and Research (M8) are not built.
+**Chosen:** an eighth menu item, Companies, holding search and what is already downloaded.
+**Alternatives:** put search in Discover, whose job is finding ideas rather than looking one up.
+**Good:** easy to find. **Bad:** one more than the seven pages in decision 3.
+
+## 19. Market value is refused rather than guessed for foreign shares (2026-12-24)
+**Problem:** a US-traded share of a foreign company can stand for several ordinary shares.
+**Chosen:** no market value for companies filing a 20-F or reporting in another currency, with the reason shown.
+**Good:** no figure that is wrong by a multiple. **Bad:** also hidden for foreign companies where the ratio is one to one.
+
+## 20. Help text is data, not page text (2026-12-24)
+**Problem:** the same explanations are needed on screen now and as Obsidian notes in M3B.
+**Chosen:** one list in `backend/app/explain/entries.py`, with stable names and related entries.
+**Good:** written once, and a test fails if a line or metric has no help. **Bad:** wording changes need a restart.

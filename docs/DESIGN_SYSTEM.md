@@ -25,6 +25,9 @@ Muted, positive, negative and gold are darker than the original brief so text re
 - **Type:** Newsreader for headings, Inter for everything else, `figures` class for aligned numbers. Fonts are bundled.
 - **Direction:** always arrow, sign and hidden word as well as color (`Change`).
 - **States:** use `Loading`, `Problem` and `EmptyState`. An unbuilt page says so.
+- **Shared parts:** `Dialog` for details, `Toggle` for one choice from a few, `Explain` for help beside a label.
+- **Figures in tables:** `c` means calculated, `*` means a note or earlier version, a dash means unavailable. Each opens its details.
+- **Charts:** one line in accent, thin gridlines, no second axis. Values are readable by mouse, arrow keys and a table.
 - **Layout:** 16px card corners, no shadows, no cards inside cards, 44px minimum touch targets.
 - **Access:** skip link, visible focus, focus moves to the page heading, reduced motion respected.
 - **Copy:** plain, short, American spelling, no hype.

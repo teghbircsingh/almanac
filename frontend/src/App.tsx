@@ -1,7 +1,9 @@
-import { BookOpen, Calculator, ChartPie, Compass, House, Landmark, Menu, Settings as Gear, SlidersHorizontal, X } from "lucide-react";
+import { BookOpen, Building2, Calculator, ChartPie, Compass, House, Landmark, Menu, Settings as Gear, SlidersHorizontal, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router";
 import { Page } from "./components/ui";
+import { Companies } from "./pages/Companies";
+import { Company } from "./pages/Company";
 import { Design } from "./pages/Design";
 import { Home } from "./pages/Home";
 import { Settings } from "./pages/Settings";
@@ -9,6 +11,7 @@ import { Upcoming, upcoming } from "./pages/Upcoming";
 
 const nav = [
   ["/", "Home", House],
+  ["/companies", "Companies", Building2],
   ["/discover", "Discover", Compass],
   ["/portfolio", "Portfolio", ChartPie],
   ["/markets", "Markets", Landmark],
@@ -92,6 +95,8 @@ export function App() {
           {Object.entries(upcoming).map(([path, section]) => (
             <Route key={path} path={path} element={<Upcoming key={path} section={section} />} />
           ))}
+          <Route path="/companies" element={<Companies />} />
+          <Route path="/companies/:id" element={<Company />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/design" element={<Design />} />
           <Route

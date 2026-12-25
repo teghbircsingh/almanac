@@ -51,3 +51,48 @@ export function marketSentence(
   const reason = market.holiday ? `Closed for ${market.holiday}` : "Closed";
   return `${reason} · opens ${when} at ${time} ET`;
 }
+
+const signed = (value: number, text: string) => (value < 0 ? `−${text}` : text);
+
+/** 478834000000, "USD" gives $478.8 billion. Other currencies keep their code: TWD 2.9 trillion. */
+export function bigMoney(value: number, currency: string | null): string {
+  const size = Math.abs(value);
+  const [divide, word] =
+    size >= 999.95e9
+      ? [1e12, " trillion"]
+      : size >= 999.95e6
+        ? [1e9, " billion"]
+        : size >= 1e6
+          ? [1e6, " million"]
+          : [1, ""];
+  const number = (size / divide).toLocaleString("en-US", {
+    maximumFractionDigits: word ? 1 : 0,
+  });
+  return signed(value, `${currency === "USD" ? "$" : `${currency ?? ""} `}${number}${word}`);
+}
+
+export function price(value: number): string {
+  return `$${value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
+
+/** Statement tables: millions for money and shares, plain for per-share figures. */
+export function statementNumber(value: number, unit: "money" | "per_share" | "shares"): string {
+  const shown = unit === "per_share" ? value : value / 1e6;
+  const digits = unit === "per_share" ? 2 : shown !== 0 && Math.abs(shown) < 10 ? 1 : 0;
+  const text = Math.abs(shown).toLocaleString("en-US", {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
+  return signed(Number(shown.toFixed(digits)), text);
+}
+
+export function metricValue(
+  value: number,
+  unit: "percent" | "times" | "money",
+  currency: string | null,
+): string {
+  if (unit === "money") return bigMoney(value, currency);
+  const text =
+    unit === "percent" ? `${Math.abs(value * 100).toFixed(1)}%` : `${Math.abs(value).toFixed(1)}×`;
+  return signed(Number((unit === "percent" ? value * 100 : value).toFixed(1)), text);
+}

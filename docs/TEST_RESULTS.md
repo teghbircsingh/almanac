@@ -9,6 +9,23 @@ tags:
 ---
 # Test results
 
+## 2026-12-24, M3 part 1: all passing
+| Check | Result |
+|---|---|
+| Backend tests | 199 passed (28 new) |
+| Interface tests | 47 passed (10 new) |
+| Lint, format, type check, production build | Clean |
+
+**Yearly figures against printed reports:** 255 match, up from 200. The 55 new ones cover debt, interest, SG&A, depreciation, stock pay and short-term investments. Another 11 are sums of parts, tested separately.
+
+**Quarterly figures against printed 10-Qs:** 192 match for 11 companies (TSMC files none). Another 30 are the change between two running totals; the later total is printed in each case.
+
+**How:** the reports were downloaded from sec.gov, and each number was searched for in the text at the scale the report uses. Row names were read by eye for the yearly lines and for most quarterly ones.
+
+**Used in the running app (preview database):** search with no email, downloading the SEC list, downloading NVIDIA, chart by mouse, split details, yearly and quarterly tables, phone width. No browser errors.
+
+**Not tested:** Progressive's interest and stock pay (its report keeps them in a separate exhibit); NVIDIA's latest quarterly dividend, printed only in rounded form; quarters before the latest; years before the latest; the new pages in Safari or with a screen reader.
+
 ## 2026-12-24, M2: all passing
 | Check | Result |
 |---|---|

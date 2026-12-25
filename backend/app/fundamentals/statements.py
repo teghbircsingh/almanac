@@ -8,12 +8,14 @@ Rules:
 - `as_of` hides everything filed later, which answers "what was known on that day?".
 """
 
+import math
 import sqlite3
 from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass, field, replace
 from datetime import date, timedelta
 
-from .lines import HELPERS, LINES, Line
+from ..prices import split_ratio
+from .lines import HELPERS, LINES, SUMS, Line
 
 YEAR_DAYS = range(350, 381)  # 52 and 53-week years included
 ANNUAL_FORMS = ("10-K", "20-F", "40-F")
@@ -78,6 +80,7 @@ class Facts:
             "shares": "shares",
         }
         self._unit = units
+        self.splits = _known_splits(conn, company_id, as_of)
         self._by_tag: dict[tuple[str, str], dict[Key, list[Version]]] = defaultdict(
             lambda: defaultdict(list)
         )
@@ -229,12 +232,60 @@ def _fill_gaps(period: Period, helpers: dict[str, Figure | None]) -> None:
             parts[0].value - sum(p.value for p in parts[1:]), method, *parts
         )
     _check_balance(f, whole)
+    for name, (first, second, method) in SUMS.items():
+        if name not in f and helpers.get(first) and helpers.get(second):
+            a, b = helpers[first], helpers[second]
+            f[name] = _calculated(a.value + b.value, method, a, b)
+    _add_debt(f, helpers)
     if "operating_cash_flow" in f and "capital_spending" in f:
         f["free_cash_flow"] = _calculated(
             f["operating_cash_flow"].value - f["capital_spending"].value,
             "Cash from operations minus capital spending",
             f["operating_cash_flow"], f["capital_spending"],
         )  # fmt: skip
+
+
+def _add_debt(f: dict[str, Figure], helpers: dict[str, Figure | None]) -> None:
+    """Total debt, only when every piece is known. Leases are not included.
+
+    Two traps: a company that can refinance may list debt due soon as long-term, so adding
+    it again would count it twice (McDonald's); and debt due soon may be missing from the
+    SEC's data, so the total would be too small (Caterpillar).
+    """
+    long, borrowed = f.get("long_term_debt"), helpers.get("borrowings")
+    paper, maturing = helpers.get("commercial_paper"), helpers.get("maturing")
+    every = helpers.get("all_long_term_debt")
+    if long and every and abs(every.value - long.value) <= 0.001 * abs(long.value):
+        moved = [p for p in (maturing, paper) if p and p.value]
+        if moved and not borrowed and "short_term_debt" not in f:
+            if maturing in moved and "total_debt" not in f:
+                f["total_debt"] = replace(
+                    _calculated(long.value, "Long-term debt, which already includes debt due "
+                                "within a year that the company can refinance", long),
+                )  # fmt: skip
+            return
+    if "short_term_debt" not in f:
+        due = maturing or helpers.get("maturing_principal")
+        parts = [p for p in (borrowed or paper, due) if p]
+        if due:
+            method = "Short-term borrowings plus long-term debt due within a year"
+            if len(parts) == 1:
+                method = "Long-term debt due within a year; no short-term borrowings were found"
+            if due is not maturing:
+                method += " (principal, from the repayment schedule)"
+            f["short_term_debt"] = _calculated(sum(p.value for p in parts), method, *parts)
+        elif parts:
+            return  # debt due soon is missing, so a total would be too small
+    if "total_debt" in f or not long:
+        return
+    if short := f.get("short_term_debt"):
+        f["total_debt"] = _calculated(
+            short.value + long.value, "Debt due within a year plus long-term debt", short, long
+        )
+    else:
+        total = _calculated(long.value, "Long-term debt only", long)
+        note = "The SEC's data lists no debt due within a year"
+        f["total_debt"] = replace(total, notes=(*total.notes, note))
 
 
 def _check_balance(f: dict[str, Figure], whole: Figure | None) -> None:
@@ -294,20 +345,54 @@ def _splits(facts: Facts) -> list[tuple[str, float]]:
     return events
 
 
-def _flag_splits(periods: list[Period], splits: list[tuple[str, float]]) -> None:
+def _known_splits(conn: sqlite3.Connection, company_id: int, as_of: str | None) -> list:
+    """Splits from the price source, dated to the day they took effect."""
+    rows = conn.execute(
+        "SELECT effective_on, ratio FROM corporate_actions WHERE kind = 'split' "
+        "AND detail IS NULL AND effective_on <= ? AND security_id = "
+        "(SELECT min(id) FROM securities WHERE company_id = ?) ORDER BY effective_on",
+        (as_of or date.today().isoformat(), company_id),
+    )
+    return [(r["effective_on"], float(split_ratio(r["ratio"]))) for r in rows]
+
+
+def _merge_splits(
+    known: list[tuple[str, float]], seen: list[tuple[str, float]]
+) -> list[tuple[str, float]]:
+    """One entry per split. Reports show a split up to about a year after it took effect."""
+    merged, left = list(known), list(known)
+    for day, ratio in seen:
+        twin = next((k for k in left if abs(k[1] / ratio - 1) < 0.02
+                     and k[0] <= day and _days(k[0], day) < 500), None)  # fmt: skip
+        if twin:
+            left.remove(twin)
+        else:
+            merged.append((day, ratio))
+    return sorted(merged)
+
+
+def _adjust_for_splits(periods: list[Period], splits: list[tuple[str, float]]) -> None:
+    """Restate a per-share figure last filed before a split. What was filed is kept."""
     for period in periods:
         for name in ("eps_diluted", "shares_diluted"):
             figure = period.figures.get(name)
-            if not figure:
+            later = [(d, r) for d, r in splits if figure and figure.filed_on < d]
+            if not later:
                 continue
-            for day, ratio in splits:
-                if figure.filed_on < day:
-                    text = f"{ratio:g}-for-1" if ratio > 1 else f"1-for-{1 / ratio:g}"
-                    note = (
-                        f"Last reported before a {text} split, so not comparable with later years"
-                    )
-                    figure = replace(figure, notes=(*figure.notes, note))
-            period.figures[name] = figure
+            ratio = math.prod(r for _, r in later)
+            text = " and ".join(f"{r:g}-for-1" if r > 1 else f"1-for-{1 / r:g}" for _, r in later)
+            method = f"Filed before a {text} split, so restated to match today's shares"
+            if figure.method:
+                method = f"{figure.method}. {method}"
+            period.figures[name] = replace(
+                figure,
+                value=figure.value * ratio if name == "shares_diluted" else figure.value / ratio,
+                basis="calculated",
+                method=method,
+                original_value=(
+                    figure.value if figure.original_value is None else figure.original_value
+                ),
+            )
 
 
 def _fill(facts: Facts, period: Period) -> Period:
@@ -325,7 +410,7 @@ def annual(facts: Facts) -> list[Period]:
         _fill(facts, Period(start, end, f"Year ended {_pretty(end)}"))
         for start, end in _annual_periods(facts)
     ]
-    _flag_splits(periods, _splits(facts))
+    _adjust_for_splits(periods, _merge_splits(facts.splits, _splits(facts)))
     return periods
 
 
@@ -408,7 +493,7 @@ def quarterly(facts: Facts) -> list[Period]:
             _fix_share_scale(period)
             periods.append(period)
             start = _next_day(end)
-    _flag_splits(periods, _splits(facts))
+    _adjust_for_splits(periods, _merge_splits(facts.splits, _splits(facts)))
     return periods
 
 

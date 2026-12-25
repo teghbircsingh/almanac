@@ -37,8 +37,13 @@ LINES = (
         "CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfSales")),
     Line("gross_profit", "Gross profit", "income", ("GrossProfit",)),
     Line("research", "Research and development", "income", ("ResearchAndDevelopmentExpense",)),
+    Line("sga", "Selling, general and administrative", "income", (
+        "SellingGeneralAndAdministrativeExpense",)),
     Line("operating_income", "Operating income", "income", (
         "OperatingIncomeLoss", "ProfitLossFromOperatingActivities")),
+    Line("interest_expense", "Interest expense", "income", (
+        "InterestExpense", "InterestExpenseNonoperating", "InterestExpenseOperating",
+        "InterestExpenseDebt", "FinanceCosts")),
     Line("pretax_income", "Income before tax", "income", (
         "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
         "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
@@ -56,15 +61,31 @@ LINES = (
         "AdjustedWeightedAverageShares"), "shares"),
     Line("cash", "Cash and equivalents", "balance", (
         "CashAndCashEquivalentsAtCarryingValue", "CashAndCashEquivalents")),
+    # NVIDIA's "debt securities" label leaves out the shares it holds, so it is not used.
+    Line("short_term_investments", "Short-term investments", "balance", (
+        "MarketableSecuritiesCurrent", "ShortTermInvestments",
+        "AvailableForSaleSecuritiesCurrent")),
     Line("current_assets", "Current assets", "balance", ("AssetsCurrent", "CurrentAssets")),
     Line("total_assets", "Total assets", "balance", ("Assets",)),
     Line("current_liabilities", "Current liabilities", "balance", (
         "LiabilitiesCurrent", "CurrentLiabilities")),
+    Line("short_term_debt", "Debt due within a year", "balance", ("DebtCurrent",)),
+    Line("long_term_debt", "Long-term debt", "balance", (
+        "LongTermDebtNoncurrent", "LongTermDebtAndCapitalLeaseObligations")),
+    Line("total_debt", "Total debt", "balance", ("DebtLongtermAndShorttermCombinedAmount",)),
     Line("total_liabilities", "Total liabilities", "balance", ("Liabilities",)),
     Line("equity", "Shareholders' equity", "balance", (
         "StockholdersEquity", "EquityAttributableToOwnersOfParent")),
     Line("operating_cash_flow", "Cash from operations", "cash_flow", (
         "NetCashProvidedByUsedInOperatingActivities", "CashFlowsFromUsedInOperatingActivities")),
+    # McDonald's also files a smaller "depletion" figure covering part of its business,
+    # so the plain label comes first.
+    Line("depreciation", "Depreciation and amortization", "cash_flow", (
+        "DepreciationAndAmortization", "DepreciationDepletionAndAmortization",
+        "DepreciationAmortizationAndAccretionNet")),
+    Line("stock_pay", "Stock-based pay", "cash_flow", (
+        "ShareBasedCompensation", "AllocatedShareBasedCompensationExpense",
+        "AdjustmentsForSharebasedPayments")),
     Line("capital_spending", "Capital spending", "cash_flow", (
         "PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets",
         "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities")),
@@ -93,4 +114,33 @@ HELPERS = {
     "equity_temporary": Line("equity_temporary", "Redeemable equity", "balance", (
         "TemporaryEquityCarryingAmountAttributableToParent",
         "RedeemableNoncontrollingInterestEquityCarryingAmount")),
+    "selling": Line("selling", "Selling and marketing", "income", (
+        "SellingAndMarketingExpense", "SalesAndMarketingExpense")),
+    "administration": Line("administration", "General and administrative", "income", (
+        "GeneralAndAdministrativeExpense",)),
+    "depreciation_only": Line("depreciation_only", "Depreciation", "cash_flow", (
+        "DepreciationExpense",)),
+    "amortization_only": Line("amortization_only", "Amortization", "cash_flow", (
+        "AmortisationExpense",)),
+    "bonds": Line("bonds", "Long-term bonds", "balance", (
+        "NoncurrentPortionOfNoncurrentBondsIssued",)),
+    "loans": Line("loans", "Long-term loans", "balance", ("LongtermBorrowings",)),
+    "borrowings": Line("borrowings", "Short-term borrowings", "balance", (
+        "ShortTermBorrowings", "ShorttermBorrowings")),
+    "commercial_paper": Line("commercial_paper", "Commercial paper", "balance", (
+        "CommercialPaper",)),
+    "maturing": Line("maturing", "Long-term debt due within a year", "balance", (
+        "LongTermDebtCurrent", "LongTermDebtAndCapitalLeaseObligationsCurrent",
+        "CurrentPortionOfLongtermBorrowings")),
+    "maturing_principal": Line("maturing_principal", "Principal due within a year", "balance", (
+        "LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths",)),
+    "all_long_term_debt": Line("all_long_term_debt", "Long-term debt, all of it", "balance", (
+        "LongTermDebt",)),
 }  # fmt: skip
+
+# Lines some companies only report in two pieces. Both pieces are needed.
+SUMS = {
+    "sga": ("selling", "administration", "Selling and marketing plus general and administrative"),
+    "depreciation": ("depreciation_only", "amortization_only", "Depreciation plus amortization"),
+    "long_term_debt": ("bonds", "loans", "Long-term bonds plus long-term loans"),
+}

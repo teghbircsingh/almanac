@@ -118,7 +118,7 @@ def test_shares_filed_without_the_millions(book):
     assert "millions" in figure["method"]
 
 
-def test_split_is_flagged_on_years_never_restated(book):
+def test_years_filed_before_a_split_are_restated_and_keep_the_original(book):
     for end, value in (("2020", 10.0), ("2021", 12.0)):
         dates = (f"{end}-01-01", f"{end}-12-31")
         filed = f"{int(end) + 1}-02-01"
@@ -129,8 +129,75 @@ def test_split_is_flagged_on_years_never_restated(book):
          "2023-02-01", unit="shares")  # fmt: skip
     book("EarningsPerShareDiluted", 3.0, "2021-01-01", "2021-12-31", "2023-02-01",
          unit="USD/shares")  # fmt: skip
-    assert "4-for-1" in year(book, "2020-12-31")["eps_diluted"]["notes"][0]
-    assert year(book, "2021-12-31")["eps_diluted"]["notes"] == ()
+    old = year(book, "2020-12-31")
+    assert (old["eps_diluted"]["value"], old["eps_diluted"]["original_value"]) == (2.5, 10.0)
+    assert (old["shares_diluted"]["value"], old["shares_diluted"]["original_value"]) == (400, 100)
+    assert old["eps_diluted"]["basis"] == "calculated"
+    assert "4-for-1" in old["eps_diluted"]["method"]
+    restated = year(book, "2021-12-31")["eps_diluted"]
+    assert (restated["value"], restated["basis"]) == (3.0, "reported")
+    # The price source also knows this split. It must not be applied twice.
+    split(book, "2022-08-01", "4:1")
+    assert year(book, "2020-12-31")["eps_diluted"]["value"] == 2.5
+
+
+def split(book, day, ratio):
+    book.conn.execute("INSERT OR IGNORE INTO securities (id, company_id, kind, name) "
+                      "VALUES (1, 1, 'stock', 'x')")  # fmt: skip
+    book.conn.execute("INSERT INTO corporate_actions (security_id, kind, effective_on, ratio, "
+                      "source_id) VALUES (1, 'split', ?, ?, 'alpaca')", (day, ratio))  # fmt: skip
+
+
+def test_a_recent_split_counts_before_any_report_shows_it(book):
+    book("NetIncomeLoss", 1000, *YEAR, "2025-02-01")
+    book("EarningsPerShareDiluted", 10, *YEAR, "2025-02-01", unit="USD/shares")
+    split(book, "2025-06-10", "10:1")
+    split(book, "2025-09-10", "1:2")
+    assert year(book)["eps_diluted"]["value"] == pytest.approx(2)
+    assert year(book, as_of="2025-03-01")["eps_diluted"]["value"] == 10
+    assert year(book, as_of="2025-07-01")["eps_diluted"]["value"] == 1
+
+
+# --- lines that need care ---
+
+
+def balance(book, **tags):
+    book("NetIncomeLoss", 1, *YEAR, "2025-02-01")
+    for tag, value in tags.items():
+        book(tag, value, "", "2024-12-31", "2025-02-01")
+    return {k: f["value"] for k, f in year(book).items() if k.endswith("_debt")}
+
+
+def test_debt_is_added_from_its_parts(book):
+    found = balance(book, CommercialPaper=20, LongTermDebtCurrent=99, LongTermDebtNoncurrent=682,
+                    LongTermDebt=781)  # fmt: skip
+    assert found == {"short_term_debt": 119, "long_term_debt": 682, "total_debt": 801}
+
+
+def test_debt_the_company_can_refinance_is_not_counted_twice(book):
+    found = balance(book, CommercialPaper=8, LongTermDebtCurrent=7, LongTermDebtNoncurrent=400,
+                    LongTermDebt=400)  # fmt: skip
+    assert found == {"long_term_debt": 400, "total_debt": 400}
+
+
+def test_total_debt_is_unavailable_when_a_part_is_missing(book):
+    assert balance(book, ShortTermBorrowings=55, LongTermDebtNoncurrent=307) == {
+        "long_term_debt": 307
+    }
+
+
+def test_repayment_schedule_fills_in_debt_due_soon(book):
+    found = balance(book, ShortTermBorrowings=55, LongTermDebtNoncurrent=307,
+                    LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths=71)  # fmt: skip
+    assert found["total_debt"] == 433
+
+
+def test_two_part_lines_need_both_parts(book):
+    book("NetIncomeLoss", 1, *YEAR, "2025-02-01")
+    book("SellingAndMarketingExpense", 60, *YEAR, "2025-02-01")
+    assert "sga" not in year(book)
+    book("GeneralAndAdministrativeExpense", 40, *YEAR, "2025-02-01")
+    assert year(book)["sga"]["value"] == 100
 
 
 def test_partly_restated_balance_sheet_is_flagged(book):
