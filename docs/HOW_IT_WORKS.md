@@ -74,6 +74,16 @@ Passing tests prove only what they check. The first restore bug passed every tes
 
 **Market value.** The share price times the number of shares: what the market says the whole company costs. We use the average share count from the latest report, so we say "about".
 
+**Discounting.** $110 next year is worth $100 today if you ask for a 10% yearly return, because $100 could grow into it. The rate you ask for is the discount rate. A higher one makes future money worth less today.
+
+**Discounted cash flow (DCF).** Forecast the cash a business will produce, discount each year to today, and add it up. Most of the answer often comes from the far future, which nobody can check. That is why Almanac shows a grid and not one number.
+
+**Reverse DCF.** Start from the price and ask what must happen to justify it. "Sales must grow 23% a year" is easier to argue with than "the stock is worth $150". The computer finds it by trying a growth rate, seeing whether the value is too high or low, and halving the gap until they match.
+
+**Residual income.** For banks: what the owners have put in, plus the profit above the return they require. A bank that earns exactly the required return is worth its book value.
+
+**Sensitivity table.** The same sum with two assumptions changed at a time. If a small change flips your conclusion, the conclusion is weak.
+
 **Query.** A question put to the database. Typing "apple" in search asks for every listing whose name or ticker matches, best match first.
 
 **Environment variable.** A setting passed to a program from outside. `ALMANAC_PORT=8766` runs Almanac at a different address without changing code.

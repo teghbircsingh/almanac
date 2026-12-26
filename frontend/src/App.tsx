@@ -7,6 +7,7 @@ import { Company } from "./pages/Company";
 import { Design } from "./pages/Design";
 import { Home } from "./pages/Home";
 import { Settings } from "./pages/Settings";
+import { Tools } from "./pages/Tools";
 import { Upcoming, upcoming } from "./pages/Upcoming";
 
 const nav = [
@@ -97,6 +98,7 @@ export function App() {
           ))}
           <Route path="/companies" element={<Companies />} />
           <Route path="/companies/:id" element={<Company />} />
+          <Route path="/tools" element={<Tools />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/design" element={<Design />} />
           <Route

@@ -178,3 +178,117 @@ export type Statements = {
   periods: { start: string; end: string; label: string; figures: Record<string, Figure> }[];
   warnings: string[];
 };
+
+export type Used = {
+  id: string;
+  value: number;
+  period: string | null;
+  yours: boolean;
+  method: string | null;
+  filed_on: string | null;
+  url: string | null;
+};
+export type Sensitivity = {
+  title: string;
+  row: string;
+  rows: number[];
+  columns: number[];
+  cells: (number | null)[][];
+};
+export type Scenario = "bear" | "base" | "bull";
+export type Unit = "share" | "equity" | "business";
+export type ValueCell = {
+  business: number | null;
+  equity: number | null;
+  share: number | null;
+  above_price: boolean | null;
+  terminal_share: number | null;
+} | null;
+type Reverse =
+  | { missing: string }
+  | {
+      missing: null;
+      solved_for: "growth" | "roe";
+      value: number | null;
+      revenue_in_ten_years: number | null;
+      returns: Record<Scenario, number | null>;
+      past: { label: string; value: number }[];
+      margins: number[] | null;
+      rates: number[];
+      cells: (number | null)[][];
+    };
+type ValuationTop = {
+  type: string;
+  suggested_type: string;
+  type_reason: string;
+  types: { id: string; label: string }[];
+  currency: string | null;
+  price: Overview["price"];
+  warnings: string[];
+};
+export type ValuationResult = ValuationTop &
+  (
+    | { problem: string }
+    | {
+        problem: null;
+        method: "dcf" | "residual_income";
+        basis: Used[];
+        bridge: (Used & { sign: 1 | -1 })[];
+        shares: Used | null;
+        unit: Unit;
+        rates: number[];
+        scenarios: Record<Scenario, Record<string, number>>;
+        shared: Record<string, number>;
+        how: Record<string, string>;
+        results: Record<Scenario, ValueCell[]>;
+        years: Record<string, number>[];
+        sensitivities: Sensitivity[];
+        reverse: Reverse;
+        runway: { years: number | null; reason: string | null; cash?: number; burn?: number; period?: string } | null;
+      }
+  );
+export type Multiple = {
+  id: string;
+  value: number | null;
+  missing: string | null;
+  usual: { low: number; middle: number; high: number; years: number } | null;
+  prices: { low: number; middle: number; high: number } | null;
+  history: { end: string; day: string; close: number; value: number | null; missing: string | null }[];
+};
+export type Multiples = {
+  missing: string | null;
+  rows: Multiple[];
+  price: Overview["price"];
+  period?: string | null;
+  filed_on?: string | null;
+  url?: string | null;
+};
+export type SummaryData = {
+  type_label: string;
+  figures_to: string | null;
+  price_on: string | null;
+  sections: {
+    id: string;
+    title: string;
+    items: {
+      kind: "fact" | "calculated" | "estimate";
+      text: string;
+      about: string | null;
+      sources: { label: string; filed_on: string; url: string | null }[];
+    }[];
+  }[];
+  gaps: string[];
+  not_covered: string[];
+  questions: string[];
+  status: string;
+  status_reason: string;
+};
+export type DcfResult = {
+  business: number;
+  equity: number;
+  share: number;
+  terminal_share: number | null;
+  years: Record<string, number>[];
+  implied_growth: number | null;
+  sensitivity: Sensitivity;
+};

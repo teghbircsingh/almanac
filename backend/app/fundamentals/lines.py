@@ -32,7 +32,8 @@ LINES = (
         "RevenuesNetOfInterestExpense", "Revenues",
         "RevenueFromContractWithCustomerExcludingAssessedTax",
         "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueNet",
-        "Revenue", "RevenueFromContractsWithCustomers")),
+        "Revenue", "RevenueFromContractsWithCustomers",
+        "RegulatedAndUnregulatedOperatingRevenue")),
     Line("cost_of_revenue", "Cost of revenue", "income", (
         "CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfSales")),
     Line("gross_profit", "Gross profit", "income", ("GrossProfit",)),
@@ -65,6 +66,11 @@ LINES = (
     Line("short_term_investments", "Short-term investments", "balance", (
         "MarketableSecuritiesCurrent", "ShortTermInvestments",
         "AvailableForSaleSecuritiesCurrent")),
+    Line("long_term_investments", "Long-term marketable investments", "balance", (
+        "MarketableSecuritiesNoncurrent",)),
+    Line("goodwill", "Goodwill", "balance", ("Goodwill",)),
+    Line("intangibles", "Other intangible assets", "balance", (
+        "IntangibleAssetsNetExcludingGoodwill",)),
     Line("current_assets", "Current assets", "balance", ("AssetsCurrent", "CurrentAssets")),
     Line("total_assets", "Total assets", "balance", ("Assets",)),
     Line("current_liabilities", "Current liabilities", "balance", (
@@ -76,6 +82,11 @@ LINES = (
     Line("total_liabilities", "Total liabilities", "balance", ("Liabilities",)),
     Line("equity", "Shareholders' equity", "balance", (
         "StockholdersEquity", "EquityAttributableToOwnersOfParent")),
+    Line("minority_interest", "Share of minority owners", "balance", (
+        "MinorityInterest", "NoncontrollingInterests")),
+    Line("preferred_stock", "Preferred stock", "balance", (
+        "PreferredStockValue", "PreferredStockValueOutstanding",
+        "PreferredStockIncludingAdditionalPaidInCapitalNetOfDiscount")),
     Line("operating_cash_flow", "Cash from operations", "cash_flow", (
         "NetCashProvidedByUsedInOperatingActivities", "CashFlowsFromUsedInOperatingActivities")),
     # McDonald's also files a smaller "depletion" figure covering part of its business,
@@ -99,6 +110,11 @@ LINES = (
 
 # Only used to work out a missing line, never shown as one.
 HELPERS = {
+    # Read only to check that a revenue figure is the whole of it; never shown.
+    "all_costs": Line("all_costs", "All running costs", "income", (
+        "CostsAndExpenses", "OperatingExpenses")),
+    "goods_costs": Line("goods_costs", "Cost of goods sold", "income", (
+        "CostOfGoodsSold", "CostOfRevenue", "CostOfGoodsAndServicesSold")),
     "net_income_all": Line("net_income_all", "Net income including minority owners", "income", (
         "ProfitLoss",)),
     "net_income_minority": Line("net_income_minority", "Net income of minority owners", "income", (
@@ -122,6 +138,10 @@ HELPERS = {
         "DepreciationExpense",)),
     "amortization_only": Line("amortization_only", "Amortization", "cash_flow", (
         "AmortisationExpense",)),
+    "intangibles_finite": Line("intangibles_finite", "Intangibles that wear out", "balance", (
+        "FiniteLivedIntangibleAssetsNet",)),
+    "intangibles_lasting": Line("intangibles_lasting", "Intangibles that last", "balance", (
+        "IndefiniteLivedIntangibleAssetsExcludingGoodwill",)),
     "bonds": Line("bonds", "Long-term bonds", "balance", (
         "NoncurrentPortionOfNoncurrentBondsIssued",)),
     "loans": Line("loans", "Long-term loans", "balance", ("LongtermBorrowings",)),
@@ -142,5 +162,10 @@ HELPERS = {
 SUMS = {
     "sga": ("selling", "administration", "Selling and marketing plus general and administrative"),
     "depreciation": ("depreciation_only", "amortization_only", "Depreciation plus amortization"),
+    "intangibles": (
+        "intangibles_finite",
+        "intangibles_lasting",
+        "Intangibles that wear out plus those that last",
+    ),
     "long_term_debt": ("bonds", "loans", "Long-term bonds plus long-term loans"),
 }

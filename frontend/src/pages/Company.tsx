@@ -4,7 +4,9 @@ import { type Company as Loaded, type Metric, type Overview, type Prices, reques
 import { Explain, ExplainProvider, useEntry } from "../components/Explain";
 import { PriceChart } from "../components/PriceChart";
 import { Statements } from "../components/Statements";
+import { Summary } from "../components/Summary";
 import { Button, Card, Change, Loading, Page, Problem } from "../components/ui";
+import { Valuation } from "../components/Valuation";
 import { bigMoney, calendarDate, dateTime, metricValue, price } from "../format";
 
 function Row({ metric, currency }: { metric: Metric; currency: string | null }) {
@@ -171,11 +173,18 @@ function Tab({ to, current, children }: { to: string; current: boolean; children
   );
 }
 
+const TABS = [
+  ["overview", "Overview"],
+  ["summary", "Summary"],
+  ["financials", "Financials"],
+  ["valuation", "Valuation"],
+] as const;
+
 function CompanyPage({ id }: { id: string }) {
   const company = useApi<Overview>(`companies/${id}`);
   const prices = useApi<Prices>(`companies/${id}/prices`);
   const [search] = useSearchParams();
-  const financials = search.get("tab") === "financials";
+  const tab = search.get("tab") ?? "overview";
   const [version, setVersion] = useState(0);
   const c = company.data;
 
@@ -211,17 +220,19 @@ function CompanyPage({ id }: { id: string }) {
             setVersion(version + 1);
           }}
         />
-        <nav aria-label="Company sections" className="flex gap-8 border-b border-line">
-          <Tab to="?" current={!financials}>
-            Overview
-          </Tab>
-          <Tab to="?tab=financials" current={financials}>
-            Financials
-          </Tab>
+        <nav aria-label="Company sections" className="flex gap-6 overflow-x-auto border-b sm:gap-8 border-line">
+          {TABS.map(([id, label]) => (
+            <Tab key={id} to={id === "overview" ? "?" : `?tab=${id}`} current={tab === id}>
+              {label}
+            </Tab>
+          ))}
         </nav>
-        {financials ? (
+        {tab === "financials" && (
           <Statements key={version} companyId={c.id} isFinancial={c.is_financial} />
-        ) : (
+        )}
+        {tab === "summary" && <Summary key={version} companyId={c.id} />}
+        {tab === "valuation" && <Valuation key={version} companyId={c.id} />}
+        {!["financials", "summary", "valuation"].includes(tab) && (
           <div className="space-y-6">
             {c.warnings.map((w) => (
               <p key={w} role="note" className="rounded-card border border-line bg-ivory px-5 py-4 text-gold">
@@ -238,8 +249,8 @@ function CompanyPage({ id }: { id: string }) {
             )}
             <KeyFigures company={c} />
             <p className="text-muted">
-              Valuation and a research summary are not built yet. Nothing on this page says whether
-              the shares are worth buying.
+              Nothing in Almanac says whether the shares are worth buying. The Summary and Valuation
+              tabs help you work that out.
             </p>
           </div>
         )}

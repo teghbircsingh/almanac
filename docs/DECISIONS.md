@@ -82,3 +82,29 @@ tags:
 **Problem:** the same explanations are needed on screen now and as Obsidian notes in M3B.
 **Chosen:** one list in `backend/app/explain/entries.py`, with stable names and related entries.
 **Good:** written once, and a test fails if a line or metric has no help. **Bad:** wording changes need a restart.
+
+## 21. Three stories, never one value (2026-12-24)
+**Problem:** a single "fair value" looks exact, but small changes in assumptions move it a lot.
+**Chosen:** bear, base and bull, each at three discount rates, plus what today's price implies.
+**Good:** shows how unsure any value is. **Bad:** takes longer to read than one number.
+
+## 22. The same discount rate for every company (2026-12-24)
+**Problem:** the usual formula for a company's own rate needs inputs we would have to guess.
+**Chosen:** start at 10%, shown with two points either side, labelled as an assumption you can change.
+**Alternatives:** a calculated rate (WACC) per company, which looks exact but rests on guesses.
+**Good:** honest and easy to compare. **Bad:** you must raise it yourself for riskier companies.
+
+## 23. Stock pay is a real cost (2026-12-24)
+**Problem:** many sites add stock pay back to cash flow, which raises values.
+**Chosen:** treat it as a cost, because it takes part of the company from its owners.
+**Good:** not flattering. **Bad:** values are often lower than on other sites.
+
+## 24. Reinvestment eases as growth slows (2026-12-24)
+**Problem:** a power company building heavily today would look worthless if it did so forever.
+**Chosen:** from year ten, reinvest only what the final growth needs if new money earns the discount rate, and never more than in years one to five.
+**Good:** follows a standard textbook result. **Bad:** too cautious for companies that earn more on new money.
+
+## 25. The summary never says buy or sell (2026-12-24)
+**Problem:** figures from one source cannot support a verdict.
+**Chosen:** fixed rules list what changed, points for and against, gaps, and questions for you. The status is always "Insufficient evidence".
+**Good:** every sentence traces to a stored figure. **Bad:** you still have to do the thinking.

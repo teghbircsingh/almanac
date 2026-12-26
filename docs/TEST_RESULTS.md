@@ -9,6 +9,25 @@ tags:
 ---
 # Test results
 
+## 2026-12-24, M3 part 2: all passing
+| Check | Result |
+|---|---|
+| Backend tests | 276 passed (77 new) |
+| Interface tests | 55 passed (8 new) |
+| Lint, format, type check, production build | Clean |
+
+**Valuation math against independent references:** the Gordon growth formula, a growing annuity, a perpetuity, a ten-year case worked in exact fractions, the textbook rule that growth adds nothing when new money earns only the discount rate, and residual income giving the same answer as discounted dividends. The reverse DCF's answer is put back in and returns the price.
+
+**The S&P 500 (preview database):** 502 companies went through valuation, price history and summary with no errors. Bear, base and bull were in order for all 408 with a value per share. 77 had no value per share because debt is missing, 10 because of share counts or share ratios, and 7 had too little data for any estimate. Sysco could not be downloaded.
+
+**What that showed:** the middle company's base case at 10% was about 40% of its price. The starting rules are cautious, so "below price" is the usual result and not a signal to sell.
+
+**Found this way, now fixed and tested:** partial revenue (General Mills, BlackRock, Procter & Gamble, Hershey), missing revenue (DTE), insurance brokers treated as insurers (Aon), one-off returns on equity carried forward (Coinbase), bank scenarios out of order, and utilities worth less than nothing because heavy building never eased.
+
+**Used in the running app:** Apple, JPMorgan, Rivian, Berkshire, TSMC, ExxonMobil and BlackRock; changing an assumption; the calculator; phone width for the Valuation tab and Tools. No browser errors.
+
+**Not tested:** S&P 500 figures against printed reports (only the earlier 12 companies were); the new balance sheet lines, such as goodwill, against printed reports; entering your own figures in the running app (automated tests only); Safari and screen readers.
+
 ## 2026-12-24, M3 part 1: all passing
 | Check | Result |
 |---|---|

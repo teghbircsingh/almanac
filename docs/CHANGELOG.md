@@ -9,7 +9,15 @@ tags:
 ---
 # Changelog
 
-## 0.3.0, in progress (2026-12-24): company pages, M3 part 1
+## 0.4.0 (2026-12-24): valuation and research summary, M3 part 2
+- **What changed:** each company page has a Valuation tab and a Summary tab, and Tools has a DCF calculator.
+- **Why:** a price means little until you know what it assumes.
+- **What you can do now:** compare bear, base and bull cases, change any assumption, see what growth today's price needs, and compare the price with the company's own past. Restart Almanac first.
+- **Fixed on the way:** for some years, General Mills, BlackRock, Procter & Gamble, Hershey and others showed only part of their revenue. DTE's revenue was missing.
+- **Checked:** the math against independent formulas, and every S&P 500 company the SEC had data for.
+- **Limits:** starting assumptions are simple rules, not forecasts, and your changes are not saved. See [Issues](ISSUES.md) 19 to 25.
+
+## 0.3.0 (2026-12-24): company pages, M3 part 1
 - **What changed:** search for a company, download it, and read its price history, key figures and statements. Select any figure to see its filing, date, method and earlier versions. Question marks open plain-language help.
 - **Why:** numbers are only useful if you can see where they came from and what they mean.
 - **What you can do now:** open Companies in the menu. Restart Almanac first, so the new server code runs.

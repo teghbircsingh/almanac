@@ -96,3 +96,12 @@ export function metricValue(
     unit === "percent" ? `${Math.abs(value * 100).toFixed(1)}%` : `${Math.abs(value).toFixed(1)}×`;
   return signed(Number((unit === "percent" ? value * 100 : value).toFixed(1)), text);
 }
+
+/** 0.055 gives 5.5%. */
+export const percent = (value: number) => metricValue(value, "percent", null);
+
+/** A share cannot be worth less than nothing, so a negative answer is said in words. */
+export function worth(value: number, unit: "share" | "equity" | "business", currency: string | null): string {
+  if (value < 0) return "Below zero";
+  return unit === "share" ? price(value) : bigMoney(value, currency);
+}

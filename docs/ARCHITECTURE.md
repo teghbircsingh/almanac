@@ -23,14 +23,17 @@ One Python process on this Mac serves the interface and a JSON API at `127.0.0.1
 | Sources | `ingest/sec.py`, `ingest/alpaca.py` | Turn each source's answer into rows |
 | Statements | `backend/app/fundamentals/` | Tags to statement lines, years and quarters |
 | Company page | `backend/app/companies.py`, `fundamentals/metrics.py` | Search, market value, ratios |
+| Valuation | `backend/app/valuation/` | `engine.py` is pure math; `company.py` picks a method and starting assumptions; `multiples.py` compares with the past |
+| Research summary | `backend/app/research.py` | Fixed rules over stored facts; no AI |
 | Help text | `backend/app/explain/` | One entry per line, metric or idea |
 | Prices | `backend/app/prices.py` | Adjusts for splits and dividends when asked |
 | Keys | `backend/app/keychain.py` | Reads and writes the macOS Keychain |
 
-**Planned modules:** `valuation/` (M3 part 2), `vault/` for Obsidian (M3B), `portfolio/` (M4), `discovery/` (M5), `options/` (M6), `macro/`, `briefs/` and `scheduler/` (M7), `research/` and `evals/` (M8).
+**Planned modules:** `vault/` for Obsidian (M3B), `portfolio/` (M4), `discovery/` (M5), `options/` (M6), `macro/`, `briefs/` and `scheduler/` (M7), AI memos and `evals/` (M8).
 
 ## Data rules
 - Statements are worked out from `facts` on request, never stored, so a mapping fix corrects every year at once.
+- Valuations are calculated on request and never stored. Changed assumptions travel with the request.
 - `fetches` records when each address was last read. Data under 6 hours old (24 for the ticker list) is not downloaded again.
 - Searching reads the saved ticker list only. Downloading the list is a separate request.
 - Company identity is an internal ID. Tickers are dated because they get reused.

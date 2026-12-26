@@ -1,4 +1,4 @@
-import { BookOpen, Calculator, ChartPie, Compass, Landmark, type LucideIcon, SlidersHorizontal } from "lucide-react";
+import { BookOpen, ChartPie, Compass, Landmark, type LucideIcon, SlidersHorizontal } from "lucide-react";
 import { EmptyState, Page } from "../components/ui";
 
 type Section = {
@@ -73,18 +73,6 @@ export const upcoming: Record<string, Section> = {
       ["Memos", "The case for, the case against, and what would settle it."],
       ["Journal", "Your reasoning, saved so it can't be rewritten later."],
       ["Track record", "Predictions against simple baselines, with sample size."],
-    ],
-  },
-  tools: {
-    title: "Tools",
-    intro: "Calculators for testing assumptions, not predicting the future.",
-    icon: Calculator,
-    milestone: 3,
-    headline: "The first calculators arrive with company valuations",
-    plans: [
-      ["Discounted cash flow", "What a business may be worth under your assumptions."],
-      ["Reverse DCF", "What today's price already assumes."],
-      ["Compounding", "How time, contributions and returns interact."],
     ],
   },
 };

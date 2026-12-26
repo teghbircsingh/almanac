@@ -87,6 +87,45 @@ class Facts:
         for r in rows:
             version = Version(r["value"], r["filed_on"], r["form"], r["url"])
             self._by_tag[r["tag"], r["unit"]][r["period_start"], r["period_end"]].append(version)
+        self._drop_partial_revenue()
+
+    def _drop_partial_revenue(self) -> None:
+        """Some companies put one part of their sales under the plain "Revenues" label.
+
+        General Mills, BlackRock and Hershey each did in some years. A lower figure alone proves
+        nothing: rebates (Mastercard) and hedging losses (EQT) truly push revenue below sales to
+        customers. So it is dropped only if it is under a quarter of those sales, or cannot be
+        the total: below the same year's first months, below the cost of goods in a profitable
+        year, or when all costs plus operating income add up to sales to customers instead.
+        """
+
+        def latest(tag: str) -> dict[Key, float]:
+            found = self._by_tag.get((tag, self.currency), {})
+            return {key: versions[-1].value for key, versions in found.items()}
+
+        def is_partial(key: Key, total: float, sales: float) -> bool:
+            if total < 0.25 * sales:
+                return True
+            if any(end < key[1] and value > total for end, value in so_far[key[0]]):
+                return True
+            if key not in profit:
+                return False
+            if profit[key] > 0 and any(cost.get(key, 0) > total for cost in goods):
+                return True
+            sums = [cost[key] + profit[key] for cost in costs if key in cost]
+            return any(abs(s - sales) < 0.005 * sales for s in sums)
+
+        plain, profit = latest("Revenues"), latest("OperatingIncomeLoss")
+        costs = [latest(tag) for tag in HELPERS["all_costs"].tags]
+        goods = [latest(tag) for tag in HELPERS["goods_costs"].tags]
+        so_far: dict[str, list[tuple[str, float]]] = defaultdict(list)
+        for (start, end), value in plain.items():
+            so_far[start].append((end, value))
+        for tag in ("RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet"):
+            for key, sales in latest(tag).items():
+                total = plain.get(key)
+                if total is not None and 0 <= total < 0.9 * sales and is_partial(key, total, sales):
+                    self._by_tag["Revenues", self.currency].pop(key, None)
 
     def series(self, line: Line, tag: str) -> dict[Key, list[Version]]:
         return self._by_tag.get((tag, self._unit[line.unit]), {})

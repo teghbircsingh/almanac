@@ -30,12 +30,15 @@ The live registry is the `sources` table, shown in Settings. **SEC EDGAR and Alp
 - **No verified free source:** call transcripts, analyst estimates, real options quotes, web traffic, app rankings.
 
 ## What the SEC data leaves out
+- The past of companies that now file under a new record, such as ExxonMobil.
 - Figures split by share class or business segment.
 - How precisely a number was rounded, so a later "57.0 billion" can look like a change from 57.048 billion.
 - Some recent foreign reports. TSMC's 2025 report has about 3,350 tagged figures; the service returns 2.
 - Tickers from the past. We record each ticker from the day we first see it.
 
 ## Sizes measured
+The S&P 500 with daily prices since 2016 took about 655 MB and 17 minutes to download.
+
 Twelve companies (295,000 facts) took 13 MB in the real database, about 1 MB each.
 
 Apple's company facts: 3.9 MB raw, 0.28 MB on the wire. Apple plus JPMorgan (76,000 facts) took 3.1 MB in a compact SQLite test table; the real schema has not been measured.

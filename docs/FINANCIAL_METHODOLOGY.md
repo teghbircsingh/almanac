@@ -9,7 +9,7 @@ tags:
 ---
 # Financial methodology
 
-Statement mapping and price adjustment are built (M2). **Valuation, options and statistics are approved designs, not built.**
+Statements, price adjustment and valuation are built. **Options and statistics are approved designs, not built.**
 
 ## How reported numbers become statements
 - **Tag order:** each line has a list of accepted tags in `lines.py`; the first with a figure for the period wins. Partial tags are left out, so a gap shows as unavailable.
@@ -36,17 +36,38 @@ Formulas are in `metrics.py`, and each has a help entry. Return on equity uses t
 What changed → second source → business quality → what the price implies → the opposing case → what would prove us wrong → classification. "Insufficient evidence" is a normal result. Label each claim as fact, estimate, interpretation or speculation.
 
 ## Valuation by business type
-| Type | Main method |
-|---|---|
-| Mature, profitable | Free-cash-flow DCF, historical multiples |
-| Unprofitable growth | Reverse DCF, scenarios, dilution, cash runway |
-| Banks, insurers | Residual income, price to tangible book; no standard DCF |
-| Cyclical | Mid-cycle earnings |
-| Conglomerate | Sum of the parts |
+| Type | How it is spotted | Method |
+|---|---|---|
+| Steady | Default | Discounted cash flow; margin from the last 3 years |
+| Cyclical | Industry code | Discounted cash flow; average margin of 10 years |
+| Not yet profitable | Operating losses | Discounted cash flow with guessed margins, plus how long the cash lasts |
+| Bank, insurer, investment firm | Industry code, except insurance brokers | Residual income; price to tangible book |
 
-Always show bear, base and bull with sensitivities, never one "fair value". Discount cash flow to the firm at WACC to get enterprise value, then subtract net debt and divide by diluted shares. Terminal growth must stay below the discount rate.
+You can switch the type. Sum of the parts is not possible (issue 16).
+
+**Cash flow forecast.** Ten years. Growth holds for five, then slows evenly to the final rate. The margin reaches its target in year five. Each year: sales × margin, minus tax on profits, minus reinvestment. Amounts are discounted from the end of each year. Value after year ten = next year's cash ÷ (discount rate − final growth). Take off debt, preferred stock and minority owners, add cash and investments, divide by diluted shares.
+
+**Residual income.** Value = today's book value + the discounted profit above what owners require. Return on equity holds for five years, then moves to its final level by year ten.
+
+**Starting assumptions.** Simple rules, not forecasts.
+| Input | Rule |
+|---|---|
+| Discount rate | 8%, 10% and 12% for every company |
+| Sales growth | The slower of 3 and 5-year growth, between −5% and 15% (25% if sales are under $10 billion). Bear and bull are at least 3 points either side |
+| Final growth | 2.5%, always below the discount rate |
+| Margin | Steady: base is a 3-year average, bear the lowest of 5 years, bull the highest. Unprofitable: 5%, 10% and 15%, which are guesses |
+| Tax | Average of 3 years, between 10% and 35% |
+| Reinvestment | 5-year average of after-tax operating profit that did not become free cash. Stock pay counts as a cost. From year ten: margin after tax × final growth ÷ discount rate, if lower |
+| Return on equity | 5-year average, no year above 30%. Bear and bull are halfway to the worst and best year |
+
+**What the price implies.** The same forecast run backwards: the growth, or return on equity, that gives exactly today's price.
+
+**Price against its own past.** For each past year, the price on the first trading day after that report came out, with only the figures known then. The usual range is the middle half of those years, and needs at least four.
+
+**Missing figures.** Missing debt is never zero: the page then values the whole business but gives no value per share. Figures you enter are marked as yours.
 
 ## Traps to test
+- General Mills, BlackRock and Hershey have put part of their sales under the plain "Revenues" label. Mastercard's lower figure is real: it is after rebates.
 - McDonald's lists debt due soon as long-term, because it can refinance it. Adding the parts counts it twice.
 - Caterpillar's debt due within a year is missing from the SEC feed. The repayment schedule fills the gap in annual reports only.
 - NVIDIA's label for debt securities leaves out the shares it holds.

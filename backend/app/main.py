@@ -14,7 +14,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import __version__, companies, db, keychain, storage
+from . import __version__, companies, db, keychain, research, storage
 from .config import Config, load_config
 from .explain import ENTRIES
 from .fundamentals.statements import statements
@@ -22,6 +22,9 @@ from .ingest import alpaca, sec
 from .ingest.client import NoDataError, SourceError
 from .logs import setup_logging
 from .market_hours import market_status
+from .valuation.company import CalculatorInput, Changes, calculate, value_company
+from .valuation.engine import AssumptionError
+from .valuation.multiples import multiples
 
 SECURITY_HEADERS = {
     "Content-Security-Policy": (
@@ -137,6 +140,10 @@ def create_app(config: Config | None = None) -> FastAPI:
     @app.exception_handler(SourceError)
     async def source_problem(_: Request, error: SourceError) -> JSONResponse:
         return JSONResponse({"detail": str(error)}, 404 if isinstance(error, NoDataError) else 502)
+
+    @app.exception_handler(AssumptionError)
+    async def assumption_problem(_: Request, error: AssumptionError) -> JSONResponse:
+        return JSONResponse({"detail": str(error)}, 422)
 
     @app.exception_handler(storage.StorageLimitError)
     async def storage_problem(_: Request, error: storage.StorageLimitError) -> JSONResponse:
@@ -280,6 +287,32 @@ def create_app(config: Config | None = None) -> FastAPI:
             if not conn.execute("SELECT 1 FROM companies WHERE id = ?", (company_id,)).fetchone():
                 raise HTTPException(404, NOT_LOADED)
             return statements(conn, company_id, period, as_of.isoformat() if as_of else None)
+
+    # Nothing is saved by the three routes below: they only calculate.
+    @app.post("/api/companies/{company_id}/valuation")
+    def company_valuation(company_id: int, changes: Changes) -> dict:
+        with db.session(config.db_path) as conn:
+            if (found := value_company(conn, company_id, changes)) is None:
+                raise HTTPException(404, NOT_LOADED)
+            return found
+
+    @app.get("/api/companies/{company_id}/multiples")
+    def company_multiples(company_id: int) -> dict:
+        with db.session(config.db_path) as conn:
+            if (found := multiples(conn, company_id)) is None:
+                raise HTTPException(404, NOT_LOADED)
+            return found
+
+    @app.get("/api/companies/{company_id}/summary")
+    def company_summary(company_id: int) -> dict:
+        with db.session(config.db_path) as conn:
+            if (found := research.summary(conn, company_id)) is None:
+                raise HTTPException(404, NOT_LOADED)
+            return found
+
+    @app.post("/api/tools/dcf")
+    def dcf_calculator(given: CalculatorInput) -> dict:
+        return calculate(given)
 
     @app.post("/api/backups", status_code=201)
     def create_backup() -> dict:

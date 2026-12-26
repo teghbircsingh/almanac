@@ -25,12 +25,21 @@ tags:
 | 12 | Quarterly statements were checked for consistency, not against printed reports | Medium | `statements.py` | Fixed for the latest 10-Q; older quarters unchecked |
 | 13 | A quarter's earnings per share are unavailable for the fourth quarter | Low | `statements.py` | Accepted |
 | 14 | Total debt is unavailable when a part is missing: Berkshire, JPMorgan, and Caterpillar between annual reports | Medium | SEC data | Open; the page explains |
-| 15 | No market value for foreign companies: the ordinary shares behind each US-traded share, and exchange rates, have no source yet | Medium | `companies.py` | Open, M3 part 2 |
+| 15 | No market value for foreign companies: the ordinary shares behind each US-traded share, and exchange rates, have no source yet | Medium | `companies.py` | Open; you can enter both in the Valuation tab |
 | 16 | Figures by division are not in the SEC feed, so sum-of-the-parts valuation is not possible yet | Medium | SEC data | Open |
 | 17 | Some lines stay unavailable because companies use private labels, such as Microsoft's depreciation and NVIDIA's marketable securities | Low | SEC data | Accepted |
 | 18 | Splits paid as share dividends are not used to restate per-share figures until a report shows them | Low | `statements.py` | Open |
+| 19 | Changed assumptions reset when you leave the page | Medium | Valuation | Open, M4 |
+| 20 | Faster growth does not raise reinvestment by itself, so high-growth cases can look too good | Medium | `valuation/` | Accepted; the help text says so |
+| 21 | Property companies need a cash measure that adds back depreciation. Ours values them too low, or not at all (BXP, Invitation Homes) | Medium | `valuation/` | Open; the page warns |
+| 22 | Companies with a new SEC record lose their history: ExxonMobil shows no statements, and Sysco cannot be downloaded | Medium | SEC data | Open |
+| 23 | Utilities and heavy borrowers often show a base case below zero, because debt exceeds the value of the forecast cash | Medium | `valuation/` | Open; the page warns |
+| 24 | Some revenue labels hold only part of sales. Contradictions are now caught, but one that nothing contradicts would still slip through | Medium | `statements.py` | Partly fixed |
+| 25 | Cash is missing for about one company in six, because they report it only together with restricted cash | Low | SEC data | Open; you can enter it |
 
 ## Fixed issues
+**24. Partial revenue (2026-12-24).** "Revenues" is now ignored for a year when it is under a quarter of sales to customers, below its own first months, below the cost of goods in a profitable year, or when costs plus profit add up to the larger figure. Mastercard and EQT, whose lower revenue is real, are unchanged. Tests cover each rule.
+
 **1. Restore path (2026-12-24).** The script changed folders before working out the file's full path. Now it does that first, and a missing file is reported as missing. Verified by restoring from another folder in the running app; a test repeats this.
 
 **2. Damaged database (2026-12-24).** Startup now explains the problem, lists recent backups and shows the restore command. A test runs the real program against a damaged file.
