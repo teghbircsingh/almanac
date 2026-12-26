@@ -38,7 +38,7 @@ tags:
 
 **Traps:** never touch the user's existing vaults. Valuations are estimates that change with the price, so a note needs the date and the assumptions used. Assumption changes are not saved yet (issue 19).
 
-**Recommended:** new session, larger model medium for the sync, standard model for the templates.
+**Recommended:** new session, larger model at medium effort for the sync, standard model for the templates.
 
 ## Find your way
 - **Learn:** [How Almanac works](HOW_IT_WORKS.md) · [Setup and problems](SETUP.md)

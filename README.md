@@ -1,0 +1,51 @@
+# Almanac
+
+A private stock research app that runs on your own Mac. It downloads what companies report to the SEC, shows where every number came from, and helps you test what a stock price assumes.
+
+It never places trades, and it never gives you one "fair value".
+
+![The calculator, showing how an example company's value changes with sales growth and the discount rate](docs/images/calculator.jpg)
+*The discounted cash flow calculator, with its built-in example company.*
+
+## What it does
+- **Company pages:** yearly and quarterly statements. Select any figure to see its filing, date and earlier versions.
+- **Valuation:** bear, base and bull cases, with a method that fits the type of business. You can change every assumption.
+- **What the price implies:** the sales growth, or return on equity for banks, needed to justify today's price.
+- **Price against its own past:** today's price ratios next to the company's usual range.
+- **Research summary:** what changed, points for and against, and what is missing. Fixed rules write it, not AI.
+- **Plain-language help:** a short explanation beside every metric.
+
+## Ideas behind it
+- **Missing means "unavailable", never zero.** If a company's debt is not in the data, the app says so and gives no value per share.
+- **The math is checked.** Valuation formulas are tested against independent results. Statement figures for 12 companies were compared with their annual reports.
+- **Your data stays with you.** Everything is in one database file on your Mac. Keys are kept in the macOS Keychain.
+
+## Run it
+You need a Mac with [Homebrew](https://brew.sh).
+
+```bash
+brew install uv node
+git clone https://github.com/teghbircsingh/almanac.git
+cd almanac
+./start.command
+```
+
+Your browser opens the app. In **Settings**, add a contact email, which the SEC asks for, then download a company. Daily prices are optional and need a free [Alpaca](https://alpaca.markets) account. More in [Setup](docs/SETUP.md).
+
+## Built with
+Python, FastAPI and SQLite for the data and math. React, TypeScript and Tailwind CSS for the interface.
+
+Run the tests:
+
+```bash
+(cd backend && uv run pytest -q)
+(cd frontend && npm ci && npm test)
+```
+
+## Where it stands
+Company research works from search to valuation. Next is saving research as Obsidian notes, then portfolio tracking, stock discovery, options and economic data. See the [roadmap](docs/TASKS.md) and [known issues](docs/ISSUES.md).
+
+**Learn more:** [How it works](docs/HOW_IT_WORKS.md) · [Financial methodology](docs/FINANCIAL_METHODOLOGY.md) · [Architecture](docs/ARCHITECTURE.md) · [Test results](docs/TEST_RESULTS.md)
+
+## Not financial advice
+This is a student project for learning and research. Its estimates rest on simple assumptions and can be wrong. SEC data has gaps, so check important figures against the original filing.

@@ -3,11 +3,15 @@ title: Changelog
 note_type: changelog
 status: active
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-26
 tags:
   - development
 ---
 # Changelog
+
+## 2026-12-26: project page
+- **What changed:** added a README with a screenshot, and moved the assistant's working rules to `AGENTS.md`.
+- **Why:** the project is now public on GitHub.
 
 ## 0.4.0 (2026-12-24): valuation and research summary, M3 part 2
 - **What changed:** each company page has a Valuation tab and a Summary tab, and Tools has a DCF calculator.

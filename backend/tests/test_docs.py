@@ -39,12 +39,14 @@ def test_properties(path):
     assert date.fromisoformat(found["created"]) <= date.fromisoformat(found["updated"])
 
 
-@pytest.mark.parametrize("path", [ROOT / "AGENTS.md", *DOCS], ids=lambda p: p.stem)
+@pytest.mark.parametrize(
+    "path", [ROOT / "AGENTS.md", ROOT / "README.md", *DOCS], ids=lambda p: p.stem
+)
 def test_links_and_code_blocks(path):
     text = path.read_text()
     assert text.count("\n```") % 2 == 0, "a code block is not closed"
     if path.parent.name == "specs":
-        return  # the user's own words, kept exactly
+        return  # the user's own requirements
     prose = re.sub(r"```.*?```", "", text, flags=re.S)
     for target in re.findall(r"\]\(([^)]+)\)", prose):
         if not target.startswith(("http://", "https://")):
