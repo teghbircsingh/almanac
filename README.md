@@ -42,7 +42,7 @@ Run the tests:
 ```
 
 ## Where it stands
-Company research works from search to valuation. Next is saving research as Obsidian notes, then portfolio tracking, stock discovery, options and economic data. See the [roadmap](docs/TASKS.md) and [known issues](docs/ISSUES.md).
+Company research works from search to valuation. Next is an interactive map of how companies depend on each other, then saving research as Obsidian notes, portfolio tracking, stock discovery, options and economic data. See the [roadmap](docs/TASKS.md) and [known issues](docs/ISSUES.md).
 
 **Learn more:** [How it works](docs/HOW_IT_WORKS.md) · [Financial methodology](docs/FINANCIAL_METHODOLOGY.md) · [Architecture](docs/ARCHITECTURE.md) · [Test results](docs/TEST_RESULTS.md)
 

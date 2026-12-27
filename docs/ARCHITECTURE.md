@@ -3,7 +3,7 @@ title: Architecture
 note_type: design
 status: active
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-26
 tags:
   - development
 ---
@@ -29,7 +29,7 @@ One Python process on this Mac serves the interface and a JSON API at `127.0.0.1
 | Prices | `backend/app/prices.py` | Adjusts for splits and dividends when asked |
 | Keys | `backend/app/keychain.py` | Reads and writes the macOS Keychain |
 
-**Planned modules:** `vault/` for Obsidian (M3B), `portfolio/` (M4), `discovery/` (M5), `options/` (M6), `macro/`, `briefs/` and `scheduler/` (M7), AI memos and `evals/` (M8).
+**Planned modules:** `connections/` (M3A), `vault/` for Obsidian (M3B), `portfolio/` (M4), `discovery/` (M5), `options/` (M6), `macro/`, `briefs/` and `scheduler/` (M7), AI memos and `evals/` (M8).
 
 ## Data rules
 - Statements are worked out from `facts` on request, never stored, so a mapping fix corrects every year at once.

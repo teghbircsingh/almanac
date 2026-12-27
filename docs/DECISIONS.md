@@ -3,7 +3,7 @@ title: Decisions
 note_type: decisions
 status: active
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-26
 tags:
   - development
 ---
@@ -108,3 +108,20 @@ tags:
 **Problem:** figures from one source cannot support a verdict.
 **Chosen:** fixed rules list what changed, points for and against, gaps, and questions for you. The status is always "Insufficient evidence".
 **Good:** every sentence traces to a stored figure. **Bad:** you still have to do the thinking.
+
+## 26. The relationship map comes before Obsidian (2026-12-26)
+**Problem:** company notes should link to related companies, but there are no stored relationships to link.
+**Chosen:** M3A builds the relationship data and a first map, then M3B writes notes from it.
+**Alternatives:** Obsidian first, then rework every company note.
+**Good:** notes have real links from the start. **Bad:** Obsidian arrives one milestone later.
+
+## 27. A small, checked map rather than a large, automatic one (2026-12-26)
+**Problem:** filings describe relationships in sentences, and reading them automatically produces mistakes that look like facts.
+**Chosen:** every connection is checked in its document, and the map grows with the companies you research.
+**Alternatives:** buy a dataset (costs money); extract with AI at scale (errors, and heavy use).
+**Good:** each line can be trusted. **Bad:** it starts small and will always have gaps.
+
+## 28. React Flow for the map (2026-12-26)
+**Problem:** the map must be interactive, readable and usable by keyboard.
+**Chosen:** React Flow, because its nodes are ordinary page elements. Comparison in [Connections](CONNECTIONS.md).
+**Good:** matches our design with little code. **Bad:** slow with many hundreds of nodes, which we do not show.

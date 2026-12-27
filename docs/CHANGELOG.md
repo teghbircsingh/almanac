@@ -9,6 +9,11 @@ tags:
 ---
 # Changelog
 
+## 2026-12-26: visual learning and connections planned
+- **What changed:** saved the new requirements, designed the relationship map, and gave every new feature a milestone. No app code changed.
+- **Why:** so the map's data is ready before Obsidian notes link to it.
+- **What you can do now:** read [Connections](CONNECTIONS.md) and the [roadmap](TASKS.md).
+
 ## 2026-12-26: project page
 - **What changed:** added a README with a screenshot, and moved the assistant's working rules to `AGENTS.md`.
 - **Why:** the project is now public on GitHub.

@@ -3,7 +3,7 @@ title: Obsidian second brain
 note_type: design
 status: planned
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-26
 tags:
   - development
 ---
@@ -103,11 +103,12 @@ Until M7, notes update only while Almanac is open. M7 adds an optional macOS bac
 | Now | Project docs work in Obsidian; both specs saved | 20 |
 | M2 | Development and concept notes as new ideas appear | 20, 21 |
 | M3 | One explanation file per metric, shown as in-app help | 14, 15 |
-| **M3B** | Connect a vault, safe sync, privacy, conflicts, company profiles, Learn, App Guide and Development notes, settings panel | 2, 4, 9, 12, 13 (links), 14-16, 20-24, 26, 27 |
+| M3A | Relationship data that notes can link to | 13 |
+| **M3B** | Connect a vault, safe sync, privacy, conflicts, company profiles with their connections, Learn, App Guide and Development notes, settings panel | 2, 4, 9, 12, 13 (links), 14-16, 20-24, 26, 27 |
 | M4 | Journal and decision notes, lessons | 18 |
 | M5 | Discovery and alternative-data notes, What Changed, Mark as reviewed | 3, 11 |
 | M6 | Options research and options lessons | 14-16 |
-| M7 | Background service, full Home note, morning, evening and weekly briefs, macro notes, relationship links | 5-8, 13, 25 |
+| M7 | Background service, full Home note, morning, evening and weekly briefs, macro notes, industry maps | 5-8, 13, 25 |
 | M8 | Thesis notes and addendums, retrospectives, monthly to annual reviews, research performance, knowledge checks, creative features | 8, 10, 17, 19, 28 |
 | M9 | Vault failure tests, archiving, interview-ready project guide | 24, 27, 28 |
 

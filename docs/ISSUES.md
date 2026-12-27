@@ -3,7 +3,7 @@ title: Issues
 note_type: issues
 status: active
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-26
 tags:
   - development
 ---
@@ -36,6 +36,7 @@ tags:
 | 23 | Utilities and heavy borrowers often show a base case below zero, because debt exceeds the value of the forecast cash | Medium | `valuation/` | Open; the page warns |
 | 24 | Some revenue labels hold only part of sales. Contradictions are now caught, but one that nothing contradicts would still slip through | Medium | `statements.py` | Partly fixed |
 | 25 | Cash is missing for about one company in six, because they report it only together with restricted cash | Low | SEC data | Open; you can enter it |
+| 26 | This Mac had 5.7 GB free on 2026-12-26. Downloads pause below 5 GB | Medium | Storage | Open; free some space |
 
 ## Fixed issues
 **24. Partial revenue (2026-12-24).** "Revenues" is now ignored for a year when it is under a quarter of sales to customers, below its own first months, below the cost of goods in a profitable year, or when costs plus profit add up to the larger figure. Mastercard and EQT, whose lower revenue is real, are unchanged. Tests cover each rule.
