@@ -12,6 +12,8 @@ A private stock research app that runs on your own Mac. It downloads what compan
 - **What the price implies:** the sales growth, or return on equity for banks, needed to justify today's price.
 - **Price against its own past:** today's price ratios next to the company's usual range.
 - **Research summary:** what changed, points for and against, and what is missing. Fixed rules write it, not AI.
+- **Connections map:** who supplies, buys from, owns and competes with 12 AI and chip companies. Every line links to the filing that proves it.
+- **Metric warnings:** a note when a company's own figures suggest a number looks better than it is.
 - **Plain-language help:** a short explanation beside every metric.
 
 ## Ideas behind it
@@ -42,7 +44,7 @@ Run the tests:
 ```
 
 ## Where it stands
-Company research works from search to valuation. Next is an interactive map of how companies depend on each other, then saving research as Obsidian notes, portfolio tracking, stock discovery, options and economic data. See the [roadmap](docs/TASKS.md) and [known issues](docs/ISSUES.md).
+Company research works from search to valuation. A first map shows how 12 AI and chip companies depend on each other. Next is saving research as Obsidian notes, then portfolio tracking, stock discovery, options and economic data. See the [roadmap](docs/TASKS.md) and [known issues](docs/ISSUES.md).
 
 **Learn more:** [How it works](docs/HOW_IT_WORKS.md) · [Financial methodology](docs/FINANCIAL_METHODOLOGY.md) · [Architecture](docs/ARCHITECTURE.md) · [Test results](docs/TEST_RESULTS.md)
 

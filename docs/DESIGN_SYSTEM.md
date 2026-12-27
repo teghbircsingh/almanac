@@ -3,7 +3,7 @@ title: Design system
 note_type: design
 status: active
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-26
 tags:
   - development
 ---
@@ -28,6 +28,7 @@ Muted, positive, negative and gold are darker than the original brief so text re
 - **Shared parts:** `Dialog` for details, `Toggle` for one choice from a few, `Explain` for help beside a label.
 - **Figures in tables:** `c` means calculated, `*` means a note or earlier version, a dash means unavailable. Each opens its details.
 - **Charts:** one line in accent, thin gridlines, no second axis. Values are readable by mouse, arrow keys and a table.
+- **Map:** solid line direct, long dashes indirect, gold dots ended. Arrow points to who receives. Thickness only for a disclosed share. Undisclosed parties have a dashed border and a question mark. Small text stays readable: the map zooms to the company you open and does not shrink everything.
 - **Layout:** 16px card corners, no shadows, no cards inside cards, 44px minimum touch targets.
 - **Access:** skip link, visible focus, focus moves to the page heading, reduced motion respected.
 - **Copy:** plain, short, American spelling, no hype.

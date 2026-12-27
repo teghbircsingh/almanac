@@ -7,6 +7,7 @@ import { Statements } from "../components/Statements";
 import { Summary } from "../components/Summary";
 import { Button, Card, Change, Loading, Page, Problem } from "../components/ui";
 import { Valuation } from "../components/Valuation";
+import { Warnings } from "../components/Warnings";
 import { bigMoney, calendarDate, dateTime, metricValue, price } from "../format";
 
 function Row({ metric, currency }: { metric: Metric; currency: string | null }) {
@@ -247,7 +248,16 @@ function CompanyPage({ id }: { id: string }) {
                 <p>Unavailable. No price history has been downloaded for this company.</p>
               </Card>
             )}
+            <Warnings key={version} companyId={c.id} />
             <KeyFigures company={c} />
+            {c.map_key && (
+              <p>
+                <Link to={`/connections?center=${c.map_key}`} className="underline underline-offset-4">
+                  See who {c.name} depends on
+                </Link>{" "}
+                <span className="text-muted">on the Connections map.</span>
+              </p>
+            )}
             <p className="text-muted">
               Nothing in Almanac says whether the shares are worth buying. The Summary and Valuation
               tabs help you work that out.

@@ -9,6 +9,13 @@ tags:
 ---
 # Changelog
 
+## 0.5.0 (2026-12-26): connections map and metric warnings, M3A
+- **What changed:** a Connections page maps who supplies, buys from, owns and competes with 12 AI and chip companies. Company pages show warnings when a figure can look better than it is.
+- **Why:** a company's results depend on others, and one good number can mislead.
+- **What you can do now:** open Connections, select a line to see why it exists and its document, open more companies, filter, and save a map. Restart Almanac first.
+- **Database:** migration `0003` replaces the empty `relationships` table with four new ones.
+- **Limits:** the map is small and has gaps, because most companies do not name customers or suppliers. See [Issues](ISSUES.md) 27 to 30.
+
 ## 2026-12-26: visual learning and connections planned
 - **What changed:** saved the new requirements, designed the relationship map, and gave every new feature a milestone. No app code changed.
 - **Why:** so the map's data is ready before Obsidian notes link to it.

@@ -8,7 +8,7 @@ from typing import Literal
 class Entry:
     id: str
     title: str
-    category: Literal["income", "balance", "cash_flow", "metric", "idea"]
+    category: Literal["income", "balance", "cash_flow", "metric", "idea", "warning"]
     what: str
     why: str
     watch_out: str
@@ -422,4 +422,68 @@ ENTRIES = (
           "It shows whether today's price is high or low for this company.",
           "The past range may have been wrong too, and a changed business deserves a new one.",
           related=("price_to_earnings", "price_to_sales")),
+    # --- metric warnings: shown only when a company's own figures trigger one ---
+    Entry("warn_low_pe", "Low price against earnings", "warning",
+          "The price looks low next to last year's profit, compared with this company's own past.",
+          "It can be a bargain. It can also mean buyers expect profit to fall.",
+          "Shown when price to earnings is below its usual range while profit is falling, or while "
+          "the profit margin is far above its own average.",
+          related=("price_to_earnings", "usual_range", "cyclical")),
+    Entry("warn_growth", "Growth that costs money", "warning",
+          "Sales are growing fast, but profit from the business fell or cash went out.",
+          "Growth only helps owners if it ends up earning more than it costs.",
+          "Shown when revenue grew over 15% while operating income fell, or while free cash flow "
+          "was negative. Young companies often do this on purpose.",
+          related=("revenue_growth", "operating_income", "free_cash_flow")),
+    Entry("warn_bought_growth", "Growth that was bought", "warning",
+          "Sales grew in a year when the company also bought other businesses.",
+          "Buying a company adds its sales at once. That says little about the original business.",
+          "Shown when revenue grew over 10% and goodwill rose by more than a tenth of the year "
+          "before's revenue. Goodwill is what was paid above the value of what was bought.",
+          related=("goodwill", "revenue_growth")),
+    Entry("warn_dividend", "High dividend yield", "warning",
+          "The yearly dividend is large next to the price.",
+          "A yield also rises when the price falls, and a dividend can be cut.",
+          "Shown when the yield is above 4% and the dividend took more than free cash flow, or "
+          "the price fell over 20% in a year.",
+          "Dividends paid ÷ market value", ("dividends_paid", "payout", "free_cash_flow")),
+    Entry("warn_roe", "High return on equity from thin equity", "warning",
+          "Profit looks high next to equity partly because there is little equity.",
+          "Debt and buybacks shrink equity, which lifts this ratio even if the business is the "
+          "same.",
+          "Shown when return on equity is above 20% and equity is under a quarter of assets. "
+          "Banks are left out, because thin equity is normal for them.",
+          related=("return_on_equity", "equity", "total_debt")),
+    Entry("warn_book", "Low price against book value", "warning",
+          "The shares cost less than the equity in the accounts.",
+          "That can be a bargain, or a sign that the assets are worth less than stated.",
+          "Shown when price to book is below 1 while the company made a loss, or earned under 5% "
+          "on its equity.",
+          related=("price_to_book", "return_on_equity")),
+    Entry("warn_cash_flow", "A jump in free cash flow", "warning",
+          "Free cash flow rose much faster than profit.",
+          "Collecting bills early, paying suppliers late or pausing projects lifts cash once. "
+          "It may not repeat.",
+          "Shown when free cash flow rose over 40% and grew at least three times as much as net "
+          "income.",
+          related=("free_cash_flow", "operating_cash_flow", "capital_spending")),
+    Entry("warn_low_debt", "Little debt, weaker business", "warning",
+          "The company owes little, but its sales or profit are shrinking.",
+          "Low debt gives time. It does not fix a business that is getting smaller.",
+          "Shown when debt is under a tenth of assets and revenue fell, or operating income fell "
+          "over 20%. Leases and purchase promises are not counted as debt here.",
+          related=("total_debt", "revenue_growth", "operating_income")),
+    Entry("warn_cash", "A lot of cash, and a claim on it", "warning",
+          "The company holds a lot of cash, but it also owes more than that or is using it up.",
+          "Cash is only spare once debts and future losses are covered.",
+          "Shown when cash is over 15% of assets, and debt is larger than cash or free cash flow "
+          "is negative. Investments are not counted as cash here.",
+          related=("cash", "total_debt", "debt_minus_cash")),
+    Entry("warn_peak", "Profit may be near a peak", "warning",
+          "The profit margin is far above this company's own average.",
+          "In a cyclical business, the best year often comes just before a worse one. The shares "
+          "then look cheapest at the wrong moment.",
+          "Shown for cyclical industries when the operating margin is the highest of at least "
+          "four years and over 1.3 times their average. It may also mean the business improved.",
+          related=("cyclical", "operating_margin", "price_to_earnings")),
 )  # fmt: skip

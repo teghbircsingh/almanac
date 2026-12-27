@@ -142,6 +142,7 @@ export type Overview = {
   };
   metrics: Metric[];
   warnings: string[];
+  map_key: string | null;
 };
 /** [day, close as traded, split-adjusted, total return] */
 export type PriceDay = [string, number, number, number];
@@ -292,3 +293,96 @@ export type DcfResult = {
   implied_growth: number | null;
   sensitivity: Sensitivity;
 };
+
+export type Warning = {
+  id: string;
+  title: string;
+  because: string;
+  check: string;
+  sources: { label: string; filed_on: string; url: string | null }[];
+};
+export type Evidence = {
+  publisher: string;
+  document: string;
+  url: string;
+  filed_on: string;
+  period_end: string;
+  summary: string;
+  find_text: string;
+  amount: number | null;
+  unit: "percent" | "USD" | "EUR" | null;
+  amount_of: string | null;
+  is_share: number;
+};
+export type Connection = {
+  key: string;
+  from: string;
+  to: string;
+  type: string;
+  two_way: boolean;
+  direct: boolean;
+  confidence: "confirmed" | "reported" | "inferred";
+  active: boolean;
+  summary: string;
+  provides: string | null;
+  depends: string | null;
+  importance: string | null;
+  limits: string;
+  first_seen: string;
+  last_checked: string;
+  added_by: "almanac" | "user";
+  evidence: Evidence[];
+  amount: Evidence | null;
+};
+export type MapEntity = {
+  key: string;
+  name: string;
+  kind: string;
+  ticker: string | null;
+  sector: string | null;
+  country: string | null;
+  note: string | null;
+  company_id: number | null;
+  distance: number;
+  parent: string | null;
+  open: boolean;
+  hidden: number;
+};
+export type ConnectionKind = {
+  id: string;
+  label: string;
+  out: string;
+  into: string;
+  direct: boolean;
+  two_way: boolean;
+  why: string;
+  effect: string;
+  weaken: string;
+  strengthen: string;
+  monitor: string;
+};
+export type ConnectionMap = {
+  center: string;
+  nodes: MapEntity[];
+  links: Connection[];
+  kinds: ConnectionKind[];
+  left_out: number;
+  most: number;
+};
+export type Directory = {
+  entities: { key: string; name: string; ticker: string | null; sector: string | null; connections: number }[];
+  total: number;
+  checked_on: string | null;
+};
+export type Spot = { x: number; y: number };
+export type MapView = {
+  center: string;
+  opened: string[];
+  hidden_types: string[];
+  direct_only: boolean;
+  show_ended: boolean;
+  sector: string;
+  country: string;
+  spots: Record<string, Spot>;
+};
+export type SavedView = { id: number; name: string; created_at: string; state: MapView };

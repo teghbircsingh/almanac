@@ -14,8 +14,8 @@ tags:
 | M1 ✓ | Docs, shell, design system, database | One-command start; tests pass | Standard medium |
 | M2 ✓ | SEC and price data | 12 varied companies match their filings | Larger medium |
 | M3 ✓ | Search, company page, statements, valuation, summary, in-app metric help | A stock can be researched start to finish | Larger medium (math), Standard (screens) |
-| **M3A** | Connections: relationship data, first interactive map, metric warnings | Checklist in [Connections](CONNECTIONS.md) passes | Larger medium (data), Standard high (map) |
-| M3B | Obsidian foundation: safe sync, company profiles with their connections, Learn and App Guide notes | Checklist in [Obsidian](OBSIDIAN.md) passes | Larger medium (sync), Standard (templates) |
+| M3A ✓ | Connections: relationship data, first interactive map, metric warnings | Checklist in [Connections](CONNECTIONS.md) passes | Larger medium (data), Standard high (map) |
+| **M3B** | Obsidian foundation: safe sync, company profiles with their connections, Learn and App Guide notes | Checklist in [Obsidian](OBSIDIAN.md) passes | Larger medium (sync), Standard (templates) |
 | M3C | Visual learning: where each $100 of sales goes, profit to cash, driver tree, compare two companies, correlation | Every picture matches the stored figures | Larger medium (math), Standard (screens) |
 | M4 | Portfolio, imports, journal and its notes, thesis and assumption cards, paper watchlist, same-bet checker | Returns match worked examples | Standard high |
 | M5 | Discovery, question-based screens, filing changes, alternative data, What Changed, Mark as reviewed | Each card shows evidence and gaps | Standard high |
@@ -51,11 +51,11 @@ Section numbers are from [VISUAL_SPEC](specs/VISUAL_SPEC.md).
 ## Feature status
 | Status | Features |
 |---|---|
-| Verified (tests, and used in the running app) | Start and stop, Home, Settings, backup and restore, phone layout, SEC company download, statement mapping, price download, adjusted prices, Keychain storage, company search, company page, price chart, figure sources, metric help, valuation, price against its own past, research summary, DCF calculator |
-| Tested (automated only) | Storage guard, log redaction, crash recovery, append-only history, web protections |
+| Verified (tests, and used in the running app) | Start and stop, Home, Settings, backup and restore, phone layout, SEC company download, statement mapping, price download, adjusted prices, Keychain storage, company search, company page, price chart, figure sources, metric help, valuation, price against its own past, research summary, DCF calculator, connections map, saved maps, metric warnings that need no price |
+| Tested (automated only) | Storage guard, log redaction, crash recovery, append-only history, web protections, metric warnings that need a price, note text for connections |
 | Implemented, waiting for data | Tables for portfolios and theses |
 | In progress | Nothing |
-| Planned | Everything in M3A to M9 |
+| Planned | Everything in M3B to M9 |
 | Blocked | Nothing |
 | Deferred | Desktop wrapper, local AI model, brokerage connection |
 | Not possible free | Licensed transcripts, analyst estimates, real options quotes, full supplier and customer lists |

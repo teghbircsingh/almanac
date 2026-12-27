@@ -3,7 +3,7 @@ title: How Almanac works
 note_type: explanation
 status: active
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-26
 tags:
   - development
 ---
@@ -83,6 +83,14 @@ Passing tests prove only what they check. The first restore bug passed every tes
 **Residual income.** For banks: what the owners have put in, plus the profit above the return they require. A bank that earns exactly the required return is worth its book value.
 
 **Sensitivity table.** The same sum with two assumptions changed at a time. If a small change flips your conclusion, the conclusion is weak.
+
+**Graph (nodes and links).** Not a chart: a set of things (nodes) joined by lines (links). On the Connections page each company is a node and each relationship is a link. Direction matters, because "TSMC supplies NVIDIA" is not the same as the reverse.
+
+**Walking a graph.** To find who is near a company, the program visits its neighbors, then theirs. It keeps a list of places already visited. Without that list, NVIDIA to TSMC to AMD and back to NVIDIA would go round forever.
+
+**Customer concentration.** How much of a company's sales comes from a few customers. US companies must report any customer above 10% of sales, but they need not name it. If one customer is 22% of sales, losing it would hurt.
+
+**Direct and indirect.** Direct means the two companies deal with each other. Competitors are indirect: they affect each other through customers, not through a contract.
 
 **Query.** A question put to the database. Typing "apple" in search asks for every listing whose name or ticker matches, best match first.
 

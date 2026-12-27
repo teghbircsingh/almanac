@@ -125,3 +125,18 @@ tags:
 **Problem:** the map must be interactive, readable and usable by keyboard.
 **Chosen:** React Flow, because its nodes are ordinary page elements. Comparison in [Connections](CONNECTIONS.md).
 **Good:** matches our design with little code. **Bad:** slow with many hundreds of nodes, which we do not show.
+
+## 29. Our own placement for the map (2026-12-26)
+**Problem:** the planned tool, `d3-force`, pushes cards apart like magnets, so a card's position means nothing and changes each time.
+**Chosen:** fixed places worked out by our code: suppliers left, customers right, owners above, competitors below.
+**Good:** position carries meaning, cards stay put, and a test proves none overlap. **Bad:** with many companies open, lines cross.
+
+## 30. An unnamed customer is never matched to a name (2026-12-26)
+**Problem:** Arista named Microsoft and Meta with shares for 2024, then gave similar shares for 2025 without names.
+**Chosen:** the named lines keep the 2024 shares and say so. The 2025 shares are mentioned as a limit, not joined to a name.
+**Good:** nothing on the map is a guess. **Bad:** the newest figure is not on the line.
+
+## 31. Warnings use simple, fixed cut-offs (2026-12-26)
+**Problem:** a warning shown on every company would be ignored.
+**Chosen:** ten rules that need two facts to agree, such as a high return on equity and thin equity. Cut-offs are in [Methodology](FINANCIAL_METHODOLOGY.md).
+**Good:** on 20 real companies, 7 had one or two warnings and 13 had none. **Bad:** the cut-offs are judgment, not science.

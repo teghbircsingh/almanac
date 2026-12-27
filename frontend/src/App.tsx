@@ -1,7 +1,7 @@
-import { BookOpen, Building2, Calculator, ChartPie, Compass, House, Landmark, Menu, Settings as Gear, SlidersHorizontal, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { BookOpen, Building2, Calculator, ChartPie, Compass, House, Landmark, Menu, Settings as Gear, SlidersHorizontal, Waypoints, X } from "lucide-react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router";
-import { Page } from "./components/ui";
+import { Loading, Page } from "./components/ui";
 import { Companies } from "./pages/Companies";
 import { Company } from "./pages/Company";
 import { Design } from "./pages/Design";
@@ -10,9 +10,13 @@ import { Settings } from "./pages/Settings";
 import { Tools } from "./pages/Tools";
 import { Upcoming, upcoming } from "./pages/Upcoming";
 
+// Loaded only when opened, because the map library is large.
+const Connections = lazy(() => import("./pages/Connections").then((m) => ({ default: m.Connections })));
+
 const nav = [
   ["/", "Home", House],
   ["/companies", "Companies", Building2],
+  ["/connections", "Connections", Waypoints],
   ["/discover", "Discover", Compass],
   ["/portfolio", "Portfolio", ChartPie],
   ["/markets", "Markets", Landmark],
@@ -98,6 +102,14 @@ export function App() {
           ))}
           <Route path="/companies" element={<Companies />} />
           <Route path="/companies/:id" element={<Company />} />
+          <Route
+            path="/connections"
+            element={
+              <Suspense fallback={<Loading label="Opening the map…" />}>
+                <Connections />
+              </Suspense>
+            }
+          />
           <Route path="/tools" element={<Tools />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/design" element={<Design />} />

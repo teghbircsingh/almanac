@@ -3,7 +3,7 @@ title: Data sources
 note_type: reference
 status: active
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-26
 tags:
   - development
 ---
@@ -23,6 +23,8 @@ The live registry is the `sources` table, shown in Settings. **SEC EDGAR and Alp
 | BEA | GDP, PCE | Not tested | Free key needed |
 | USAspending, Federal Register, GitHub | Alternative data | Reachable | M5 |
 | NYSE calendar | Market hours | 2026-2028 dates match our rules | Taken from a search summary of NYSE's page |
+
+**Annual reports read for the map (2026-12-26):** 13 documents from www.sec.gov, sent with the user's permission to use their contact email. Each connection keeps the link, filing date and the words to search for. TSMC and ASML file a 20-F, the yearly report for foreign companies.
 
 ## Rejected or limited
 - **FRED:** legal terms forbid storing or caching through the API, and use in developing AI. https://fred.stlouisfed.org/legal/

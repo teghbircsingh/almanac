@@ -4,6 +4,7 @@ import sqlite3
 from datetime import date
 
 from . import prices
+from .connections import key_for_cik
 from .fundamentals.metrics import is_financial, metrics
 from .fundamentals.statements import statements
 
@@ -147,5 +148,5 @@ def overview(conn: sqlite3.Connection, company_id: int) -> dict | None:
             conn, company_id, last, statements(conn, company_id, "quarterly"), yearly
         ),
         "metrics": metrics(yearly["periods"], company["sic_code"]),
-        "warnings": yearly["warnings"],
+        "warnings": yearly["warnings"], "map_key": key_for_cik(conn, company["cik"]),
     }  # fmt: skip

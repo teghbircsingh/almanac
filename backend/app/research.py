@@ -63,7 +63,7 @@ def _moved(now: float, before: float) -> str:
     return f"{'rose' if change > 0 else 'fell'} {percent(abs(change))}"
 
 
-def _source(period: dict, *lines: str) -> list[dict]:
+def source(period: dict, *lines: str) -> list[dict]:
     """The newest filing behind the figures used."""
     used = [period["figures"][x] for x in lines if x in period["figures"]]
     if not used:
@@ -96,7 +96,7 @@ def _changes(books: Books) -> list[dict]:
             a, b = value_of(now, line), value_of(before, line)
             if a is None or b is None:
                 continue
-            sources = _source(now, line) + _source(before, line)
+            sources = source(now, line) + source(before, line)
             what = f"{now['label']}: {name.lower()} was {money(a, books.currency)}"
             if b > 0 and a > 0:
                 text = f"{what}. It {_moved(a, b)} from {money(b, books.currency)} in {compared}."
@@ -110,7 +110,7 @@ def _changes(books: Books) -> list[dict]:
         a, b = value_of(now, "shares_diluted"), value_of(before, "shares_diluted")
         if a and b and 350 <= days_between(now["end"], before["end"]) <= 380:
             text = f"The average diluted share count {_moved(a, b)} in the {_lower(now['label'])}."
-            said.append(_say(CALCULATED, text, _source(now, "shares_diluted"), "shares_diluted"))
+            said.append(_say(CALCULATED, text, source(now, "shares_diluted"), "shares_diluted"))
     return said
 
 
@@ -129,7 +129,7 @@ def _quality(books: Books, financial: bool) -> list[dict]:
             f"Operating margin averaged {percent(mean(margins))} over the last {len(margins)} "
             f"years, between {percent(min(margins))} and {percent(max(margins))}. It was "
             f"{percent(margins[0])} in the latest year.",
-            _source(years[0], "operating_income", "revenue"), "operating_margin",
+            source(years[0], "operating_income", "revenue"), "operating_margin",
         ))  # fmt: skip
     returns = books.returns(5)
     if len(returns) >= 3 and mean(returns) < 1:  # tiny equity after buybacks says nothing
@@ -137,20 +137,20 @@ def _quality(books: Books, financial: bool) -> list[dict]:
             CALCULATED,
             f"Net income was {percent(mean(returns))} of opening equity on average over the last "
             f"{len(returns)} years, and {percent(returns[0])} in the latest.",
-            _source(years[0], "net_income", "equity"), "return_on_equity",
+            source(years[0], "net_income", "equity"), "return_on_equity",
         ))  # fmt: skip
     if not financial and (ratio := _cash_conversion(books)):
         said.append(_say(
             CALCULATED,
             f"Over the last {ratio[1]} years, each dollar of net income came with "
             f"${ratio[0]:.2f} of free cash flow.",
-            _source(years[0], "free_cash_flow", "net_income"), "free_cash_flow",
+            source(years[0], "free_cash_flow", "net_income"), "free_cash_flow",
         ))  # fmt: skip
     growth = [(n, g) for n in (3, 5, 10) if (g := books.growth(n)) is not None]
     if growth:
         parts = ", ".join(f"{percent(g)} a year over {n} years" for n, g in growth)
         said.append(_say(CALCULATED, f"Sales growth has averaged {parts}.",
-                         _source(books.annual[0], "revenue"), "revenue_growth"))  # fmt: skip
+                         source(books.annual[0], "revenue"), "revenue_growth"))  # fmt: skip
     return said
 
 
@@ -167,7 +167,7 @@ def _strength(books: Books, financial: bool) -> list[dict]:
     said, balance = [], books.balance
     if balance is None:
         return said
-    sources, when = _source(balance, "equity", "cash", "total_assets"), balance["label"]
+    sources, when = source(balance, "equity", "cash", "total_assets"), balance["label"]
     day = when.split(" ended ")[-1]
     equity = value_of(balance, "equity")
     if financial:
@@ -177,7 +177,7 @@ def _strength(books: Books, financial: bool) -> list[dict]:
                 CALCULATED,
                 f"On {day}, equity was {percent(equity / assets)} of total assets. For a bank or "
                 "insurer this thin cushion is normal, and regulators watch it.",
-                _source(balance, "equity", "total_assets"), "equity",
+                source(balance, "equity", "total_assets"), "equity",
             ))  # fmt: skip
         return said
     debt, cash = books.latest("total_debt"), books.held("cash")
@@ -197,7 +197,7 @@ def _strength(books: Books, financial: bool) -> list[dict]:
         said.append(_say(
             CALCULATED,
             f"On {day}, current assets were {current / due:.1f} times the bills due within a year.",
-            _source(balance, "current_assets", "current_liabilities"), "current_ratio",
+            source(balance, "current_assets", "current_liabilities"), "current_ratio",
         ))  # fmt: skip
     if equity is not None and equity <= 0:
         said.append(_say(FACT, f"Shareholders' equity was {money(equity, books.currency)} on "
@@ -258,7 +258,7 @@ def _signs(books: Books, value: dict, financial: bool) -> tuple[list[dict], list
         return good, bad
 
     def add(where, text, *lines, about):
-        where.append(_say(CALCULATED, text, _source(years[0], *lines), about))
+        where.append(_say(CALCULATED, text, source(years[0], *lines), about))
 
     if (g := books.growth(1)) is not None:
         if g < 0:
@@ -304,13 +304,13 @@ def _signs(books: Books, value: dict, financial: bool) -> tuple[list[dict], list
             "interest_expense", about="interest_coverage")  # fmt: skip
     debt, cash = books.held("total_debt"), books.held("cash")
     if not financial and debt and cash and cash["value"] > debt["value"]:
-        sources = _source(books.balance, "cash", "total_debt")
+        sources = source(books.balance, "cash", "total_debt")
         good.append(_say(CALCULATED, "It holds more cash than debt.", sources, "debt_minus_cash"))
     if value.get("runway") and value["runway"]["years"] is not None:
         r = value["runway"]
         bad.append(_say(
             CALCULATED, f"At the last twelve months' pace, its cash and investments last about "
-            f"{r['years']:.1f} years.", _source(books.balance, "cash"), "cash_runway",
+            f"{r['years']:.1f} years.", source(books.balance, "cash"), "cash_runway",
         ))  # fmt: skip
     reverse = value.get("reverse") or {"missing": "none"}
     if not reverse["missing"] and reverse["value"] is not None and reverse["past"]:

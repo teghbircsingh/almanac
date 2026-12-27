@@ -41,8 +41,9 @@ beforeEach(() => {
         { id: "net_margin", unit: "percent", lines: [], filed_on: "2026-11-03", url, history: history(0.276) },
         { id: "interest_coverage", unit: "times", lines: [], filed_on: null, url: null, history: history(null, "No interest figure.") },
       ],
-      warnings: ["A newer report is missing."],
+      warnings: ["A newer report is missing."], map_key: null,
     },
+    "/api/companies/1/warnings": [],
     "/api/companies/1/prices": {
       source: "Alpaca", currency: "USD", freshness: "End of day", events: [], spin_offs: 1,
       days: [["2026-12-21", 400, 100, 99], ["2026-12-22", 110, 110, 110], ["2026-12-23", 105, 105, 105]],
@@ -120,6 +121,25 @@ test("overview shows date, source, warnings and reasons for gaps", async () => {
   expect(dialog.textContent).toContain("Net income ÷ revenue");
   await userEvent.click(within(dialog).getByRole("button", { name: "Revenue" }));
   screen.getByRole("dialog", { name: "Revenue" });
+});
+
+test("metric warnings and the map link appear only when there is something to show", async () => {
+  const first = open("/companies/1");
+  await screen.findByText("$342.43");
+  expect(screen.queryByText("Numbers that deserve a second look")).toBeNull();
+  expect(screen.queryByRole("link", { name: /depends on/ })).toBeNull();
+  first.unmount();
+  pages["/api/companies/1/warnings"] = [{
+    id: "warn_roe", title: "High return on equity, thin equity", because: "Equity was only 21.6% of assets.",
+    check: "Look at debt.", sources: [{ label: "10-K", filed_on: "2026-02-13", url }],
+  }];
+  pages["/api/companies/1"] = { ...(pages["/api/companies/1"] as object), map_key: "aapl" };
+  open("/companies/1");
+  await screen.findByText("Numbers that deserve a second look");
+  const main = screen.getByRole("main").textContent!;
+  expect(main).toContain("Equity was only 21.6% of assets.");
+  expect(main).toContain("10-K, filed Feb 13, 2026");
+  expect(screen.getByRole("link", { name: /depends on/ }).getAttribute("href")).toBe("/connections?center=aapl");
 });
 
 test("chart is adjusted for splits and readable by keyboard", async () => {

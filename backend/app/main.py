@@ -14,7 +14,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import __version__, companies, db, keychain, research, storage
+from . import __version__, companies, connections, db, keychain, research, storage
 from .config import Config, load_config
 from .explain import ENTRIES
 from .fundamentals.statements import statements
@@ -22,6 +22,7 @@ from .ingest import alpaca, sec
 from .ingest.client import NoDataError, SourceError
 from .logs import setup_logging
 from .market_hours import market_status
+from .metric_warnings import metric_warnings
 from .valuation.company import CalculatorInput, Changes, calculate, value_company
 from .valuation.engine import AssumptionError
 from .valuation.multiples import multiples
@@ -98,6 +99,7 @@ def create_app(config: Config | None = None) -> FastAPI:
         logger = setup_logging(config)
         db.migrate(config)
         with db.session(config.db_path) as conn:
+            connections.sync(conn)
             conn.execute(
                 "UPDATE job_runs SET outcome = 'interrupted', finished_at = ? "
                 "WHERE finished_at IS NULL",
@@ -307,6 +309,47 @@ def create_app(config: Config | None = None) -> FastAPI:
     def company_summary(company_id: int) -> dict:
         with db.session(config.db_path) as conn:
             if (found := research.summary(conn, company_id)) is None:
+                raise HTTPException(404, NOT_LOADED)
+            return found
+
+    @app.get("/api/connections")
+    def connection_directory() -> dict:
+        with db.session(config.db_path) as conn:
+            return connections.directory(conn)
+
+    @app.get("/api/connections/map")
+    def connection_map(
+        center: str = Query(max_length=60), opened: str = Query(default="", max_length=4000)
+    ) -> dict:
+        with db.session(config.db_path) as conn:
+            found = connections.surroundings(conn, center, [k for k in opened.split(",") if k])
+            if found is None:
+                raise HTTPException(404, "That company is not on the map.")
+            return found
+
+    @app.get("/api/connections/views")
+    def connection_views() -> list[dict]:
+        with db.session(config.db_path) as conn:
+            return connections.list_views(conn)
+
+    @app.post("/api/connections/views", status_code=201)
+    def save_connection_view(wanted: connections.ViewRequest) -> list[dict]:
+        with db.session(config.db_path) as conn:
+            if problem := connections.save_view(conn, wanted):
+                raise HTTPException(409, problem)
+            return connections.list_views(conn)
+
+    @app.delete("/api/connections/views/{view_id}")
+    def delete_connection_view(view_id: int) -> list[dict]:
+        with db.session(config.db_path) as conn:
+            if not connections.delete_view(conn, view_id):
+                raise HTTPException(404, "That view no longer exists.")
+            return connections.list_views(conn)
+
+    @app.get("/api/companies/{company_id}/warnings")
+    def company_warnings(company_id: int) -> list[dict]:
+        with db.session(config.db_path) as conn:
+            if (found := metric_warnings(conn, company_id)) is None:
                 raise HTTPException(404, NOT_LOADED)
             return found
 

@@ -36,7 +36,12 @@ tags:
 | 23 | Utilities and heavy borrowers often show a base case below zero, because debt exceeds the value of the forecast cash | Medium | `valuation/` | Open; the page warns |
 | 24 | Some revenue labels hold only part of sales. Contradictions are now caught, but one that nothing contradicts would still slip through | Medium | `statements.py` | Partly fixed |
 | 25 | Cash is missing for about one company in six, because they report it only together with restricted cash | Low | SEC data | Open; you can enter it |
-| 26 | This Mac had 5.7 GB free on 2026-12-26. Downloads pause below 5 GB | Medium | Storage | Open; free some space |
+| 26 | This Mac had 5.7 GB free on 2026-12-26. Downloads pause below 5 GB | Medium | Storage | Fixed: about 11 GB free later that day |
+| 27 | The map covers 12 researched companies. A missing line does not mean there is no relationship | Medium | `connections/` | Accepted; the page says so |
+| 28 | Connections do not update themselves. Each new annual report must be read by hand | Medium | `connections/starter.json` | Open; each line shows when it was checked |
+| 29 | You cannot add your own connections in the app yet, though the database allows it | Low | Connections page | Open |
+| 30 | With several companies open, lines cross and pass behind cards | Low | Connections page | Accepted; selecting a card fades the rest, and the table lists every line |
+| 31 | Alpaca answered error 403 to price requests from a test database on 2026-12-26, so warnings that need a price were not seen on real companies | Medium | `ingest/alpaca.py` | Open; cause not known |
 
 ## Fixed issues
 **24. Partial revenue (2026-12-24).** "Revenues" is now ignored for a year when it is under a quarter of sales to customers, below its own first months, below the cost of goods in a profitable year, or when costs plus profit add up to the larger figure. Mastercard and EQT, whose lower revenue is real, are unchanged. Tests cover each rule.

@@ -1,0 +1,1623 @@
+{
+ "checked_on": "2026-12-26",
+ "documents": {
+  "nvda": {
+   "publisher": "NVIDIA",
+   "document": "NVIDIA 10-K",
+   "filed_on": "2026-02-25",
+   "period_end": "2026-01-25",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+  },
+  "amd": {
+   "publisher": "AMD",
+   "document": "AMD 10-K",
+   "filed_on": "2026-02-04",
+   "period_end": "2025-12-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm"
+  },
+  "intc": {
+   "publisher": "Intel",
+   "document": "Intel 10-K",
+   "filed_on": "2026-01-23",
+   "period_end": "2025-12-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm"
+  },
+  "tsm": {
+   "publisher": "TSMC",
+   "document": "TSMC 20-F",
+   "filed_on": "2026-04-16",
+   "period_end": "2025-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm"
+  },
+  "mu": {
+   "publisher": "Micron",
+   "document": "Micron 10-K",
+   "filed_on": "2026-10-09",
+   "period_end": "2026-09-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm"
+  },
+  "avgo": {
+   "publisher": "Broadcom",
+   "document": "Broadcom 10-K",
+   "filed_on": "2026-12-16",
+   "period_end": "2026-11-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm"
+  },
+  "arm": {
+   "publisher": "Arm",
+   "document": "Arm 20-F",
+   "filed_on": "2026-05-26",
+   "period_end": "2026-03-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000097/arm-20260331.htm"
+  },
+  "asml": {
+   "publisher": "ASML",
+   "document": "ASML 20-F",
+   "filed_on": "2026-02-25",
+   "period_end": "2025-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/asml-20251231.htm"
+  },
+  "smci": {
+   "publisher": "Super Micro",
+   "document": "Super Micro 10-K",
+   "filed_on": "2026-08-31",
+   "period_end": "2026-06-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000022/smci-20260630.htm"
+  },
+  "anet": {
+   "publisher": "Arista",
+   "document": "Arista 10-K",
+   "filed_on": "2026-02-17",
+   "period_end": "2025-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm"
+  },
+  "anet24": {
+   "publisher": "Arista",
+   "document": "Arista 10-K",
+   "filed_on": "2025-02-19",
+   "period_end": "2024-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653225000028/anet-20241231.htm"
+  },
+  "msft": {
+   "publisher": "Microsoft",
+   "document": "Microsoft 10-K",
+   "filed_on": "2026-07-29",
+   "period_end": "2026-06-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+  },
+  "meta": {
+   "publisher": "Meta",
+   "document": "Meta 10-K",
+   "filed_on": "2026-01-29",
+   "period_end": "2025-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+  }
+ },
+ "entities": [
+  {
+   "key": "nvda",
+   "name": "NVIDIA",
+   "kind": "company",
+   "cik": 1045810,
+   "ticker": "NVDA",
+   "sector": "Chip designer",
+   "country": "United States",
+   "note": "NVIDIA's 2026 report says it was still finalizing an investment in OpenAI, with no certainty it would happen. So there is no line between them."
+  },
+  {
+   "key": "amd",
+   "name": "AMD",
+   "kind": "company",
+   "cik": 2488,
+   "ticker": "AMD",
+   "sector": "Chip designer",
+   "country": "United States"
+  },
+  {
+   "key": "intc",
+   "name": "Intel",
+   "kind": "company",
+   "cik": 50863,
+   "ticker": "INTC",
+   "sector": "Chip designer",
+   "country": "United States",
+   "note": "Intel designs chips and also makes most of them itself."
+  },
+  {
+   "key": "tsm",
+   "name": "TSMC",
+   "kind": "company",
+   "cik": 1046179,
+   "ticker": "TSM",
+   "sector": "Chip maker",
+   "country": "Taiwan",
+   "note": "TSMC's report says some equipment comes from a limited number of suppliers but does not name them. A line to ASML is missing for that reason, not because none exists."
+  },
+  {
+   "key": "mu",
+   "name": "Micron",
+   "kind": "company",
+   "cik": 723125,
+   "ticker": "MU",
+   "sector": "Chip maker",
+   "country": "United States",
+   "note": "Micron says it sometimes depends on a single supplier for certain machines, but does not name it."
+  },
+  {
+   "key": "avgo",
+   "name": "Broadcom",
+   "kind": "company",
+   "cik": 1730168,
+   "ticker": "AVGO",
+   "sector": "Chip designer",
+   "country": "United States",
+   "note": "Broadcom says five customers bring in about half of its revenue, but does not name them."
+  },
+  {
+   "key": "arm",
+   "name": "Arm",
+   "kind": "company",
+   "cik": 1973239,
+   "ticker": "ARM",
+   "sector": "Chip designer",
+   "country": "United Kingdom",
+   "note": "Arm designs the plans for processors and earns license fees and royalties."
+  },
+  {
+   "key": "asml",
+   "name": "ASML",
+   "kind": "company",
+   "cik": 937966,
+   "ticker": "ASML",
+   "sector": "Chip equipment",
+   "country": "Netherlands",
+   "note": "ASML's report does not name its chip-making customers. The line to Intel comes from Intel's own report."
+  },
+  {
+   "key": "smci",
+   "name": "Super Micro",
+   "kind": "company",
+   "cik": 1375365,
+   "ticker": "SMCI",
+   "sector": "Servers and networking",
+   "country": "United States"
+  },
+  {
+   "key": "anet",
+   "name": "Arista",
+   "kind": "company",
+   "cik": 1596532,
+   "ticker": "ANET",
+   "sector": "Servers and networking",
+   "country": "United States"
+  },
+  {
+   "key": "msft",
+   "name": "Microsoft",
+   "kind": "company",
+   "cik": 789019,
+   "ticker": "MSFT",
+   "sector": "Cloud and internet",
+   "country": "United States",
+   "note": "Microsoft says some data center parts come from a limited number of suppliers, but does not name them."
+  },
+  {
+   "key": "meta",
+   "name": "Meta",
+   "kind": "company",
+   "cik": 1326801,
+   "ticker": "META",
+   "sector": "Cloud and internet",
+   "country": "United States",
+   "note": "Meta's report does not name its chip or cloud suppliers."
+  },
+  {
+   "key": "samsung",
+   "name": "Samsung Electronics",
+   "kind": "company",
+   "sector": "Chip maker",
+   "country": "South Korea",
+   "note": "For information only. It does not file with the SEC, so Almanac has no financials for it."
+  },
+  {
+   "key": "skhynix",
+   "name": "SK hynix",
+   "kind": "company",
+   "sector": "Chip maker",
+   "country": "South Korea",
+   "note": "For information only. Almanac has no financials for it."
+  },
+  {
+   "key": "honhai",
+   "name": "Hon Hai",
+   "kind": "company",
+   "sector": "Electronics assembly",
+   "country": "Taiwan",
+   "note": "Also known as Foxconn. For information only."
+  },
+  {
+   "key": "wistron",
+   "name": "Wistron",
+   "kind": "company",
+   "sector": "Electronics assembly",
+   "country": "Taiwan",
+   "note": "For information only."
+  },
+  {
+   "key": "fabrinet",
+   "name": "Fabrinet",
+   "kind": "company",
+   "cik": 1408710,
+   "ticker": "FN",
+   "sector": "Electronics assembly",
+   "country": "Cayman Islands",
+   "note": "Registered in the Cayman Islands."
+  },
+  {
+   "key": "gfs",
+   "name": "GlobalFoundries",
+   "kind": "company",
+   "cik": 1709048,
+   "ticker": "GFS",
+   "sector": "Chip maker",
+   "country": "United States"
+  },
+  {
+   "key": "umc",
+   "name": "United Microelectronics",
+   "kind": "company",
+   "cik": 1033767,
+   "ticker": "UMC",
+   "sector": "Chip maker",
+   "country": "Taiwan"
+  },
+  {
+   "key": "qcom",
+   "name": "Qualcomm",
+   "kind": "company",
+   "cik": 804328,
+   "ticker": "QCOM",
+   "sector": "Chip designer",
+   "country": "United States"
+  },
+  {
+   "key": "csco",
+   "name": "Cisco",
+   "kind": "company",
+   "cik": 858877,
+   "ticker": "CSCO",
+   "sector": "Servers and networking",
+   "country": "United States"
+  },
+  {
+   "key": "softbank",
+   "name": "SoftBank Group",
+   "kind": "company",
+   "sector": "Investor",
+   "country": "Japan",
+   "note": "For information only."
+  },
+  {
+   "key": "armchina",
+   "name": "Arm China",
+   "kind": "company",
+   "sector": "Chip designer",
+   "country": "China",
+   "note": "Works independently: Arm says neither it nor SoftBank Group controls it. For information only."
+  },
+  {
+   "key": "openai",
+   "name": "OpenAI",
+   "kind": "company",
+   "sector": "AI developer",
+   "country": "United States",
+   "note": "A private company. For information only."
+  },
+  {
+   "key": "mistral",
+   "name": "Mistral AI",
+   "kind": "company",
+   "sector": "AI developer",
+   "country": "France",
+   "note": "A private company. For information only."
+  },
+  {
+   "key": "scale",
+   "name": "Scale AI",
+   "kind": "company",
+   "sector": "AI developer",
+   "country": "United States",
+   "note": "A private company. For information only."
+  },
+  {
+   "key": "groq",
+   "name": "Groq",
+   "kind": "company",
+   "sector": "Chip designer",
+   "country": "United States",
+   "note": "A private company. For information only."
+  },
+  {
+   "key": "zeiss",
+   "name": "Carl Zeiss SMT",
+   "kind": "company",
+   "sector": "Chip equipment",
+   "country": "Germany",
+   "note": "A private company. For information only."
+  },
+  {
+   "key": "ablecom",
+   "name": "Ablecom",
+   "kind": "company",
+   "sector": "Electronics assembly",
+   "country": "Taiwan",
+   "note": "A related party: its chief executive is the brother of Super Micro's chief executive. For information only."
+  },
+  {
+   "key": "compuware",
+   "name": "Compuware Technology",
+   "kind": "company",
+   "sector": "Electronics assembly",
+   "country": "Taiwan",
+   "note": "A related party of Super Micro, linked to Ablecom through family. For information only."
+  },
+  {
+   "key": "nvda-a",
+   "name": "NVIDIA's largest direct customer (not named)",
+   "kind": "undisclosed",
+   "note": "The report does not name this company. It may already be on the map under its own name, and Almanac does not guess."
+  },
+  {
+   "key": "nvda-b",
+   "name": "NVIDIA's second direct customer (not named)",
+   "kind": "undisclosed",
+   "note": "The report does not name this company. It may already be on the map under its own name, and Almanac does not guess."
+  },
+  {
+   "key": "intc-a",
+   "name": "Intel's customer A (not named)",
+   "kind": "undisclosed",
+   "note": "The report does not name this company. It may already be on the map under its own name, and Almanac does not guess."
+  },
+  {
+   "key": "intc-b",
+   "name": "Intel's customer B (not named)",
+   "kind": "undisclosed",
+   "note": "The report does not name this company. It may already be on the map under its own name, and Almanac does not guess."
+  },
+  {
+   "key": "intc-c",
+   "name": "Intel's customer C (not named)",
+   "kind": "undisclosed",
+   "note": "The report does not name this company. It may already be on the map under its own name, and Almanac does not guess."
+  },
+  {
+   "key": "tsm-a",
+   "name": "TSMC's customer A (not named)",
+   "kind": "undisclosed",
+   "note": "The report does not name this company. It may already be on the map under its own name, and Almanac does not guess."
+  },
+  {
+   "key": "tsm-b",
+   "name": "TSMC's customer B (not named)",
+   "kind": "undisclosed",
+   "note": "The report does not name this company. It may already be on the map under its own name, and Almanac does not guess."
+  },
+  {
+   "key": "asml-a",
+   "name": "ASML's largest customer (not named)",
+   "kind": "undisclosed",
+   "note": "The report does not name this company. It may already be on the map under its own name, and Almanac does not guess."
+  },
+  {
+   "key": "avgo-a",
+   "name": "Broadcom's distributor (not named)",
+   "kind": "undisclosed",
+   "note": "The report does not name this company. It may already be on the map under its own name, and Almanac does not guess."
+  },
+  {
+   "key": "arm-b",
+   "name": "Arm's second largest customer (not named)",
+   "kind": "undisclosed",
+   "note": "The report does not name this company. It may already be on the map under its own name, and Almanac does not guess."
+  },
+  {
+   "key": "arm-c",
+   "name": "Arm's third largest customer (not named)",
+   "kind": "undisclosed",
+   "note": "The report does not name this company. It may already be on the map under its own name, and Almanac does not guess."
+  },
+  {
+   "key": "mu-a",
+   "name": "Micron's large 2025 customer (not named)",
+   "kind": "undisclosed",
+   "note": "The report does not name this company. It may already be on the map under its own name, and Almanac does not guess."
+  },
+  {
+   "key": "amd-a",
+   "name": "AMD's large 2023 customer (not named)",
+   "kind": "undisclosed",
+   "note": "The report does not name this company. It may already be on the map under its own name, and Almanac does not guess."
+  },
+  {
+   "key": "smci-a",
+   "name": "Super Micro's main supplier (not named)",
+   "kind": "undisclosed",
+   "note": "The report does not name this company. It may already be on the map under its own name, and Almanac does not guess."
+  }
+ ],
+ "connections": [
+  {
+   "from": "tsm",
+   "to": "nvda",
+   "type": "manufactures",
+   "active": true,
+   "summary": "TSMC makes the silicon wafers that become NVIDIA's chips.",
+   "provides": "TSMC runs the factories. NVIDIA designs the chips and pays for the wafers.",
+   "depends": "NVIDIA has no chip factories, so it needs foundries. TSMC has many customers, but large ones matter to it.",
+   "importance": "NVIDIA names two foundries. It does not say how much each one makes.",
+   "limits": "The amount is not disclosed.",
+   "evidence": [
+    {
+     "document": "nvda",
+     "summary": "Names TSMC as one of the foundries that produce its wafers.",
+     "find": "We utilize foundries, such as Taiwan Semiconductor Manufacturing Company Limited, or TSMC, and Samsung"
+    }
+   ]
+  },
+  {
+   "from": "samsung",
+   "to": "nvda",
+   "type": "supplies",
+   "active": true,
+   "summary": "Samsung makes some of NVIDIA's wafers and sells it memory.",
+   "provides": "Samsung provides wafer production and memory chips. NVIDIA pays for both.",
+   "depends": "NVIDIA has other suppliers for both, which softens the risk.",
+   "limits": "The amount is not disclosed.",
+   "evidence": [
+    {
+     "document": "nvda",
+     "summary": "Names Samsung both as a foundry and as a memory supplier.",
+     "find": "We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung"
+    }
+   ]
+  },
+  {
+   "from": "skhynix",
+   "to": "nvda",
+   "type": "supplies",
+   "active": true,
+   "summary": "SK hynix sells NVIDIA memory.",
+   "provides": "SK hynix provides memory chips. NVIDIA builds them into its products.",
+   "depends": "NVIDIA names three memory suppliers, so it is not tied to one.",
+   "limits": "The amount is not disclosed.",
+   "evidence": [
+    {
+     "document": "nvda",
+     "summary": "Names SK hynix as one of three memory suppliers.",
+     "find": "We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung"
+    }
+   ]
+  },
+  {
+   "from": "mu",
+   "to": "nvda",
+   "type": "supplies",
+   "active": true,
+   "summary": "Micron sells NVIDIA memory.",
+   "provides": "Micron provides memory chips. NVIDIA builds them into its products.",
+   "depends": "NVIDIA names three memory suppliers. Micron's own report does not name NVIDIA.",
+   "limits": "The amount is not disclosed. Micron says no customer reached 10% of its revenue in 2026.",
+   "evidence": [
+    {
+     "document": "nvda",
+     "summary": "Names Micron as one of three memory suppliers.",
+     "find": "We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung"
+    }
+   ]
+  },
+  {
+   "from": "honhai",
+   "to": "nvda",
+   "type": "supplies",
+   "active": true,
+   "summary": "Hon Hai helps assemble, test and package NVIDIA's finished products.",
+   "provides": "Hon Hai provides assembly work. NVIDIA provides the designs.",
+   "depends": "NVIDIA names three such contractors. How the work is split is not disclosed.",
+   "limits": "The amount is not disclosed.",
+   "evidence": [
+    {
+     "document": "nvda",
+     "summary": "Names Hon Hai among the contractors that assemble, test and package its products.",
+     "find": "contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet"
+    }
+   ]
+  },
+  {
+   "from": "wistron",
+   "to": "nvda",
+   "type": "supplies",
+   "active": true,
+   "summary": "Wistron helps assemble, test and package NVIDIA's finished products.",
+   "provides": "Wistron provides assembly work. NVIDIA provides the designs.",
+   "depends": "NVIDIA names three such contractors. How the work is split is not disclosed.",
+   "limits": "The amount is not disclosed.",
+   "evidence": [
+    {
+     "document": "nvda",
+     "summary": "Names Wistron among the contractors that assemble, test and package its products.",
+     "find": "contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet"
+    }
+   ]
+  },
+  {
+   "from": "fabrinet",
+   "to": "nvda",
+   "type": "supplies",
+   "active": true,
+   "summary": "Fabrinet helps assemble, test and package NVIDIA's finished products.",
+   "provides": "Fabrinet provides assembly work. NVIDIA provides the designs.",
+   "depends": "NVIDIA names three such contractors. How the work is split is not disclosed.",
+   "limits": "The amount is not disclosed.",
+   "evidence": [
+    {
+     "document": "nvda",
+     "summary": "Names Fabrinet among the contractors that assemble, test and package its products.",
+     "find": "contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet"
+    }
+   ]
+  },
+  {
+   "from": "groq",
+   "to": "nvda",
+   "type": "licenses",
+   "active": true,
+   "summary": "Groq licenses its chip technology to NVIDIA.",
+   "provides": "Groq provides technology and NVIDIA paid for the right to use it.",
+   "depends": "NVIDIA has paid up front, and warns that the technology may not work out as planned.",
+   "limits": "The license is not exclusive. NVIDIA bought no customer contracts, products or shares.",
+   "evidence": [
+    {
+     "document": "nvda",
+     "summary": "Describes a December 2025 license for Groq's processor technology. NVIDIA also hired some Groq staff.",
+     "find": "non‑exclusive license agreement with Groq, Inc."
+    }
+   ]
+  },
+  {
+   "from": "nvda",
+   "to": "smci",
+   "type": "supplies",
+   "active": true,
+   "summary": "Super Micro builds servers around NVIDIA's chips.",
+   "provides": "NVIDIA provides the processors. Super Micro provides finished servers and racks.",
+   "depends": "Super Micro's growth leans on these products. NVIDIA also sells through other partners.",
+   "importance": "Super Micro says server sales grew 77.8% in fiscal 2026, mainly from GPU systems.",
+   "limits": "Super Micro does not say how much it buys from NVIDIA. One supplier made up 63.1% of its purchases, but the report does not name it.",
+   "evidence": [
+    {
+     "document": "smci",
+     "summary": "Links much of its 2026 sales growth to systems using NVIDIA's GB200 and GB300.",
+     "find": "primarily related to our GB200, and GB300 systems"
+    }
+   ]
+  },
+  {
+   "from": "nvda",
+   "to": "nvda-a",
+   "type": "supplies",
+   "active": true,
+   "summary": "One unnamed direct customer brought in 22% of NVIDIA's revenue.",
+   "limits": "The customer is not named, and Almanac does not guess. A direct customer is often a server maker or distributor, not the final user.",
+   "evidence": [
+    {
+     "document": "nvda",
+     "summary": "One direct customer made up 22% of revenue in fiscal 2026.",
+     "find": "sales to one direct customer represented 22% of total revenue",
+     "amount": 22,
+     "unit": "percent",
+     "amount_of": "NVIDIA's revenue",
+     "is_share": true
+    }
+   ]
+  },
+  {
+   "from": "nvda",
+   "to": "nvda-b",
+   "type": "supplies",
+   "active": true,
+   "summary": "Another unnamed direct customer brought in 14% of NVIDIA's revenue.",
+   "limits": "The customer is not named, and Almanac does not guess. A direct customer is often a server maker or distributor, not the final user.",
+   "evidence": [
+    {
+     "document": "nvda",
+     "summary": "A second direct customer made up 14% of revenue in fiscal 2026.",
+     "find": "sales to another direct customer represented 14% of total revenue",
+     "amount": 14,
+     "unit": "percent",
+     "amount_of": "NVIDIA's revenue",
+     "is_share": true
+    }
+   ]
+  },
+  {
+   "from": "nvda",
+   "to": "intc",
+   "type": "invests",
+   "active": true,
+   "summary": "NVIDIA bought $5.0 billion of Intel's shares.",
+   "provides": "NVIDIA provided cash. Intel provided newly issued shares.",
+   "depends": "Intel gained funding. NVIDIA's profit now moves with Intel's share price.",
+   "limits": "The amount is what NVIDIA paid, not what the shares are worth today. The two also compete.",
+   "evidence": [
+    {
+     "document": "intc",
+     "summary": "Intel sold NVIDIA 215 million shares at $23.28 each. The sale closed on December 26, 2025.",
+     "find": "The issuance and sale of the shares was completed on December 26, 2025",
+     "amount": 5000000000.0,
+     "unit": "USD",
+     "amount_of": "paid for Intel shares",
+     "is_share": false
+    },
+    {
+     "document": "nvda",
+     "summary": "Reports gains on its investment in Intel's shares.",
+     "find": "including gains from our previously announced investment in Intel’s common stock"
+    }
+   ]
+  },
+  {
+   "from": "amd",
+   "to": "nvda",
+   "type": "competes",
+   "active": true,
+   "summary": "AMD and NVIDIA compete in graphics and AI chips.",
+   "importance": "AMD describes NVIDIA as the market leader in stand-alone graphics chips.",
+   "limits": "The amount is not disclosed.",
+   "evidence": [
+    {
+     "document": "nvda",
+     "summary": "Names AMD as a competitor in GPUs and AI computing.",
+     "find": "such as Advanced Micro Devices, Inc., or AMD, Huawei Technologies Co. Ltd., or Huawei, and Intel"
+    },
+    {
+     "document": "amd",
+     "summary": "Calls NVIDIA its main competitor in stand-alone graphics chips.",
+     "find": "Our principal competitor in the supply of discrete graphics is Nvidia"
+    }
+   ]
+  },
+  {
+   "from": "intc",
+   "to": "nvda",
+   "type": "competes",
+   "active": true,
+   "summary": "Intel and NVIDIA compete in chips for data centers and AI.",
+   "limits": "They are also partners: NVIDIA owns Intel shares. Neither report measures the overlap.",
+   "evidence": [
+    {
+     "document": "nvda",
+     "summary": "Names Intel as a competitor in GPUs and AI computing.",
+     "find": "such as Advanced Micro Devices, Inc., or AMD, Huawei Technologies Co. Ltd., or Huawei, and Intel"
+    },
+    {
+     "document": "intc",
+     "summary": "Names NVIDIA as a competitor in data center chips.",
+     "find": "providers of GPU systems such as NVIDIA"
+    }
+   ]
+  },
+  {
+   "from": "avgo",
+   "to": "nvda",
+   "type": "competes",
+   "active": true,
+   "summary": "Broadcom and NVIDIA compete in networking chips and equipment.",
+   "limits": "Only NVIDIA's report names the other. The overlap is not measured.",
+   "evidence": [
+    {
+     "document": "nvda",
+     "summary": "Names Broadcom among its networking competitors.",
+     "find": "include such as AMD, Arista Networks, Broadcom, Cisco Systems, Inc."
+    }
+   ]
+  },
+  {
+   "from": "anet",
+   "to": "nvda",
+   "type": "competes",
+   "active": true,
+   "summary": "Arista and NVIDIA compete in data center networking.",
+   "limits": "The overlap is not measured.",
+   "evidence": [
+    {
+     "document": "nvda",
+     "summary": "Names Arista among its networking competitors.",
+     "find": "include such as AMD, Arista Networks, Broadcom, Cisco Systems, Inc."
+    },
+    {
+     "document": "anet",
+     "summary": "Names NVIDIA among its competitors in data center networks.",
+     "find": "Hewlett Packard Enterprise, Huawei, Juniper Networks, Nvidia"
+    }
+   ]
+  },
+  {
+   "from": "csco",
+   "to": "nvda",
+   "type": "competes",
+   "active": true,
+   "summary": "Cisco and NVIDIA compete in networking equipment.",
+   "limits": "Only NVIDIA's report was read. The overlap is not measured.",
+   "evidence": [
+    {
+     "document": "nvda",
+     "summary": "Names Cisco among its networking competitors.",
+     "find": "include such as AMD, Arista Networks, Broadcom, Cisco Systems, Inc."
+    }
+   ]
+  },
+  {
+   "from": "msft",
+   "to": "nvda",
+   "type": "competes",
+   "active": true,
+   "summary": "Microsoft designs some of its own AI chips, which compete with NVIDIA's.",
+   "limits": "Large cloud companies often buy chips too. Neither report confirms that Microsoft is an NVIDIA customer, so that line is missing.",
+   "evidence": [
+    {
+     "document": "nvda",
+     "summary": "Names Microsoft among cloud companies whose own teams design AI hardware and software.",
+     "find": "Baidu, Inc., Huawei, and Microsoft Corporation, or Microsoft"
+    }
+   ]
+  },
+  {
+   "from": "tsm",
+   "to": "amd",
+   "type": "manufactures",
+   "active": true,
+   "summary": "TSMC makes all of AMD's most advanced processors and graphics chips.",
+   "provides": "TSMC runs the factories. AMD designs the chips and pays for the wafers.",
+   "depends": "AMD depends heavily on TSMC: its report names no other maker for these chips.",
+   "importance": "High for AMD, because its newest products all come from one supplier.",
+   "limits": "The amount is not disclosed.",
+   "evidence": [
+    {
+     "document": "amd",
+     "summary": "Relies on TSMC for all processor and GPU wafers at 7 nanometers or smaller.",
+     "find": "for the production of all wafers for microprocessor and GPU products at 7 nanometer"
+    }
+   ]
+  },
+  {
+   "from": "gfs",
+   "to": "amd",
+   "type": "manufactures",
+   "active": true,
+   "summary": "GlobalFoundries makes AMD's older-generation processor chips.",
+   "provides": "GlobalFoundries runs the factories. AMD designs the chips.",
+   "depends": "AMD relies on it for older products. The newest ones come from TSMC.",
+   "limits": "The amount is not disclosed.",
+   "evidence": [
+    {
+     "document": "amd",
+     "summary": "Relies mainly on GlobalFoundries for processor and GPU wafers larger than 7 nanometers.",
+     "find": "we rely primarily on GLOBALFOUNDRIES Inc. (GF) for wafers"
+    }
+   ]
+  },
+  {
+   "from": "samsung",
+   "to": "amd",
+   "type": "manufactures",
+   "active": true,
+   "summary": "Samsung makes some of AMD's programmable chips.",
+   "provides": "Samsung runs the factories. AMD designs the chips.",
+   "depends": "AMD uses three makers for these chips, so it is less tied to any one.",
+   "limits": "The amount is not disclosed.",
+   "evidence": [
+    {
+     "document": "amd",
+     "summary": "Names Samsung among the makers of its programmable logic devices.",
+     "find": "United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for our integrated circuits"
+    }
+   ]
+  },
+  {
+   "from": "umc",
+   "to": "amd",
+   "type": "manufactures",
+   "active": true,
+   "summary": "United Microelectronics makes some of AMD's programmable chips.",
+   "provides": "United Microelectronics runs the factories. AMD designs the chips.",
+   "depends": "AMD uses three makers for these chips, so it is less tied to any one.",
+   "limits": "The amount is not disclosed.",
+   "evidence": [
+    {
+     "document": "amd",
+     "summary": "Names United Microelectronics among the makers of its programmable logic devices.",
+     "find": "We also utilize TSMC, United Microelectronics Corporation (UMC)"
+    }
+   ]
+  },
+  {
+   "from": "amd",
+   "to": "openai",
+   "type": "supplies",
+   "active": true,
+   "summary": "OpenAI agreed to buy AMD's AI chips for 6 gigawatts of data centers.",
+   "provides": "AMD provides AI chips. OpenAI provides demand, and can earn AMD shares.",
+   "depends": "AMD gains a large customer. OpenAI also has other sources of computing power.",
+   "importance": "AMD gave OpenAI the right to buy up to 160 million AMD shares at $0.01 each, unlocked as it buys and as AMD's share price rises.",
+   "limits": "This is a plan, not completed sales. No dollar amount is given. The share deal would make existing owners' slices smaller.",
+   "evidence": [
+    {
+     "document": "amd",
+     "summary": "Describes an October 2025 purchase agreement with OpenAI covering several years.",
+     "find": "to deploy 6 gigawatts of AMD GPUs"
+    }
+   ]
+  },
+  {
+   "from": "amd",
+   "to": "msft",
+   "type": "supplies",
+   "active": true,
+   "summary": "AMD makes the main chips inside Microsoft's Xbox consoles.",
+   "provides": "AMD provides custom chips. Microsoft sells the consoles.",
+   "depends": "AMD also needs Windows to support its processors, which it lists as a risk.",
+   "limits": "The amount is not disclosed. AMD says no customer reached 10% of its revenue in 2024 or 2025.",
+   "evidence": [
+    {
+     "document": "amd",
+     "summary": "Says its custom chips power the Xbox Series S and X.",
+     "find": "Xbox Series S™ and X™ game consoles"
+    }
+   ]
+  },
+  {
+   "from": "amd",
+   "to": "intc",
+   "type": "competes",
+   "active": true,
+   "summary": "AMD and Intel compete in processors for PCs and servers.",
+   "importance": "Each names the other as its main rival in PC processors.",
+   "limits": "The overlap is not measured.",
+   "evidence": [
+    {
+     "document": "amd",
+     "summary": "Calls Intel its main competitor in processors.",
+     "find": "Our primary competitor in the supply of CPUs and APUs is Intel"
+    },
+    {
+     "document": "intc",
+     "summary": "Calls AMD the main competitor of its PC chip business.",
+     "find": "CCG's primary competitor is AMD"
+    }
+   ]
+  },
+  {
+   "from": "amd",
+   "to": "smci",
+   "type": "partners",
+   "active": true,
+   "summary": "Super Micro and AMD line up server designs with AMD's new chips.",
+   "provides": "AMD provides processors and early technical detail. Super Micro designs servers for them.",
+   "limits": "The report describes joint work and products that support AMD's chips. It does not say how much is bought.",
+   "evidence": [
+    {
+     "document": "smci",
+     "summary": "Says it works closely with NVIDIA, Intel and AMD on products that fit their newest chips.",
+     "find": "We work closely with NVIDIA, Intel and AMD, among others"
+    }
+   ]
+  },
+  {
+   "from": "intc",
+   "to": "smci",
+   "type": "partners",
+   "active": true,
+   "summary": "Super Micro and Intel line up server designs with Intel's new chips.",
+   "provides": "Intel provides processors and early technical detail. Super Micro designs servers for them.",
+   "limits": "The report describes joint work and products that support Intel's chips. It does not say how much is bought.",
+   "evidence": [
+    {
+     "document": "smci",
+     "summary": "Says it works closely with NVIDIA, Intel and AMD on products that fit their newest chips.",
+     "find": "We work closely with NVIDIA, Intel and AMD, among others"
+    }
+   ]
+  },
+  {
+   "from": "amd",
+   "to": "amd-a",
+   "type": "supplies",
+   "active": false,
+   "summary": "One unnamed customer brought in 18% of AMD's revenue in 2023, but none reached 10% after that.",
+   "limits": "The customer is not named, and Almanac does not guess. It may still buy from AMD, but no longer at a level AMD must report.",
+   "evidence": [
+    {
+     "document": "amd",
+     "summary": "One customer made up 18% of revenue in 2023. None reached 10% in 2024 or 2025.",
+     "find": "customer accounted for 18 % of consolidated net revenue in fiscal year 2023",
+     "amount": 18,
+     "unit": "percent",
+     "amount_of": "AMD's revenue in 2023",
+     "is_share": true
+    }
+   ]
+  },
+  {
+   "from": "tsm",
+   "to": "intc",
+   "type": "manufactures",
+   "active": true,
+   "summary": "TSMC makes parts of some Intel chips, although the two also compete.",
+   "provides": "TSMC provides advanced manufacturing. Intel provides designs and orders.",
+   "depends": "Intel makes most of its own chips, but warns it could come to depend on TSMC. It has no long-term contract.",
+   "limits": "The amount is not disclosed.",
+   "evidence": [
+    {
+     "document": "intc",
+     "summary": "Uses TSMC, which it calls a key foundry competitor, for parts of products or whole products.",
+     "find": "TSMC, for various tiles or an entire product where advantageous"
+    }
+   ]
+  },
+  {
+   "from": "intc",
+   "to": "tsm",
+   "type": "competes",
+   "active": true,
+   "summary": "Intel's foundry business competes with TSMC.",
+   "limits": "Only Intel's report names the other. TSMC also makes some Intel chips.",
+   "evidence": [
+    {
+     "document": "intc",
+     "summary": "Calls TSMC its main competitor in advanced chip making.",
+     "find": "Our primary competitor in leading-edge semiconductor process technology is TSMC"
+    }
+   ]
+  },
+  {
+   "from": "intc",
+   "to": "samsung",
+   "type": "competes",
+   "active": true,
+   "summary": "Intel's foundry business competes with Samsung's.",
+   "limits": "Only Intel's report was read. The overlap is not measured.",
+   "evidence": [
+    {
+     "document": "intc",
+     "summary": "Says it competes directly with Samsung in advanced chip making.",
+     "find": "We also compete directly with Samsung in this market"
+    }
+   ]
+  },
+  {
+   "from": "avgo",
+   "to": "intc",
+   "type": "competes",
+   "active": true,
+   "summary": "Broadcom and Intel compete in custom chips.",
+   "limits": "Only Intel's report names the other. The overlap is not measured.",
+   "evidence": [
+    {
+     "document": "intc",
+     "summary": "Says it competes with Broadcom in developing custom chips.",
+     "find": "We also compete with Broadcom in the custom ASICs development market"
+    }
+   ]
+  },
+  {
+   "from": "msft",
+   "to": "intc",
+   "type": "competes",
+   "active": true,
+   "summary": "Microsoft designs some of its own data center chips, which compete with Intel's.",
+   "limits": "Only Intel's report names the other. Such companies may also be customers, which the report does not say.",
+   "evidence": [
+    {
+     "document": "intc",
+     "summary": "Names Microsoft among large cloud companies developing their own chips.",
+     "find": "many hyperscalers such as Amazon, Google, Meta and Microsoft"
+    }
+   ]
+  },
+  {
+   "from": "meta",
+   "to": "intc",
+   "type": "competes",
+   "active": true,
+   "summary": "Meta designs some of its own data center chips, which compete with Intel's.",
+   "limits": "Only Intel's report names the other. Such companies may also be customers, which the report does not say.",
+   "evidence": [
+    {
+     "document": "intc",
+     "summary": "Names Meta among large cloud companies developing their own chips.",
+     "find": "many hyperscalers such as Amazon, Google, Meta and Microsoft"
+    }
+   ]
+  },
+  {
+   "from": "asml",
+   "to": "intc",
+   "type": "supplies",
+   "active": true,
+   "summary": "ASML sells Intel the machines that print its most advanced chips.",
+   "provides": "ASML provides EUV machines, which use extreme ultraviolet light to print tiny patterns. Intel provides orders.",
+   "depends": "Intel depends on ASML: there is no other supplier. ASML's largest customers are not named.",
+   "importance": "High for Intel. Late machines would delay its newest chips.",
+   "limits": "The amount is not disclosed.",
+   "evidence": [
+    {
+     "document": "intc",
+     "summary": "Calls ASML the only supplier of the EUV machines used in its newest processes.",
+     "find": "is currently the sole supplier of EUV lithography tools that we are deploying"
+    }
+   ]
+  },
+  {
+   "from": "intc",
+   "to": "intc-a",
+   "type": "supplies",
+   "active": true,
+   "summary": "Intel's unnamed customer A brought in 19% of its revenue.",
+   "limits": "The customer is not named, and Almanac does not guess. The figure is in the table called Customer A, B and C.",
+   "evidence": [
+    {
+     "document": "intc",
+     "summary": "Lists customer A at 19% of 2025 revenue. The three largest made up 43%.",
+     "find": "our three largest customers accounted for 43% of our net revenue in 2025",
+     "amount": 19,
+     "unit": "percent",
+     "amount_of": "Intel's revenue",
+     "is_share": true
+    }
+   ]
+  },
+  {
+   "from": "intc",
+   "to": "intc-b",
+   "type": "supplies",
+   "active": true,
+   "summary": "Intel's unnamed customer B brought in 12% of its revenue.",
+   "limits": "The customer is not named, and Almanac does not guess. The figure is in the table called Customer A, B and C.",
+   "evidence": [
+    {
+     "document": "intc",
+     "summary": "Lists customer B at 12% of 2025 revenue. The three largest made up 43%.",
+     "find": "our three largest customers accounted for 43% of our net revenue in 2025",
+     "amount": 12,
+     "unit": "percent",
+     "amount_of": "Intel's revenue",
+     "is_share": true
+    }
+   ]
+  },
+  {
+   "from": "intc",
+   "to": "intc-c",
+   "type": "supplies",
+   "active": true,
+   "summary": "Intel's unnamed customer C brought in 12% of its revenue.",
+   "limits": "The customer is not named, and Almanac does not guess. The figure is in the table called Customer A, B and C.",
+   "evidence": [
+    {
+     "document": "intc",
+     "summary": "Lists customer C at 12% of 2025 revenue. The three largest made up 43%.",
+     "find": "our three largest customers accounted for 43% of our net revenue in 2025",
+     "amount": 12,
+     "unit": "percent",
+     "amount_of": "Intel's revenue",
+     "is_share": true
+    }
+   ]
+  },
+  {
+   "from": "tsm",
+   "to": "tsm-a",
+   "type": "supplies",
+   "active": true,
+   "summary": "TSMC's unnamed customer A brought in 19% of its revenue.",
+   "limits": "The customer is not named, and Almanac does not guess. The figure is in the table under this heading.",
+   "evidence": [
+    {
+     "document": "tsm",
+     "summary": "Lists customer A at 19% of 2025 revenue.",
+     "find": "Major customers representing at least 10% of net revenue",
+     "amount": 19,
+     "unit": "percent",
+     "amount_of": "TSMC's revenue",
+     "is_share": true
+    }
+   ]
+  },
+  {
+   "from": "tsm",
+   "to": "tsm-b",
+   "type": "supplies",
+   "active": true,
+   "summary": "TSMC's unnamed customer B brought in 17% of its revenue.",
+   "limits": "The customer is not named, and Almanac does not guess. The figure is in the table under this heading.",
+   "evidence": [
+    {
+     "document": "tsm",
+     "summary": "Lists customer B at 17% of 2025 revenue.",
+     "find": "Major customers representing at least 10% of net revenue",
+     "amount": 17,
+     "unit": "percent",
+     "amount_of": "TSMC's revenue",
+     "is_share": true
+    }
+   ]
+  },
+  {
+   "from": "tsm",
+   "to": "avgo",
+   "type": "manufactures",
+   "active": true,
+   "summary": "TSMC makes nearly all of Broadcom's chip wafers.",
+   "provides": "TSMC runs the factories. Broadcom designs the chips.",
+   "depends": "Broadcom depends heavily on TSMC. It believes its orders are also a meaningful part of TSMC's capacity.",
+   "importance": "High for Broadcom. It also warns that TSMC has raised prices and may do so again.",
+   "limits": "“Vast majority” is the report's wording. No percentage is given.",
+   "evidence": [
+    {
+     "document": "avgo",
+     "summary": "Says TSMC produced the vast majority of its wafers in fiscal 2026.",
+     "find": "the vast majority of the wafers used in manufacturing our chips were produced by TSMC"
+    }
+   ]
+  },
+  {
+   "from": "avgo",
+   "to": "anet",
+   "type": "supplies",
+   "active": true,
+   "summary": "Broadcom sells Arista the main chips inside its network switches.",
+   "provides": "Broadcom provides switching chips. Arista provides finished switches and software.",
+   "depends": "Arista depends on Broadcom, and says it generally has no written guarantee of supply.",
+   "importance": "High for Arista. The dollar amount is not disclosed.",
+   "limits": "The amount is not disclosed.",
+   "evidence": [
+    {
+     "document": "anet",
+     "summary": "Says it relies mainly on Broadcom for switching chips.",
+     "find": "we are primarily reliant upon our predominant merchant silicon vendor, Broadcom"
+    }
+   ]
+  },
+  {
+   "from": "avgo",
+   "to": "avgo-a",
+   "type": "supplies",
+   "active": true,
+   "summary": "One unnamed distributor brought in 49% of Broadcom's revenue.",
+   "limits": "The customer is not named, and Almanac does not guess. A distributor sells on to others, so it is not the final user.",
+   "evidence": [
+    {
+     "document": "avgo",
+     "summary": "Direct sales to one distributor were 49% of fiscal 2026 revenue, up from 32%.",
+     "find": "which is a distributor, accounted for 49% and 32% of our revenue",
+     "amount": 49,
+     "unit": "percent",
+     "amount_of": "Broadcom's revenue",
+     "is_share": true
+    }
+   ]
+  },
+  {
+   "from": "anet",
+   "to": "msft",
+   "type": "supplies",
+   "active": true,
+   "summary": "Arista sells Microsoft network equipment.",
+   "provides": "Arista provides network switches and software. Microsoft provides large, uneven orders.",
+   "depends": "Arista depends far more on Microsoft than the other way round.",
+   "importance": "High for Arista: one customer was a fifth of its 2024 revenue.",
+   "limits": "Arista's 2025 report stopped naming its two largest customers. It gives 26% and 16% without names, so this figure is for 2024, the last year with a name.",
+   "evidence": [
+    {
+     "document": "anet24",
+     "summary": "Names Microsoft as 20% of its 2024 revenue, up from 18% in 2023.",
+     "find": "sales to our end customer Microsoft represented 20%, 18% and 16% of our total revenue",
+     "amount": 20,
+     "unit": "percent",
+     "amount_of": "Arista's 2024 revenue",
+     "is_share": true
+    }
+   ]
+  },
+  {
+   "from": "anet",
+   "to": "meta",
+   "type": "supplies",
+   "active": true,
+   "summary": "Arista sells Meta network equipment.",
+   "provides": "Arista provides network switches and software. Meta provides large, uneven orders.",
+   "depends": "Arista depends far more on Meta than the other way round.",
+   "importance": "High for Arista. The share has moved between 15% and 26%, so orders are uneven.",
+   "limits": "Arista's 2025 report stopped naming its two largest customers. It gives 26% and 16% without names, so this figure is for 2024, the last year with a name.",
+   "evidence": [
+    {
+     "document": "anet24",
+     "summary": "Names Meta as 15% of its 2024 revenue, down from 21% in 2023.",
+     "find": "sales to our end customer Meta Platforms represented 15%, 21% and 26% of our total revenue",
+     "amount": 15,
+     "unit": "percent",
+     "amount_of": "Arista's 2024 revenue",
+     "is_share": true
+    }
+   ]
+  },
+  {
+   "from": "anet",
+   "to": "csco",
+   "type": "competes",
+   "active": true,
+   "summary": "Arista and Cisco compete in networking equipment.",
+   "importance": "Arista names Cisco first among its competitors.",
+   "limits": "Only Arista's report was read. The overlap is not measured.",
+   "evidence": [
+    {
+     "document": "anet",
+     "summary": "Says Cisco has long dominated data center and campus networking.",
+     "find": "networking markets have historically been dominated by Cisco"
+    }
+   ]
+  },
+  {
+   "from": "mu",
+   "to": "skhynix",
+   "type": "competes",
+   "active": true,
+   "summary": "Micron and SK hynix compete in memory chips.",
+   "limits": "Only Micron's report was read. The overlap is not measured.",
+   "evidence": [
+    {
+     "document": "mu",
+     "summary": "Names SK hynix among its competitors in memory and storage.",
+     "find": "including Samsung Electronics Co., Ltd.; SK hynix Inc.; Kioxia Holdings Corporation"
+    }
+   ]
+  },
+  {
+   "from": "mu",
+   "to": "samsung",
+   "type": "competes",
+   "active": true,
+   "summary": "Micron and Samsung compete in memory chips.",
+   "limits": "Only Micron's report was read. The overlap is not measured.",
+   "evidence": [
+    {
+     "document": "mu",
+     "summary": "Names Samsung among its competitors in memory and storage.",
+     "find": "including Samsung Electronics Co., Ltd.; SK hynix Inc.; Kioxia Holdings Corporation"
+    }
+   ]
+  },
+  {
+   "from": "mu",
+   "to": "mu-a",
+   "type": "supplies",
+   "active": false,
+   "summary": "One unnamed customer brought in 17% of Micron's revenue in 2025, but none reached 10% in 2026.",
+   "limits": "The customer is not named, and Almanac does not guess. It may still buy from Micron, but no longer at a level Micron must report.",
+   "evidence": [
+    {
+     "document": "mu",
+     "summary": "One customer made up 17% of 2025 revenue. None reached 10% in 2026.",
+     "find": "No customer accounted for 10% or more of total revenue in 2026",
+     "amount": 17,
+     "unit": "percent",
+     "amount_of": "Micron's revenue in 2025",
+     "is_share": true
+    }
+   ]
+  },
+  {
+   "from": "softbank",
+   "to": "arm",
+   "type": "owns",
+   "active": true,
+   "summary": "SoftBank Group owns most of Arm.",
+   "provides": "SoftBank provides control and some business. Arm also does business with SoftBank's other companies.",
+   "depends": "Arm's other shareholders have little say, because SoftBank can decide most votes.",
+   "importance": "High. SoftBank is also one of Arm's five largest customers.",
+   "limits": "Ownership can change at any time. This figure is from May 2026.",
+   "evidence": [
+    {
+     "document": "arm",
+     "summary": "Says SoftBank Group owned about 86.4% of its shares on May 21, 2026.",
+     "find": "SoftBank Group beneficially owns approximately 86.4% of our total issued and outstanding share capital",
+     "amount": 86.4,
+     "unit": "percent",
+     "amount_of": "Arm's shares",
+     "is_share": false
+    }
+   ]
+  },
+  {
+   "from": "arm",
+   "to": "armchina",
+   "type": "licenses",
+   "active": true,
+   "summary": "Arm reaches the Chinese market through Arm China, its largest customer.",
+   "provides": "Arm provides chip designs. Arm China sells them on to customers in China.",
+   "depends": "Arm needs Arm China to reach that market, but does not control it.",
+   "importance": "High, though the share has fallen from 21% two years earlier.",
+   "limits": "Arm lists late or missing payments from Arm China as a risk.",
+   "evidence": [
+    {
+     "document": "arm",
+     "summary": "Says Arm China was its largest customer, at about 16% of fiscal 2026 revenue.",
+     "find": "our largest customer individually, Arm China, accounted for approximately 16%, 17% and 21%",
+     "amount": 16,
+     "unit": "percent",
+     "amount_of": "Arm's revenue",
+     "is_share": true
+    }
+   ]
+  },
+  {
+   "from": "arm",
+   "to": "qcom",
+   "type": "licenses",
+   "active": true,
+   "summary": "Qualcomm pays to use Arm's chip designs, while the two fight in court.",
+   "provides": "Arm provides designs and the right to use them. Qualcomm pays fees and royalties.",
+   "depends": "Each needs the other: Qualcomm's chips use Arm technology, and Arm earns royalties on them.",
+   "importance": "Meaningful for Arm at 9% of revenue.",
+   "limits": "The court cases could change or end the arrangement.",
+   "evidence": [
+    {
+     "document": "arm",
+     "summary": "Calls Qualcomm a major customer, at 9% of fiscal 2026 revenue, and describes the lawsuits.",
+     "find": "accounted for 9% of our total revenue for the fiscal year ended March 31, 2026",
+     "amount": 9,
+     "unit": "percent",
+     "amount_of": "Arm's revenue",
+     "is_share": true
+    }
+   ]
+  },
+  {
+   "from": "arm",
+   "to": "arm-b",
+   "type": "supplies",
+   "active": true,
+   "summary": "Arm's second largest customer, not named, brought in 14% of its revenue.",
+   "limits": "The customer is not named, and Almanac does not guess. ",
+   "evidence": [
+    {
+     "document": "arm",
+     "summary": "Lists its second largest customer at 14% of fiscal 2026 revenue.",
+     "find": "the second largest customer accounting for 14 % of total revenue",
+     "amount": 14,
+     "unit": "percent",
+     "amount_of": "Arm's revenue",
+     "is_share": true
+    }
+   ]
+  },
+  {
+   "from": "arm",
+   "to": "arm-c",
+   "type": "supplies",
+   "active": true,
+   "summary": "Arm's third largest customer, not named, brought in 12% of its revenue.",
+   "limits": "The customer is not named, and Almanac does not guess. ",
+   "evidence": [
+    {
+     "document": "arm",
+     "summary": "Lists its third largest customer at 12% of fiscal 2026 revenue.",
+     "find": "the third largest customer accounting for 12 % of total revenue",
+     "amount": 12,
+     "unit": "percent",
+     "amount_of": "Arm's revenue",
+     "is_share": true
+    }
+   ]
+  },
+  {
+   "from": "zeiss",
+   "to": "asml",
+   "type": "supplies",
+   "active": true,
+   "summary": "Carl Zeiss SMT is the only maker of the lenses and mirrors in ASML's machines.",
+   "provides": "Zeiss provides optics. ASML provides exclusive orders and research funding.",
+   "depends": "Each depends on the other. ASML says it could not run its business for long without Zeiss.",
+   "importance": "Very high: a single source for a part every machine needs.",
+   "limits": "The amount is not disclosed.",
+   "evidence": [
+    {
+     "document": "asml",
+     "summary": "Calls Carl Zeiss SMT its only supplier of key optical parts.",
+     "find": "sole supplier of lenses, mirrors, illuminators, collectors and other critical"
+    }
+   ]
+  },
+  {
+   "from": "asml",
+   "to": "zeiss",
+   "type": "invests",
+   "active": true,
+   "summary": "ASML owns nearly a quarter of its key supplier's parent company.",
+   "provides": "ASML provided capital. It receives a share of the profit.",
+   "depends": "The stake ties the two together, but does not give ASML control.",
+   "limits": "The stake is in the holding company, not directly in the supplier.",
+   "evidence": [
+    {
+     "document": "asml",
+     "summary": "Reports a 24.9% stake in the company that owns Carl Zeiss SMT.",
+     "find": "Equity method investments consists of a 24.9 % equity interest acquired on June 29, 2017",
+     "amount": 24.9,
+     "unit": "percent",
+     "amount_of": "the parent of Carl Zeiss SMT",
+     "is_share": false
+    }
+   ]
+  },
+  {
+   "from": "asml",
+   "to": "mistral",
+   "type": "invests",
+   "active": true,
+   "summary": "ASML invested €1.3 billion in Mistral AI.",
+   "provides": "ASML provides money. Mistral AI provides AI know-how for ASML's products.",
+   "limits": "The amount is what ASML paid in 2025, not today's value.",
+   "evidence": [
+    {
+     "document": "asml",
+     "summary": "Reports leading a 2025 funding round, giving it 11.1% of Mistral AI.",
+     "find": "invested € 1.3 billion in Mistral AI’s Series C funding round as lead investor",
+     "amount": 1300000000.0,
+     "unit": "EUR",
+     "amount_of": "paid for 11.1% of Mistral AI",
+     "is_share": false
+    }
+   ]
+  },
+  {
+   "from": "asml",
+   "to": "asml-a",
+   "type": "supplies",
+   "active": true,
+   "summary": "ASML's largest customer, not named, brought in 23.9% of its sales.",
+   "limits": "The customer is not named, and Almanac does not guess. ",
+   "evidence": [
+    {
+     "document": "asml",
+     "summary": "Reports €7.8 billion from its largest customer in 2025, up from €4.7 billion.",
+     "find": "Total net sales to our largest customer amounted to",
+     "amount": 23.9,
+     "unit": "percent",
+     "amount_of": "ASML's sales",
+     "is_share": true
+    }
+   ]
+  },
+  {
+   "from": "smci-a",
+   "to": "smci",
+   "type": "supplies",
+   "active": true,
+   "summary": "One unnamed supplier provides 63.1% of what Super Micro buys.",
+   "importance": "Very high for Super Micro. One supplier has provided over 60% of its purchases for three years.",
+   "limits": "The supplier is not named, and Almanac does not guess, even when one company seems likely.",
+   "evidence": [
+    {
+     "document": "smci",
+     "summary": "One supplier accounted for 63.1% of purchases in fiscal 2026.",
+     "find": "One supplier accounted for 63.1 %, 64.4 %, and 65.4 % of total purchases",
+     "amount": 63.1,
+     "unit": "percent",
+     "amount_of": "Super Micro's purchases",
+     "is_share": true
+    }
+   ]
+  },
+  {
+   "from": "ablecom",
+   "to": "smci",
+   "type": "supplies",
+   "active": true,
+   "summary": "Ablecom makes server cases and stores parts for Super Micro, and the two are linked by family.",
+   "provides": "Ablecom provides contract manufacturing. Super Micro is its largest source of sales.",
+   "depends": "Super Micro brings in most of its sales. Super Micro would need time to replace it.",
+   "importance": "Small in cost, but worth watching because relatives run both sides.",
+   "limits": "The 2.1% covers Ablecom and Compuware together. The report gives no split here.",
+   "evidence": [
+    {
+     "document": "smci",
+     "summary": "Says Ablecom and Compuware together made up 2.1% of its cost of sales in fiscal 2026.",
+     "find": "Purchases from Ablecom and Compuware, our related parties"
+    }
+   ]
+  },
+  {
+   "from": "compuware",
+   "to": "smci",
+   "type": "supplies",
+   "active": true,
+   "summary": "Compuware Technology makes power supplies and other parts for Super Micro, and the two are linked by family.",
+   "provides": "Compuware Technology provides contract manufacturing. Super Micro is its largest source of sales.",
+   "depends": "Super Micro brings in most of its sales. Super Micro would need time to replace it.",
+   "importance": "Small in cost, but worth watching because relatives run both sides.",
+   "limits": "The 2.1% covers Ablecom and Compuware together. The report gives no split here.",
+   "evidence": [
+    {
+     "document": "smci",
+     "summary": "Says Ablecom and Compuware together made up 2.1% of its cost of sales in fiscal 2026.",
+     "find": "Purchases from Ablecom and Compuware, our related parties"
+    }
+   ]
+  },
+  {
+   "from": "msft",
+   "to": "openai",
+   "type": "invests",
+   "active": true,
+   "summary": "Microsoft owns about a quarter of OpenAI.",
+   "provides": "Microsoft provides money. OpenAI provides rights to use its AI models.",
+   "depends": "Microsoft uses OpenAI's models in its products. Its profit also moves with OpenAI's results.",
+   "importance": "High. OpenAI-related gains added $5.0 billion to Microsoft's fiscal 2026 profit.",
+   "limits": "The percentage is approximate and has fallen as OpenAI raised money from others.",
+   "evidence": [
+    {
+     "document": "msft",
+     "summary": "Reports a stake of about 25%, with $13.0 billion committed and $11.9 billion paid.",
+     "find": "represents an approximate 25 % interest on an as-converted basis",
+     "amount": 25,
+     "unit": "percent",
+     "amount_of": "OpenAI, if all its rights became shares",
+     "is_share": false
+    }
+   ]
+  },
+  {
+   "from": "msft",
+   "to": "openai",
+   "type": "supplies",
+   "active": true,
+   "summary": "OpenAI is a large customer of Microsoft.",
+   "provides": "Microsoft provides services under commercial deals. OpenAI pays, and shares some revenue.",
+   "depends": "OpenAI was also owing Microsoft $6.0 billion on June 30, 2026.",
+   "importance": "Large in dollars. Microsoft invests in the same company that pays it, so read the two together.",
+   "limits": "The figure includes shared revenue as well as sales. The report does not split them here.",
+   "evidence": [
+    {
+     "document": "msft",
+     "summary": "Reports $24.1 billion of fiscal 2026 revenue from its deals with OpenAI.",
+     "find": "we recorded revenue from commercial arrangements with OpenAI, inclusive of revenue-sharing payments",
+     "amount": 24100000000.0,
+     "unit": "USD",
+     "amount_of": "of Microsoft's fiscal 2026 revenue",
+     "is_share": false
+    }
+   ]
+  },
+  {
+   "from": "meta",
+   "to": "scale",
+   "type": "invests",
+   "active": true,
+   "summary": "Meta bought a minority stake in Scale AI.",
+   "provides": "Meta provided money. It does not have significant influence over how Scale AI is run.",
+   "limits": "The report gives no percentage.",
+   "evidence": [
+    {
+     "document": "meta",
+     "summary": "Lists a $13.80 billion minority investment in Scale AI, closed in 2025.",
+     "find": "our minority investments in Scale AI for $ 13.80 billion",
+     "amount": 13800000000.0,
+     "unit": "USD",
+     "amount_of": "minority stake in Scale AI",
+     "is_share": false
+    }
+   ]
+  }
+ ]
+}

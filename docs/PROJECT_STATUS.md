@@ -9,14 +9,14 @@ tags:
 ---
 # Development command center
 
-**Now:** M3 is built. You can research a company from search to valuation.
-**Next:** M3A, the first version of the company relationship map. Obsidian (M3B) follows.
+**Now:** M3A is built. A map shows who 12 AI and chip companies depend on, with a document behind every line.
+**Next:** M3B, the Obsidian foundation.
 
 ## At a glance
 | Works | Placeholder only | Not started |
 |---|---|---|
-| Start, stop, crash recovery | Discover, Portfolio, Markets | Relationship map, visual learning |
-| Database, backups, restore | Options, Research | Obsidian sync, macro and alternative data |
+| Start, stop, crash recovery | Discover, Portfolio, Markets | Obsidian sync, visual learning (M3C) |
+| Database, backups, restore | Options, Research | Macro and alternative data |
 | Storage guard, logs, web protections | | AI features |
 | Home, Settings, Design system | | |
 | Company search, price chart, key figures | | |
@@ -25,22 +25,21 @@ tags:
 | Research summary written by fixed rules | | |
 | DCF and reverse DCF calculator in Tools | | |
 | Plain-language help for every line, metric and idea | | |
+| Connections map, with its evidence and a matching table | | |
+| Warnings about figures that can look better than they are | | |
 
 - **Tests:** see [Test results](TEST_RESULTS.md)
 - **Open problems:** see [Issues](ISSUES.md)
 - **Blocked:** nothing.
 
 ## Next exact task
-**M3A:** follow [Connections](CONNECTIONS.md) and its checklist.
-1. Migration `0003`: `entities`, `connections`, `connection_evidence`, `saved_views`. Replace the empty `relationships` table.
-2. API to read a company's surroundings, walking the map without loops or double counting.
-3. A small, hand-checked first set from AI and semiconductors. Read each document before adding its line.
-4. The map page with React Flow, its explanation panel, and a matching table.
-5. Metric warnings from stored figures, shown on the company page and written in `explain/`.
+**M3B:** follow [Obsidian](OBSIDIAN.md) and its checklist. Start with the safe writer and its tests, on a new empty vault only.
 
-**Traps:** documents on www.sec.gov need the user's contact email, so ask first. Never guess an unnamed customer. The Mac had 5.7 GB free on 2026-12-26, and downloads pause below 5 GB.
+`connections.note(conn, key)` in `backend/app/connections/notes.py` already returns the text of a company's connections as Markdown. It writes no file.
 
-**Recommended:** new session, larger model at medium effort for the data, standard model at high effort for the map.
+**Traps:** never test on the user's own vaults. Documents on www.sec.gov need the user's contact email, so ask first. Starter connections are edited in `backend/app/connections/starter.json` and load at startup; read the document before adding one.
+
+**Recommended:** new session, larger model at medium effort for the sync, standard model for the templates.
 
 ## Find your way
 - **Learn:** [How Almanac works](HOW_IT_WORKS.md) · [Setup and problems](SETUP.md)

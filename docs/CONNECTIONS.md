@@ -11,7 +11,7 @@ tags:
 
 **In one sentence:** a map of who depends on whom, where every line can show its evidence, plus pictures that explain a company's own numbers.
 
-**Status:** designed, not built. The full request is in [VISUAL_SPEC](specs/VISUAL_SPEC.md) (27 sections). Read only the sections you are building.
+**Status:** the first map (M3A) is built. Other views are planned. The full request is in [VISUAL_SPEC](specs/VISUAL_SPEC.md) (27 sections). Read only the sections you are building.
 
 ## Rules
 - **No line without evidence.** Each connection links to a document and a date. "No defensible connection found" is a valid answer.
@@ -21,6 +21,24 @@ tags:
 - **Color always comes with** a label, icon or pattern. Every graph has a matching table.
 - **Scenarios show direction and reasons,** never an invented price move.
 - **Charts are added only where they explain better than words.** Each has a title, takeaway, units, date, source and limits.
+
+## How the map works
+- **Page:** Connections in the menu, or the link on a company's Overview tab.
+- **Placement:** suppliers left, customers right, owners and investments above, competitors below. On a phone, suppliers and owners are above and the rest below.
+- **Opening a company** adds its connections further out. Cards already there do not move.
+- **Keyboard:** Tab to a card or line, Enter to read it, arrow keys to move a card, Escape to close.
+- **Code:** `backend/app/connections/` (`starter.json` data, `store.py` loading, `walk.py` walking, `views.py` saved maps, `guide.py` general explanations, `notes.py` note text) and `frontend/src/connections/` (`layout.ts` placement, `Graph.tsx`, `Panel.tsx`, `Table.tsx`).
+
+## The first set
+Checked on 2026-12-26 in 13 annual reports filed with the SEC: 64 connections with 69 pieces of evidence, between 44 companies and undisclosed customers. The 12 companies researched are NVIDIA, AMD, Intel, TSMC, Micron, Broadcom, Arm, ASML, Super Micro, Arista, Microsoft and Meta.
+
+| Choice | Why |
+|---|---|
+| No line from ASML to TSMC | Neither report names the other as supplier or customer |
+| No chip suppliers for Microsoft or Meta from their own reports | They do not name them. Lines come from the suppliers' reports |
+| Arista's Microsoft and Meta lines use 2024 shares | The 2025 report gives 26% and 16% without names, so we do not match them up |
+| NVIDIA's OpenAI investment is missing | It was not final in the report |
+| Two lines are marked as ended | Customers of AMD (2023) and Micron (2025) that later reports no longer list |
 
 ## Data model
 Added by migration `0003` in M3A. SQLite is enough: no graph database.
@@ -39,7 +57,7 @@ Added by migration `0003` in M3A. SQLite is enough: no graph database.
 - Walking the map keeps a list of places already visited, so loops end and nothing is counted twice.
 
 ## Graph library
-**React Flow** (`@xyflow/react`), with `d3-force` for the first layout.
+**React Flow** (`@xyflow/react`). Placement is our own code, not `d3-force`: see [decision 29](DECISIONS.md).
 
 | Option | License | Unpacked size | Verdict |
 |---|---|---|---|
@@ -48,7 +66,7 @@ Added by migration `0003` in M3A. SQLite is enough: no graph database.
 | Sigma.js | MIT | 3.5 MB | Built for thousands of nodes, which we avoid on purpose |
 | D3 alone | ISC | Small | We would have to build dragging, zoom and focus ourselves |
 
-Licenses and sizes were read from the npm registry on 2026-12-26. Before building, confirm it works with React 19 and with the page's strict security rules. At most about 40 nodes show at once; the rest expand on request.
+Licenses and sizes were read from the npm registry on 2026-12-26. It works with React 19 and the page's strict security rules. At most about 40 nodes show at once; the rest expand on request.
 
 ## Where connections come from
 1. **SEC filings,** read as you research a company: customer concentration, suppliers, competitors named by the company, subsidiaries.
@@ -77,10 +95,10 @@ The first set is a small, hand-checked group from AI and semiconductors. Each co
 | Company logos | Trademark rules vary, so ticker badges are used |
 
 ## M3A is done when
-- [ ] About 12 AI and semiconductor companies are connected, each line checked in its source document
-- [ ] Search, center, expand, collapse, filter, drag, zoom, full screen and the table all work, by mouse and keyboard
-- [ ] Selecting a line shows a 10-second summary, details, limits and its document
-- [ ] Loops, duplicates, ended relationships and unnamed customers are tested
-- [ ] Metric warnings appear only when the company's own figures trigger them, and say why
-- [ ] Labels are readable at 1280 and 1440 pixels wide, and on a phone
-- [ ] `connections` can produce a note, ready for M3B
+- [x] About 12 AI and semiconductor companies are connected, each line checked in its source document
+- [x] Search, center, expand, collapse, filter, drag, zoom, full screen and the table all work, by mouse and keyboard
+- [x] Selecting a line shows a 10-second summary, details, limits and its document
+- [x] Loops, duplicates, ended relationships and unnamed customers are tested
+- [x] Metric warnings appear only when the company's own figures trigger them, and say why
+- [x] Labels are readable at 1280 and 1440 pixels wide, and on a phone
+- [x] `connections` can produce a note, ready for M3B

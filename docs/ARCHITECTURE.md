@@ -25,17 +25,20 @@ One Python process on this Mac serves the interface and a JSON API at `127.0.0.1
 | Company page | `backend/app/companies.py`, `fundamentals/metrics.py` | Search, market value, ratios |
 | Valuation | `backend/app/valuation/` | `engine.py` is pure math; `company.py` picks a method and starting assumptions; `multiples.py` compares with the past |
 | Research summary | `backend/app/research.py` | Fixed rules over stored facts; no AI |
+| Connections | `backend/app/connections/` | Checked relationships, walking the map, saved maps |
+| Metric warnings | `backend/app/metric_warnings.py` | Ten fixed rules over stored figures |
 | Help text | `backend/app/explain/` | One entry per line, metric or idea |
 | Prices | `backend/app/prices.py` | Adjusts for splits and dividends when asked |
 | Keys | `backend/app/keychain.py` | Reads and writes the macOS Keychain |
 
-**Planned modules:** `connections/` (M3A), `vault/` for Obsidian (M3B), `portfolio/` (M4), `discovery/` (M5), `options/` (M6), `macro/`, `briefs/` and `scheduler/` (M7), AI memos and `evals/` (M8).
+**Planned modules:** `vault/` for Obsidian (M3B), `portfolio/` (M4), `discovery/` (M5), `options/` (M6), `macro/`, `briefs/` and `scheduler/` (M7), AI memos and `evals/` (M8).
 
 ## Data rules
 - Statements are worked out from `facts` on request, never stored, so a mapping fix corrects every year at once.
 - Valuations are calculated on request and never stored. Changed assumptions travel with the request.
 - `fetches` records when each address was last read. Data under 6 hours old (24 for the ticker list) is not downloaded again.
 - Searching reads the saved ticker list only. Downloading the list is a separate request.
+- Starter connections load from `starter.json` at every start. Loading adds or corrects evidence and leaves connections you added alone.
 - Company identity is an internal ID. Tickers are dated because they get reused.
 - `facts` holds every reported version. Join `filings.filed_on` to ask what was known on a date.
 - `prices_daily` holds prices as traded; adjusted prices are calculated from `corporate_actions`.

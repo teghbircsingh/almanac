@@ -3,11 +3,30 @@ title: Test results
 note_type: report
 status: active
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-26
 tags:
   - development
 ---
 # Test results
+
+## 2026-12-26, M3A: all passing
+| Check | Result |
+|---|---|
+| Backend tests | 318 passed (37 new) |
+| Interface tests | 68 passed (13 new) |
+| Lint, format, type check, production build | Clean |
+
+**Connections against their documents:** all 69 pieces of evidence were found by searching the filed report for the saved words. Looser claims were read again by hand and a few were reworded.
+
+**Tested automatically:** loops, duplicates, ended connections, unnamed customers, cards that never overlap, filters, saved maps, and lines with no disclosed amount.
+
+**Warnings on 20 real companies (preview database):** 7 had one or two, 13 had none. Prices could not be downloaded there, so the three warnings that need a price (low price to earnings, dividend yield, below book value) were tested only with made-up figures.
+
+**Used in the running app:** the map at 1280 and 1440 pixels wide and at phone width: opening companies, selecting a card and a line, dragging, arrow keys, Enter and Escape, full screen, saving, opening and deleting a map, the table, and Super Micro's warnings. No browser errors. Some key presses and clicks were sent by script.
+
+**Found this way, now fixed:** buttons covering cards, text too small after opening a company, sideways scrolling on a phone, full screen leaving a gap, and the explanation opening in the middle of a drag.
+
+**Not tested:** touch on a real phone, Safari, and screen readers.
 
 ## 2026-12-24, M3 part 2: all passing
 | Check | Result |

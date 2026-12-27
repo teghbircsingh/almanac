@@ -3,7 +3,7 @@ title: Financial methodology
 note_type: design
 status: active
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-26
 tags:
   - development
 ---
@@ -65,6 +65,22 @@ You can switch the type. Sum of the parts is not possible (issue 16).
 **Price against its own past.** For each past year, the price on the first trading day after that report came out, with only the figures known then. The usual range is the middle half of those years, and needs at least four.
 
 **Missing figures.** Missing debt is never zero: the page then values the whole business but gives no value per share. Figures you enter are marked as yours.
+
+## Metric warnings
+Code: `backend/app/metric_warnings.py`. A missing figure never triggers one. Banks and insurers skip the rules that do not fit them.
+
+| Warning | Shown when |
+|---|---|
+| Low price to earnings | Below its own usual range, and profit fell or margins are at a peak |
+| Possible peak | Cyclical industry, and margin is the best of at least 4 years and over 1.3 times the average |
+| Costly growth | Sales up over 15%, but operating income fell or free cash flow is negative |
+| Bought growth | Sales up over 10%, and goodwill rose by over 10% of last year's sales |
+| High dividend yield | Over 4%, and it costs more than free cash flow or the price fell over 20% in a year |
+| High return on equity | Over 20%, with equity under 25% of assets |
+| Below book value | Price under equity, and return on equity under 5% |
+| Free cash flow jump | Up over 40% and over 3 times as fast as profit |
+| Little debt | Debt under 10% of assets, but sales fell or operating income fell over 20% |
+| Large cash pile | Cash over 15% of assets, but debt is larger or free cash flow is negative |
 
 ## Traps to test
 - General Mills, BlackRock and Hershey have put part of their sales under the plain "Revenues" label. Mastercard's lower figure is real: it is after rebates.
