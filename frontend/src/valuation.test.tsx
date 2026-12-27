@@ -46,7 +46,7 @@ const multiples = {
   ],
 };
 const summary = {
-  type_label: "Steady and profitable", figures_to: "2026-09-26", price_on: "2026-12-23", status: "Insufficient evidence", status_reason: "Figures alone cannot tell.",
+  type_label: "Steady and profitable", figures_to: "2026-09-26", price_on: "2026-12-23", status: "What the figures say", status_reason: "Figures alone cannot tell.",
   sections: [
     { id: "changed", title: "What changed", items: [{ kind: "calculated", text: "Revenue rose 11.7%.", about: "revenue", sources: [{ label: "10-K", filed_on: "2026-11-03", url }] }] },
     { id: "against", title: "Points to worry about", items: [] },
@@ -149,7 +149,7 @@ test("no estimate gives the reason instead of a number", async () => {
 
 test("the summary names its sources, its gaps and its limits", async () => {
   open("/companies/1?tab=summary");
-  await screen.findByRole("heading", { name: "Insufficient evidence" });
+  await screen.findByRole("heading", { name: "What the figures say" });
   const main = screen.getByRole("main").textContent!;
   expect(main).toContain("not by AI");
   expect(main).toContain("Calculated10-K, Nov 3, 2026");

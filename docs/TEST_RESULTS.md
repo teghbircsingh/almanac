@@ -3,11 +3,48 @@ title: Test results
 note_type: report
 status: active
 created: 2026-12-24
-updated: 2026-12-26
+updated: 2026-12-27
 tags:
   - development
 ---
 # Test results
+
+## 2026-12-27, M3D outlook: all passing
+| Check | Result |
+|---|---|
+| Backend tests | 344 passed (26 new) |
+| Interface tests | 72 passed (4 new) |
+| Lint, format, type check, production build | Clean |
+
+**Ratings today, 498 S&P 500 companies:** leans buy 19, leans hold 246, leans sell 127, insufficient evidence 106. The 106 mostly lack a value per share because debt or cash is missing.
+
+**Method of the test on past data.** Members of the index each December from 2016 to 2025, from old versions of its Wikipedia page. Each company was rated with only what had been filed and traded by that day. Its total return, dividends included, was then compared with the average of all companies from the same day. Long-term ratings were given yearly and short-term ones every three months.
+
+| Rating | Times given | Next year | Ahead | Next 3 years | Ahead |
+|---|---|---|---|---|---|
+| Leans buy | 211 | +4.1 points | 7 of 9 | +19.6 points | 4 of 7 |
+| Leans hold | 2,048 | +0.1 | 5 of 9 | +2.4 | 4 of 7 |
+| Leans sell | 1,374 | +0.2 | 3 of 9 | −4.6 | 2 of 7 |
+| Insufficient evidence | 1,152 | −1.1 | 4 of 9 | −1.7 | 3 of 7 |
+
+| Short-term rating | Times given | Next 3 months | Ahead |
+|---|---|---|---|
+| Favorable | 5,238 | +0.2 points | 21 of 38 |
+| Mixed | 9,164 | −0.1 | 18 of 38 |
+| Unfavorable | 2,715 | +0.3 | 17 of 38 |
+
+**What it shows:**
+- "Leans buy" is not proven. 49% of those picks beat the average after one year, and 45% after three. The last three 3-year groups all fell behind. Averaged by starting date the one-year gap is 3.2 points, about 1.3 times its standard error; 2 is the usual bar.
+- "Leans sell" did no worse than average after a year, and somewhat worse after three. The 3-year periods overlap, so that is weak evidence too.
+- The short-term rating predicted nothing.
+
+**Limits:** 85 of the 505 members of 2016 have no usable data, and 6 to 13 a year since 2020. Many failed or were bought. A bought company's return stops at its last price. Costs and taxes are left out.
+
+**Corrected in the test data:** 38 spin-off days, a special dividend (Keurig Dr Pepper), a missing split (Chesapeake) and a reused ticker (ANSYS). This changed 74 of 4,785 long-term rows and no conclusion.
+
+**Used in the running app (test database):** the Outlook tab at 1280 pixels and phone width, with Cisco and JPMorgan. No browser errors.
+
+**Not tested:** Safari, screen readers, a real phone, and how the rating record reads after months of use.
 
 ## 2026-12-26, M3A: all passing
 | Check | Result |

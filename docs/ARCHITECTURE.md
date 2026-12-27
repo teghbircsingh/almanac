@@ -3,7 +3,7 @@ title: Architecture
 note_type: design
 status: active
 created: 2026-12-24
-updated: 2026-12-26
+updated: 2026-12-27
 tags:
   - development
 ---
@@ -25,6 +25,7 @@ One Python process on this Mac serves the interface and a JSON API at `127.0.0.1
 | Company page | `backend/app/companies.py`, `fundamentals/metrics.py` | Search, market value, ratios |
 | Valuation | `backend/app/valuation/` | `engine.py` is pure math; `company.py` picks a method and starting assumptions; `multiples.py` compares with the past |
 | Research summary | `backend/app/research.py` | Fixed rules over stored facts; no AI |
+| Outlook | `backend/app/outlook.py` | Two ratings from fixed rules, and the record of past ratings |
 | Connections | `backend/app/connections/` | Checked relationships, walking the map, saved maps |
 | Metric warnings | `backend/app/metric_warnings.py` | Ten fixed rules over stored figures |
 | Help text | `backend/app/explain/` | One entry per line, metric or idea |
@@ -36,6 +37,8 @@ One Python process on this Mac serves the interface and a JSON API at `127.0.0.1
 ## Data rules
 - Statements are worked out from `facts` on request, never stored, so a mapping fix corrects every year at once.
 - Valuations are calculated on request and never stored. Changed assumptions travel with the request.
+- Outlook ratings are calculated on request. One is saved in `outlook_log` after each download that brings a new price day; the database refuses to change it.
+- `Books(..., as_of=day)` shows a company as it was known on that day, which the test on past data relies on.
 - `fetches` records when each address was last read. Data under 6 hours old (24 for the ticker list) is not downloaded again.
 - Searching reads the saved ticker list only. Downloading the list is a separate request.
 - Starter connections load from `starter.json` at every start. Loading adds or corrects evidence and leaves connections you added alone.

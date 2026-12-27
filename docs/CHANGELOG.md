@@ -3,11 +3,18 @@ title: Changelog
 note_type: changelog
 status: active
 created: 2026-12-24
-updated: 2026-12-26
+updated: 2026-12-27
 tags:
   - development
 ---
 # Changelog
+
+## 0.6.0 (2026-12-27): the outlook, M3D
+- **What changed:** each company page has an Outlook tab with a long-term rating that may lean buy, hold or sell, and a short-term rating. It shows every check behind them, both sides of the case, and what would change the rating.
+- **Why:** the original requirements ask for a clear view, and the app always answered "Insufficient evidence".
+- **What you can do now:** open a company, then Outlook. Restart Almanac first.
+- **How far to trust it:** on past data "leans buy" was ahead on average but not reliably, and the short-term rating predicted nothing. The tab shows both results. See [Test results](TEST_RESULTS.md).
+- **Database:** migration `0004` adds a rating record that cannot be edited. One rating is saved each time you check for updates and there is a new price.
 
 ## 0.5.0 (2026-12-26): connections map and metric warnings, M3A
 - **What changed:** a Connections page maps who supplies, buys from, owns and competes with 12 AI and chip companies. Company pages show warnings when a figure can look better than it is.

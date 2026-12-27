@@ -3,7 +3,7 @@ title: Issues
 note_type: issues
 status: active
 created: 2026-12-24
-updated: 2026-12-26
+updated: 2026-12-27
 tags:
   - development
 ---
@@ -41,7 +41,13 @@ tags:
 | 28 | Connections do not update themselves. Each new annual report must be read by hand | Medium | `connections/starter.json` | Open; each line shows when it was checked |
 | 29 | You cannot add your own connections in the app yet, though the database allows it | Low | Connections page | Open |
 | 30 | With several companies open, lines cross and pass behind cards | Low | Connections page | Accepted; selecting a card fades the rest, and the table lists every line |
-| 31 | Alpaca answered error 403 to price requests from a test database on 2026-12-26, so warnings that need a price were not seen on real companies | Medium | `ingest/alpaca.py` | Open; cause not known |
+| 31 | Alpaca answered error 403 to price requests from a test database on 2026-12-26 | Low | `ingest/alpaca.py` | Gone the next day with the same keys; cause not known |
+| 32 | The outlook's "leans buy" has not been shown to beat owning everything. It was ahead on average, but not reliably | High | `outlook.py` | Accepted; the Outlook tab shows the result |
+| 37 | The short-term rating did not predict the next three months in our test. It only describes the recent past | High | `outlook.py` | Accepted; the tab says so beside the rating |
+| 33 | About one large company in five gets no long-term rating, mostly because debt or cash is missing so there is no value per share | Medium | SEC data | Open; the tab says what is missing |
+| 34 | When a company splits off a part of itself, the total return counts the value handed out as a loss. This affects the chart and "Return since" in the rating record | Medium | `prices.py` | Open; the chart mentions spin-offs. Corrected by hand in the outlook test |
+| 35 | A ticker reused by another company can add that company's prices to a delisted one, as with ANSYS | Low | `ingest/alpaca.py` | Open; affects delisted companies only |
+| 36 | A missing price split can create a false jump, as with Chesapeake in April 2020 | Low | Alpaca data | Open; seen once in about 700 companies |
 
 ## Fixed issues
 **24. Partial revenue (2026-12-24).** "Revenues" is now ignored for a year when it is under a quarter of sales to customers, below its own first months, below the cost of goods in a profitable year, or when costs plus profit add up to the larger figure. Mastercard and EQT, whose lower revenue is real, are unchanged. Tests cover each rule.

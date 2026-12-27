@@ -14,7 +14,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import __version__, companies, connections, db, keychain, research, storage
+from . import __version__, companies, connections, db, keychain, outlook, research, storage
 from .config import Config, load_config
 from .explain import ENTRIES
 from .fundamentals.statements import statements
@@ -263,6 +263,7 @@ def create_app(config: Config | None = None) -> FastAPI:
             price_problem = str(error)
         with db.session(config.db_path) as conn:
             row = conn.execute(f"{COMPANIES} WHERE companies.id = ?", (company_id,)).fetchone()
+            outlook.record(conn, company_id)
         return {**dict(row), "price_problem": price_problem}
 
     @app.get("/api/companies/{company_id}")
@@ -311,6 +312,16 @@ def create_app(config: Config | None = None) -> FastAPI:
             if (found := research.summary(conn, company_id)) is None:
                 raise HTTPException(404, NOT_LOADED)
             return found
+
+    @app.get("/api/companies/{company_id}/outlook")
+    def company_outlook(company_id: int) -> dict:
+        """Calculated when asked. Ratings are saved only when new data is downloaded."""
+        with db.session(config.db_path) as conn:
+            if (found := outlook.outlook(conn, company_id)) is None:
+                raise HTTPException(404, NOT_LOADED)
+            days = companies.price_history(conn, company_id)["days"]
+            past = outlook.past_ratings(conn, company_id, days)
+            return {**found, "tested": outlook.TESTED, "past": past}
 
     @app.get("/api/connections")
     def connection_directory() -> dict:

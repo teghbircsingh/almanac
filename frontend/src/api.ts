@@ -386,3 +386,56 @@ export type MapView = {
   spots: Record<string, Spot>;
 };
 export type SavedView = { id: number; name: string; created_at: string; state: MapView };
+
+export type Check = {
+  id: string;
+  title: string;
+  rule: string;
+  passed: boolean | null;
+  found: string;
+  sources: { label: string; filed_on: string; url: string | null }[];
+};
+export type PricePosition = {
+  position: "low" | "fair" | "high" | null;
+  price: { day: string; close: number } | null;
+  bear: number | null;
+  base: number | null;
+  bull: number | null;
+  found: string;
+};
+/** How far ahead of owning everything, and in how many of the starting dates it was ahead. */
+export type Gap = { ahead: number; won: number; of: number };
+export type OutlookData = {
+  labels: Record<string, string>;
+  long: {
+    rating: string;
+    lean: "buy" | "hold" | "sell" | null;
+    business: "strong" | "mixed" | "weak" | null;
+    checks: Check[];
+    price: PricePosition | null;
+    missing: string | null;
+    for: string[];
+    against: string[];
+    changes: string[];
+    wait: string | null;
+  };
+  short: { rating: string; checks: Check[]; swing: number | null };
+  price_on: string | null;
+  figures_to: string | null;
+  old_price: boolean;
+  tested: {
+    title: string;
+    verdict: string;
+    long: { label: string; count: number; one_year: Gap; three_years: Gap }[];
+    short: { label: string; count: number; three_months: Gap }[];
+    limits: string[];
+  };
+  past: {
+    price_day: string;
+    price: number;
+    long_term: string;
+    lean: string | null;
+    short_term: string;
+    since: number | null;
+  }[];
+};

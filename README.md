@@ -12,6 +12,7 @@ A private stock research app that runs on your own Mac. It downloads what compan
 - **What the price implies:** the sales growth, or return on equity for banks, needed to justify today's price.
 - **Price against its own past:** today's price ratios next to the company's usual range.
 - **Research summary:** what changed, points for and against, and what is missing. Fixed rules write it, not AI.
+- **Outlook:** a long-term rating that leans buy, hold or sell, and a short-term one. Fixed rules make them, and the app shows every check and how the rules did in the past. That test did not prove they work.
 - **Connections map:** who supplies, buys from, owns and competes with 12 AI and chip companies. Every line links to the filing that proves it.
 - **Metric warnings:** a note when a company's own figures suggest a number looks better than it is.
 - **Plain-language help:** a short explanation beside every metric.

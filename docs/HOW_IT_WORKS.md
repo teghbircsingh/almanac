@@ -3,7 +3,7 @@ title: How Almanac works
 note_type: explanation
 status: active
 created: 2026-12-24
-updated: 2026-12-26
+updated: 2026-12-27
 tags:
   - development
 ---
@@ -83,6 +83,18 @@ Passing tests prove only what they check. The first restore bug passed every tes
 **Residual income.** For banks: what the owners have put in, plus the profit above the return they require. A bank that earns exactly the required return is worth its book value.
 
 **Sensitivity table.** The same sum with two assumptions changed at a time. If a small change flips your conclusion, the conclusion is weak.
+
+**Rule-based rating.** The Outlook tab does not have an opinion. It asks fixed questions, counts the answers and looks up the result in a small table. You can check each step yourself. The weakness is that a rule cannot notice anything it was not told to look for.
+
+**Backtest.** Running today's rules on past dates to see how they would have done. It is easy to fool yourself. You must use only what was known on each date, or the test cheats.
+
+**Survivorship bias.** Testing only on companies that are still around. The failures are missing, so every method looks better than it was. Our test uses the companies that were in the index each year, including many that later left.
+
+**Benchmark.** What you compare with. A rule that made 12% sounds good until you learn that owning everything made 13%.
+
+**Momentum.** Shares that rose over the past year have, on average, kept rising a little longer. Studies found this across many shares, but it did not show up in our own short-term test.
+
+**Volatility.** How much a price normally moves. If 14% in a month is normal, a 10% fall tells you very little.
 
 **Graph (nodes and links).** Not a chart: a set of things (nodes) joined by lines (links). On the Connections page each company is a node and each relationship is a link. Direction matters, because "TSMC supplies NVIDIA" is not the same as the reverse.
 

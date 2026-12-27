@@ -3,7 +3,7 @@ title: Decisions
 note_type: decisions
 status: active
 created: 2026-12-24
-updated: 2026-12-26
+updated: 2026-12-27
 tags:
   - development
 ---
@@ -109,6 +109,8 @@ tags:
 **Chosen:** fixed rules list what changed, points for and against, gaps, and questions for you. The status is always "Insufficient evidence".
 **Good:** every sentence traces to a stored figure. **Bad:** you still have to do the thinking.
 
+**Replaced by decision 32 on 2026-12-27.** The Summary tab still lists both sides, but a separate Outlook tab now gives a rating.
+
 ## 26. The relationship map comes before Obsidian (2026-12-26)
 **Problem:** company notes should link to related companies, but there are no stored relationships to link.
 **Chosen:** M3A builds the relationship data and a first map, then M3B writes notes from it.
@@ -140,3 +142,14 @@ tags:
 **Problem:** a warning shown on every company would be ignored.
 **Chosen:** ten rules that need two facts to agree, such as a high return on equity and thin equity. Cut-offs are in [Methodology](FINANCIAL_METHODOLOGY.md).
 **Good:** on 20 real companies, 7 had one or two warnings and 13 had none. **Bad:** the cut-offs are judgment, not science.
+
+## 32. An outlook with fixed rules, and its own report card (2026-12-27)
+**Problem:** the original requirements ask for a clear view on each company. Always saying "Insufficient evidence" avoided the question.
+**Chosen:** two separate ratings, long term and short term, from a few visible yes-or-no checks. The long-term one may lean buy, hold or sell. The short-term one never does. The result on past data is shown in the same tab, and each rating is saved for good.
+**Alternatives:** let AI decide (cannot be tested or repeated); one combined score (hides the reasons); tune the rules until the past looks good (fools only ourselves).
+**Good:** every rating can be checked and argued with. **Bad:** the rules are blunt, and the past test does not prove they work.
+
+## 33. The cut-offs were not changed after the past test (2026-12-27)
+**Problem:** changing rules after seeing the results makes them look better on the past and no better afterwards.
+**Chosen:** keep the rules agreed before the test. Any later change gets a new rules version, which the rating record stores.
+**Good:** the test stays fair. **Bad:** known weak spots stay until there is a reason, other than past returns, to fix them.

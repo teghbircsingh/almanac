@@ -107,12 +107,15 @@ def days_between(a: str, b: str) -> int:
 
 
 class Books:
-    """One company's statements, and the few figures worked out from them."""
+    """One company's statements, and the few figures worked out from them.
 
-    def __init__(self, conn: sqlite3.Connection, company: sqlite3.Row):
+    With `as_of`, only what had been filed and traded by that day.
+    """
+
+    def __init__(self, conn: sqlite3.Connection, company: sqlite3.Row, as_of: str | None = None):
         self.company = company
-        self.years = statements(conn, company["id"])
-        self.quarters = statements(conn, company["id"], "quarterly")
+        self.years = statements(conn, company["id"], as_of=as_of)
+        self.quarters = statements(conn, company["id"], "quarterly", as_of)
         self.currency = self.years["currency"]
         self.annual: list[dict] = self.years["periods"]
         quarters = self.quarters["periods"]
@@ -120,7 +123,9 @@ class Books:
             [*self.annual[:1], *quarters[:1]], key=lambda p: p["end"], default=None
         )
         self.last_four = self._last_four(quarters)
-        self.price = last_price(price_history(conn, company["id"])["days"])
+        days = price_history(conn, company["id"])["days"]
+        self.days = days if as_of is None else [d for d in days if d[0] <= as_of]
+        self.price = last_price(self.days)
         self.market_cap = market_cap(conn, company["id"], self.price, self.quarters, self.years)
         self.abroad = files_abroad(conn, company["id"])
         self.shares = newest_shares(self.quarters, self.years)

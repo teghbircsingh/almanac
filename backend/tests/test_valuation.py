@@ -8,6 +8,7 @@ from test_twelve_companies import COMPANIES, load
 from app import db
 from app.explain import ENTRIES
 from app.fundamentals.statements import statements
+from app.outlook import LABELS, outlook
 from app.research import money, percent, summary
 from app.valuation import company as valuation
 from app.valuation.company import Changes, value_company
@@ -97,8 +98,10 @@ def test_every_company_gives_a_result_or_a_reason(conn, name):
     result = value_company(conn, 1)
     assert result["problem"] or set(result["results"]) == {"bear", "base", "bull"}
     text = summary(conn, 1)
-    assert text["status"] == "Insufficient evidence"
-    json.dumps([result, text, multiples(conn, 1)], allow_nan=False)
+    rating = outlook(conn, 1)
+    assert rating["long"]["rating"] in LABELS and rating["short"]["rating"] in LABELS
+    assert rating["long"]["lean"] or rating["long"]["missing"]
+    json.dumps([result, text, rating, multiples(conn, 1)], allow_nan=False)
 
 
 def test_the_user_can_switch_the_method(conn):

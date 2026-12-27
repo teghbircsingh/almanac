@@ -3,7 +3,7 @@ title: Financial methodology
 note_type: design
 status: active
 created: 2026-12-24
-updated: 2026-12-26
+updated: 2026-12-27
 tags:
   - development
 ---
@@ -81,6 +81,31 @@ Code: `backend/app/metric_warnings.py`. A missing figure never triggers one. Ban
 | Free cash flow jump | Up over 40% and over 3 times as fast as profit |
 | Little debt | Debt under 10% of assets, but sales fell or operating income fell over 20% |
 | Large cash pile | Cash over 15% of assets, but debt is larger or free cash flow is negative |
+
+## Outlook
+Code: `backend/app/outlook.py`. The cut-offs are judgment, set before the test on past data and not adjusted to improve it.
+
+**Long term, five checks.** Four or more passed is strong, two or fewer is weak. Under four with data gives "Insufficient evidence".
+
+| Check | Passes when | Banks and insurers instead |
+|---|---|---|
+| Growth | Sales grew over 3% a year for three years | Same |
+| Profit | Operating margin averaged 10% or more, and the latest is not over 2 points lower | Return on equity averaged 10% or more, and the latest is not over 3 points lower |
+| Real cash | $0.70 or more of free cash flow for each $1 of profit | A profit in each of the last five years |
+| Share count | Grew less than 2% a year for three years | Same |
+| Debt | More cash than debt, or operating profit at least 5 times interest | Equity per share higher than three years ago |
+
+**Price.** Low is below our base case. High is above our bull case and above the usual middle price to earnings. Anything else is fair. Cases use the 10% discount rate.
+
+| | Low | Fair | High |
+|---|---|---|---|
+| Strong | Potential long-term investment (buy) | Research priority (hold) | Watchlist (hold) |
+| Mixed | Research priority (hold) | No action (hold) | Avoid for now (sell) |
+| Weak | No action (hold) | Avoid for now (sell) | Avoid for now (sell) |
+
+**Short term, three signs.** Price above its 200-day average; price up over the past year without the latest month; sales and operating profit (net income for banks) both up on the same quarter a year before. All yes is favorable, all no is unfavorable. One unknown means no rating. It never says buy or sell.
+
+**Normal monthly swing.** Standard deviation of the last 60 daily moves × √21.
 
 ## Traps to test
 - General Mills, BlackRock and Hershey have put part of their sales under the plain "Revenues" label. Mastercard's lower figure is real: it is after rebates.

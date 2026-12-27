@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
 import { type Company as Loaded, type Metric, type Overview, type Prices, request, useApi } from "../api";
 import { Explain, ExplainProvider, useEntry } from "../components/Explain";
+import { Outlook } from "../components/Outlook";
 import { PriceChart } from "../components/PriceChart";
 import { Statements } from "../components/Statements";
 import { Summary } from "../components/Summary";
@@ -176,6 +177,7 @@ function Tab({ to, current, children }: { to: string; current: boolean; children
 
 const TABS = [
   ["overview", "Overview"],
+  ["outlook", "Outlook"],
   ["summary", "Summary"],
   ["financials", "Financials"],
   ["valuation", "Valuation"],
@@ -231,9 +233,10 @@ function CompanyPage({ id }: { id: string }) {
         {tab === "financials" && (
           <Statements key={version} companyId={c.id} isFinancial={c.is_financial} />
         )}
+        {tab === "outlook" && <Outlook key={version} companyId={c.id} />}
         {tab === "summary" && <Summary key={version} companyId={c.id} />}
         {tab === "valuation" && <Valuation key={version} companyId={c.id} />}
-        {!["financials", "summary", "valuation"].includes(tab) && (
+        {!["financials", "outlook", "summary", "valuation"].includes(tab) && (
           <div className="space-y-6">
             {c.warnings.map((w) => (
               <p key={w} role="note" className="rounded-card border border-line bg-ivory px-5 py-4 text-gold">
@@ -258,9 +261,10 @@ function CompanyPage({ id }: { id: string }) {
                 <span className="text-muted">on the Connections map.</span>
               </p>
             )}
-            <p className="text-muted">
-              Nothing in Almanac says whether the shares are worth buying. The Summary and Valuation
-              tabs help you work that out.
+            <p>
+              <Link to="?tab=outlook" className="underline underline-offset-4">
+                See the long-term and short-term outlook
+              </Link>
             </p>
           </div>
         )}

@@ -8,7 +8,6 @@ import sqlite3
 from bisect import bisect_right
 from statistics import median, quantiles
 
-from ..companies import price_history
 from ..fundamentals.metrics import is_financial
 from ..fundamentals.statements import statements
 from .company import Books, days_between, operating_profit, value_of
@@ -128,7 +127,7 @@ def multiples(conn: sqlite3.Connection, company_id: int, books: Books | None = N
         intact=tangible(equity, held("goodwill"), held("intangibles")),
         profit=recent("operating_income"), debt=held("total_debt"), cash=held("cash"),
     )  # fmt: skip
-    past = _past(conn, books, ids, price_history(conn, company_id)["days"])
+    past = _past(conn, books, ids, books.days)
     rows = []
     for name in ids:
         history = [{"end": y["end"], "day": y["day"], "close": y["close"],

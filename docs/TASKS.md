@@ -3,7 +3,7 @@ title: Roadmap and tasks
 note_type: roadmap
 status: active
 created: 2026-12-24
-updated: 2026-12-26
+updated: 2026-12-27
 tags:
   - development
 ---
@@ -15,6 +15,7 @@ tags:
 | M2 ✓ | SEC and price data | 12 varied companies match their filings | Larger medium |
 | M3 ✓ | Search, company page, statements, valuation, summary, in-app metric help | A stock can be researched start to finish | Larger medium (math), Standard (screens) |
 | M3A ✓ | Connections: relationship data, first interactive map, metric warnings | Checklist in [Connections](CONNECTIONS.md) passes | Larger medium (data), Standard high (map) |
+| M3D ✓ | Outlook: a long-term and a short-term rating by fixed rules, tested on past data, with a permanent record | Every rating can be traced to its checks | Larger medium |
 | **M3B** | Obsidian foundation: safe sync, company profiles with their connections, Learn and App Guide notes | Checklist in [Obsidian](OBSIDIAN.md) passes | Larger medium (sync), Standard (templates) |
 | M3C | Visual learning: where each $100 of sales goes, profit to cash, driver tree, compare two companies, correlation | Every picture matches the stored figures | Larger medium (math), Standard (screens) |
 | M4 | Portfolio, imports, journal and its notes, thesis and assumption cards, paper watchlist, same-bet checker | Returns match worked examples | Standard high |
@@ -51,8 +52,8 @@ Section numbers are from [VISUAL_SPEC](specs/VISUAL_SPEC.md).
 ## Feature status
 | Status | Features |
 |---|---|
-| Verified (tests, and used in the running app) | Start and stop, Home, Settings, backup and restore, phone layout, SEC company download, statement mapping, price download, adjusted prices, Keychain storage, company search, company page, price chart, figure sources, metric help, valuation, price against its own past, research summary, DCF calculator, connections map, saved maps, metric warnings that need no price |
-| Tested (automated only) | Storage guard, log redaction, crash recovery, append-only history, web protections, metric warnings that need a price, note text for connections |
+| Verified (tests, and used in the running app) | Start and stop, Home, Settings, backup and restore, phone layout, SEC company download, statement mapping, price download, adjusted prices, Keychain storage, company search, company page, price chart, figure sources, metric help, valuation, price against its own past, research summary, DCF calculator, connections map, saved maps, metric warnings, outlook ratings |
+| Tested (automated only) | Storage guard, log redaction, crash recovery, append-only history, web protections, note text for connections |
 | Implemented, waiting for data | Tables for portfolios and theses |
 | In progress | Nothing |
 | Planned | Everything in M3B to M9 |
@@ -92,6 +93,15 @@ Split into two sessions, because valuation depends on the part 1 figures being r
 - [x] Run over the S&P 500 in the preview database
 
 Moved out: saving your assumptions (M4, with the journal), sum of the parts (issue 16).
+
+## M3D checklist
+Added because the original requirements (section 18) ask for a rating and the roadmap had missed it.
+- [x] Long-term and short-term rules, with every check shown beside its source
+- [x] Spread of ratings checked over the S&P 500
+- [x] Rules tested on past data, using only what was known on each date
+- [x] The result of that test shown in the app, whatever it says
+- [x] Permanent record of each rating
+- [ ] Rating record reviewed after a year (from December 2027)
 
 ## Extra ideas approved with the plan
 Filing diff · growth base rates · kill criteria · time machine · pre-mortem · decision vs. outcome review

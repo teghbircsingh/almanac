@@ -1,4 +1,4 @@
-"""A research summary written by code from stored facts. No AI, and no opinion on buying.
+"""A research summary written by code from stored facts. No AI. Ratings are in `outlook.py`.
 
 Every sentence says what kind of claim it is and which filing it rests on:
 - fact: copied from a filing or a price
@@ -139,7 +139,7 @@ def _quality(books: Books, financial: bool) -> list[dict]:
             f"{len(returns)} years, and {percent(returns[0])} in the latest.",
             source(years[0], "net_income", "equity"), "return_on_equity",
         ))  # fmt: skip
-    if not financial and (ratio := _cash_conversion(books)):
+    if not financial and (ratio := cash_conversion(books)):
         said.append(_say(
             CALCULATED,
             f"Over the last {ratio[1]} years, each dollar of net income came with "
@@ -154,7 +154,7 @@ def _quality(books: Books, financial: bool) -> list[dict]:
     return said
 
 
-def _cash_conversion(books: Books) -> tuple[float, int] | None:
+def cash_conversion(books: Books) -> tuple[float, int] | None:
     pairs = [(value_of(p, "free_cash_flow"), value_of(p, "net_income")) for p in books.annual[:5]]
     pairs = [(c, n) for c, n in pairs if c is not None and n is not None]
     earned = sum(n for _, n in pairs)
@@ -276,7 +276,7 @@ def _signs(books: Books, value: dict, financial: bool) -> tuple[list[dict], list
                 f"{abs(gap) * 100:.1f} points {'above' if gap > 0 else 'below'} the average of the "
                 f"{len(margins) - 1} years before.", "operating_income", "revenue",
                 about="operating_margin")  # fmt: skip
-    if not financial and (ratio := _cash_conversion(books)):
+    if not financial and (ratio := cash_conversion(books)):
         if ratio[0] < 0.7:
             add(bad, f"Only ${ratio[0]:.2f} of free cash came with each dollar of profit over "
                 f"{ratio[1]} years.", "free_cash_flow", "net_income",
@@ -372,7 +372,7 @@ def summary(conn: sqlite3.Connection, company_id: int) -> dict | None:
         "price_on": books.price and books.price["day"],
         "sections": [{"id": i, "title": t, "items": x} for i, t, x in sections],
         "gaps": _gaps(books, value), "not_covered": NOT_COVERED, "questions": QUESTIONS,
-        "status": "Insufficient evidence",
-        "status_reason": "Figures alone cannot tell a good investment from a bad one. A view needs "
-                         "a second source and your own answers to the questions below.",
+        "status": "What the figures say",
+        "status_reason": "This tab lists what the stored figures show, for and against. The "
+                         "Outlook tab turns them into a rating.",
     }  # fmt: skip
