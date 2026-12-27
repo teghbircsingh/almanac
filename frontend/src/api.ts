@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export type Market = {
   is_open: boolean;
@@ -93,6 +93,37 @@ export function useApi<T>(path: string, refreshMs?: number) {
   }, [reload, refreshMs]);
 
   return { data, error, reload, setData };
+}
+
+/** Sends changes a moment after the last one. Old results stay until new ones arrive. */
+export function useCalculation<T>(path: string, changes: unknown) {
+  const [data, setData] = useState<T | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(true);
+  const [again, setAgain] = useState(0);
+  const latest = useRef(0);
+  const first = useRef(true);
+  const body = JSON.stringify(changes);
+  useEffect(() => {
+    const mine = ++latest.current;
+    setBusy(true);
+    const timer = setTimeout(
+      () => {
+        first.current = false;
+        request<T>(path, "POST", JSON.parse(body))
+          .then((result) => {
+            if (mine !== latest.current) return; // a newer change is on its way
+            setData(result);
+            setError(null);
+          })
+          .catch((problem: Error) => mine === latest.current && setError(problem.message))
+          .finally(() => mine === latest.current && setBusy(false));
+      },
+      first.current ? 0 : 300,
+    );
+    return () => clearTimeout(timer);
+  }, [path, body, again]);
+  return { data, error, busy, retry: () => setAgain((n) => n + 1) };
 }
 
 export type Listing = {
@@ -472,4 +503,137 @@ export type VaultPreview = {
   cloud: string | null;
   folders: { name: string; notes: number }[];
   samples: { path: string; text: string }[];
+};
+
+export type FlowStep = {
+  id: string;
+  label: string;
+  kind: "total" | "change";
+  amount: number;
+  after: number;
+  line: string | null;
+  figure: Figure | null;
+  method: string | null;
+  per_100?: number;
+  after_per_100?: number;
+};
+export type FlowPart = { steps: FlowStep[]; problem: string | null; takeaway: string | null };
+export type MoneyFlowData = {
+  currency: string | null;
+  is_financial: boolean;
+  years: { label: string; end: string; sales: FlowPart; cash: FlowPart }[];
+  rows: { id: string; label: string; kind: "total" | "change"; line: string | null; values: (number | null)[]; change: number | null }[];
+  row_years: { label: string; end: string }[];
+  trend: string | null;
+  warnings: string[];
+};
+
+export type DriverNode = {
+  id: string;
+  label: string;
+  sign: string | null;
+  was: number | null;
+  now: number | null;
+  unit: "money" | "per_share" | "shares";
+  help: string;
+  input: string | null;
+  filed_on: string | null;
+  url: string | null;
+  basis: "reported" | "calculated";
+  children: DriverNode[];
+  ideas: { id: string; label: string; text: string }[];
+  customers: { name: string; share: number; of: string; document: string; filed_on: string; url: string }[];
+};
+export type DriversData = {
+  currency: string | null;
+  profit:
+    | { problem: string; label?: string }
+    | {
+        problem: null;
+        label: string;
+        end: string;
+        tree: DriverNode;
+        inputs: { id: string; label: string; help: string; start: number; low: number; high: number }[];
+        yours: string[];
+        effects: { id: string; label: string; effect: number; share: number | null }[];
+        takeaway: string;
+      };
+  value:
+    | { problem: string }
+    | {
+        problem: null;
+        unit: Unit;
+        currency: string | null;
+        was: number | null;
+        now: number | null;
+        price: number | null;
+        price_day: string | null;
+        inputs: { id: string; label: string; help: string; in_case: boolean; start: number; now: number }[];
+        effects: { id: string; label: string; step: number; up: number | null; down: number | null }[];
+        basis: Used[];
+        takeaway: string;
+        warnings: string[];
+        yours: string[];
+      };
+};
+
+export type CompareChoice = { ref: string; name: string; ticker: string | null; company_id: number | null; map_key: string | null };
+export type LinkSet = { nodes: { key: string; name: string }[]; links: Connection[]; kinds: ConnectionKind[] };
+export type MovementWindow = {
+  id: string;
+  label: string;
+  days: number;
+  value: number | null;
+  range: [number, number] | null;
+  missing: string | null;
+  from: string | null;
+  to: string | null;
+  market: number | null;
+  market_range: [number, number] | null;
+  market_missing: string | null;
+  words: string | null;
+  biggest: { day: string; a: number; b: number; without: number | null } | null;
+};
+export type Movement =
+  | { missing: string; limits: string[] }
+  | {
+      missing: null;
+      limits: string[];
+      source: string;
+      freshness: string;
+      from: string;
+      to: string;
+      count: number;
+      left_out: number;
+      windows: MovementWindow[];
+      rolling: { day: string; value: number }[];
+      rolling_days: number;
+      stability: string | null;
+      unstable: boolean | null;
+      points: [string, number, number][];
+      market_fund: { ticker: string; name: string; to: string | null };
+      market_words: string | null;
+    };
+type ComparedFigure = { value: number | null; missing: string | null; unit: Metric["unit"]; currency: string | null; filed_on: string | null; url: string | null };
+type ComparedCompany = CompareChoice & { industry: string | null; sector: string | null; country: string | null; year: string | null };
+export type Comparison = {
+  a: ComparedCompany;
+  b: ComparedCompany;
+  takeaway: string;
+  relations: LinkSet & {
+    direct: string[];
+    paths: { stops: string[]; links: string[]; indirect: boolean; ended: boolean }[];
+    more_paths: number;
+    shared: Partial<Record<"customers" | "suppliers" | "competitors", { key: string; name: string }[]>>;
+    missing: string | null;
+  };
+  explanations: { id: string; title: string; state: "found" | "not_found" | "unknown"; text: string }[];
+  figures: { missing: string | null; rows: { id: string; a: ComparedFigure; b: ComparedFigure }[]; differences: string[]; notes: string[] };
+  movement: Movement;
+};
+export type ShapesData = LinkSet & {
+  center: string;
+  chain: Record<"-2" | "-1" | "1" | "2", { key: string; link: string; via: string | null }[]>;
+  ecosystem: { name: string; members: { key: string; links: string[] }[] }[];
+  depends: { key: string; link: string; side: "customer" | "supplier"; share: number | null }[];
 };

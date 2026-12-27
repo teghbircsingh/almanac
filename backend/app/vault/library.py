@@ -8,7 +8,7 @@ from ..explain import ENTRIES
 from .blocks import FRONT, Note, split_properties
 from .guide import FEATURES
 
-# One note per subject rather than one per term: 89 tiny notes would bury everything else.
+# One note per subject rather than one per term: a hundred tiny notes would bury everything else.
 SUBJECTS = {
     "income": ("Income statement", "What came in, what it cost, and what was left."),
     "balance": ("Balance sheet", "What the company owns and owes on one day."),

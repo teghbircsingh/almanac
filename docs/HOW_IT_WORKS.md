@@ -104,6 +104,18 @@ Passing tests prove only what they check. The first restore bug passed every tes
 
 **Direct and indirect.** Direct means the two companies deal with each other. Competitors are indirect: they affect each other through customers, not through a contract.
 
+**Waterfall chart.** Bars that start where the last one ended. It shows how you get from one number to another, such as from sales to profit, one cost at a time.
+
+**Driver tree.** A number split into its causes, and those into theirs. Profit is sales minus costs, and sales is customers × what each spends. It shows which cause is worth your time.
+
+**Operating leverage.** Some costs, such as an office, stay the same when sales rise. Then profit grows faster than sales. It works the other way too: when sales fall, profit falls faster.
+
+**Correlation.** A number from −1 to 1 for how closely two shares move together. It never tells you why. Ice cream sales and sunburn move together, but neither causes the other: the sun does.
+
+**Partial correlation.** The correlation left over after removing a shared cause. Most shares rise and fall with the whole market, so Almanac can take that out and see what is left between the two.
+
+**Returns, not prices.** Two prices that both rose for ten years look alike even if they never moved on the same day. Comparing the daily percentage changes avoids that trap.
+
 **Query.** A question put to the database. Typing "apple" in search asks for every listing whose name or ticker matches, best match first.
 
 **Markdown.** Plain text with a few signs, such as `##` for a heading. Obsidian shows it nicely, and any other program can still open it in 20 years.

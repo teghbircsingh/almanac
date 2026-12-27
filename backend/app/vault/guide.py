@@ -42,6 +42,62 @@ FEATURES = (
         "code": "`backend/app/valuation/`",
     },
     {
+        "id": "money-flow", "title": "Money flow",
+        "what": "Shows where each $100 of sales goes, and how profit becomes cash.",
+        "brief": ["The first picture goes from sales to profit, one cost at a time.",
+                  "The second goes from profit to the cash that is left.",
+                  "Both add up exactly to the reported figures."],
+        "use": "Open a company, then Money flow. Pick a year and select any step to read what it "
+               "is, how it was worked out and which filing it came from.",
+        "data": "The company's yearly reports to the SEC.",
+        "how": "Each cost is divided by sales and multiplied by 100. What the reports do not "
+               "explain is shown as a step called everything else, never spread over other steps.",
+        "updated": "Calculated each time you open the page.",
+        "read": "Compare years in the table. A cost that takes a growing part of sales needs a "
+                "reason. Profit that rarely becomes cash needs one too.",
+        "limits": "Companies sort costs differently, so compare similar companies. Banks have no "
+                  "cash picture, because deposits and loans would make it misleading.",
+        "learn": ["hundred", "remainder", "profit_to_cash", "working_capital"],
+        "code": "`backend/app/money_flow.py`",
+    },
+    {
+        "id": "drivers", "title": "Driver tree",
+        "what": "Splits profit per share into its causes, and lets you change each one.",
+        "brief": ["Open a branch to see what it is made of, down to the filing.",
+                  "Change sales, costs or tax and see last year's profit again.",
+                  "A second part does the same for the estimated value."],
+        "use": "Open a company, then Drivers. Change one number at a time. The list of effects "
+               "shows which number matters most.",
+        "data": "The latest yearly report, and the assumptions on the Valuation tab.",
+        "how": "It repeats last year's sums with your number in place of the real one. All else "
+               "stays the same.",
+        "updated": "At once, as you change a number. Nothing you type is saved.",
+        "read": "Spend your research time on the driver with the largest effect.",
+        "limits": "It repeats last year and forecasts nothing. In real life drivers move "
+                  "together: a price cut changes sales and margins at once.",
+        "learn": ["driver_tree", "operating_leverage", "scenarios"],
+        "code": "`backend/app/drivers.py`",
+    },
+    {
+        "id": "compare", "title": "Compare two companies",
+        "what": "Shows how two companies are connected and how closely their prices move.",
+        "brief": ["It separates facts from filings from patterns in prices.",
+                  "Possible reasons are marked found, not found or unknown.",
+                  "It says so when no defensible connection exists."],
+        "use": "Open Compare and pick two companies. Select a line to read the evidence for it.",
+        "data": "The connections map, yearly SEC filings and daily prices from Alpaca.",
+        "how": "Correlation compares daily returns, dividends included, on days both traded. If "
+               "you download a market fund, Almanac also removes what the whole market did.",
+        "updated": "Calculated each time you open the page. The market fund changes only when "
+                   "you press its button.",
+        "read": "Near 1 means that the prices usually moved together, near 0 that there was no "
+                "pattern. Look at the likely range and at how much it changed over time.",
+        "limits": "Moving together does not show that one causes the other. Past correlation can "
+                  "change quickly, most of all in a crisis.",
+        "learn": ["correlation", "correlation_range", "rolling_correlation", "market_adjusted"],
+        "code": "`backend/app/compare/`",
+    },
+    {
         "id": "multiples", "title": "Price against its own past",
         "what": "Compares today's price ratios with the company's usual range.",
         "brief": ["It compares a company with itself, not with others.",
@@ -117,8 +173,8 @@ FEATURES = (
         "brief": ["Every line links to the document that supports it.",
                   "Customers a company does not name stay unnamed.",
                   "It covers 12 AI and chip companies so far."],
-        "use": "Open Connections and pick a company. Select a line to see why it exists. Open more "
-               "companies to go further out.",
+        "use": "Open Connections and pick a company. Select a line to see why it exists. Switch to "
+               "Supply chain, Ecosystem or Dependency for a simpler view of the same facts.",
         "data": "Annual reports, read one at a time on 2026-12-26.",
         "how": "Each connection is stored with its document, date and the words to search for.",
         "updated": "Only when someone reads a newer report. Each line shows when it was checked.",

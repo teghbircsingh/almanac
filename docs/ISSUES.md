@@ -52,8 +52,16 @@ tags:
 | 39 | Almanac cannot tell whether Obsidian Sync is switched on for the vault | Low | Vault | Accepted; the preview says so |
 | 40 | With hundreds of companies, each sync recalculates every note and could take minutes. It took about 4 seconds with 20 | Low | `vault/` | Open; it runs in the background |
 | 41 | If you change one of the properties Almanac fills in, your value stays and it stops updating, without a message | Low | `vault/blocks.py` | Accepted |
+| 42 | The market fund download has been tested only with stand-in answers, not with a real Alpaca account | Medium | `ingest/alpaca.py` | Open; press the button on the Compare page to try it |
+| 43 | NVIDIA's price rose 31.5% on 2026-11-23 in Alpaca's data. Almanac shows it as received and has not checked it against a second source | Medium | Alpaca data | Open; Compare shows the correlation with and without the most unusual day |
+| 44 | Some companies do not split out their costs, so a large part can land in one step such as "other operating items", as with McDonald's | Medium | SEC data | Accepted; the step says how it was worked out |
+| 45 | Broadcom has no usable net income for its latest year, so it has no driver tree and no cash picture | Low | SEC data | Open; the page says what is missing |
+| 46 | Compare cannot check interest rates, raw materials or investors' mood as explanations. It marks them unknown | Low | `compare/` | Rates and raw materials planned for M7 |
+| 47 | The likely range of a correlation assumes calm, independent days, so the real uncertainty is larger | Low | `compare/statistics.py` | Accepted; the page says so |
 
 ## Fixed issues
+**48. Profit almost zero (2026-12-27).** Arista's 2025 net income showed as 3,511 dollars instead of 3.5 billion. Its proxy statement, which covers managers' pay and votes, repeats the figure without the millions, and it was filed last. Proxy statements are now left out of the statements. A test repeats the case.
+
 **24. Partial revenue (2026-12-24).** "Revenues" is now ignored for a year when it is under a quarter of sales to customers, below its own first months, below the cost of goods in a profitable year, or when costs plus profit add up to the larger figure. Mastercard and EQT, whose lower revenue is real, are unchanged. Tests cover each rule.
 
 **1. Restore path (2026-12-24).** The script changed folders before working out the file's full path. Now it does that first, and a missing file is reported as missing. Verified by restoring from another folder in the running app; a test repeats this.

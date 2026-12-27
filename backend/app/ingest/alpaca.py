@@ -6,6 +6,7 @@ Prices are stored exactly as traded; `app/prices.py` works out adjusted ones.
 
 import sqlite3
 import threading
+from collections.abc import Callable
 from datetime import UTC, date, datetime, timedelta
 from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
@@ -41,6 +42,7 @@ EVENTS = {
     "spin_offs": "spin_off",
 }
 EVENT_TYPES = "forward_split,reverse_split,stock_dividend,cash_dividend,spin_off"
+MARKET_FUND = ("SPY", "SPDR S&P 500 ETF Trust")  # stands for the US market as a whole
 _loading = threading.Lock()
 
 
@@ -134,11 +136,41 @@ def _security(conn: sqlite3.Connection, company_id: int) -> tuple[int, str]:
     return row["security_id"], row["ticker"]
 
 
+def market_fund(conn: sqlite3.Connection) -> int | None:
+    """The fund belongs to no company, so it never shows up in lists of companies."""
+    row = conn.execute(
+        "SELECT id FROM securities WHERE company_id IS NULL AND kind = 'etf' AND name = ?",
+        (MARKET_FUND[1],),
+    ).fetchone()
+    return row and row[0]
+
+
+def _market_security(conn: sqlite3.Connection) -> tuple[int, str]:
+    security_id = (
+        market_fund(conn)
+        or conn.execute(
+            "INSERT INTO securities (kind, name) VALUES ('etf', ?)", (MARKET_FUND[1],)
+        ).lastrowid
+    )
+    return security_id, MARKET_FUND[0]
+
+
 def load_prices(config: Config, company_id: int) -> None:
+    _load(config, lambda conn: _security(conn, company_id), "")
+
+
+def load_market(config: Config) -> None:
+    """Prices of the market fund, to see what two shares have in common beyond the market."""
+    _load(config, _market_security, "#market")
+
+
+def _load(
+    config: Config, find: Callable[[sqlite3.Connection], tuple[int, str]], suffix: str
+) -> None:
     def work() -> tuple[None, str]:
         with db.session(config.db_path) as conn:
-            security_id, ticker = _security(conn, company_id)
-            marker = f"{BASE}/{ticker}"
+            security_id, ticker = find(conn)
+            marker = f"{BASE}/{ticker}{suffix}"
             if is_fresh(conn, marker, PRICE_AGE):
                 return None, UP_TO_DATE
             newest = conn.execute(

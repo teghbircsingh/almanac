@@ -1,9 +1,10 @@
-import { BookOpen, Building2, Calculator, ChartPie, Compass, House, Landmark, Menu, Settings as Gear, SlidersHorizontal, Waypoints, X } from "lucide-react";
+import { BookOpen, Building2, Calculator, ChartPie, Compass, House, Landmark, Menu, Scale, Settings as Gear, SlidersHorizontal, Waypoints, X } from "lucide-react";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router";
 import { Loading, Page } from "./components/ui";
 import { Companies } from "./pages/Companies";
 import { Company } from "./pages/Company";
+import { Compare } from "./pages/Compare";
 import { Design } from "./pages/Design";
 import { Home } from "./pages/Home";
 import { Settings } from "./pages/Settings";
@@ -17,6 +18,7 @@ const nav = [
   ["/", "Home", House],
   ["/companies", "Companies", Building2],
   ["/connections", "Connections", Waypoints],
+  ["/compare", "Compare", Scale],
   ["/discover", "Discover", Compass],
   ["/portfolio", "Portfolio", ChartPie],
   ["/markets", "Markets", Landmark],
@@ -102,6 +104,7 @@ export function App() {
           ))}
           <Route path="/companies" element={<Companies />} />
           <Route path="/companies/:id" element={<Company />} />
+          <Route path="/compare" element={<Compare />} />
           <Route
             path="/connections"
             element={

@@ -1,6 +1,7 @@
-import { type KeyboardEvent, useEffect, useRef, useState } from "react";
+import { type KeyboardEvent, useState } from "react";
 import { type PriceDay, type Prices } from "../api";
 import { calendarDate, price } from "../format";
+import { dateTicks, ticks, useWidth } from "./chart";
 import { Explain } from "./Explain";
 import { Toggle } from "./Toggle";
 import { Card, Change } from "./ui";
@@ -39,43 +40,12 @@ export function within(days: PriceDay[], range: Range): PriceDay[] {
   return days.slice(Math.max(0, after - 1));
 }
 
-export function ticks(low: number, high: number): number[] {
-  const rough = (high - low || high || 1) / 4;
-  const power = 10 ** Math.floor(Math.log10(rough));
-  const step = ([1, 2, 2.5, 5, 10].find((s) => s * power >= rough) ?? 10) * power;
-  const found = [];
-  for (let i = Math.floor(low / step); i * step < high + step; i++) found.push(i * step);
-  return found;
-}
-
-function dateTicks(days: PriceDay[], count: number): [number, string][] {
-  const long = days.length > 400;
-  const found: [number, string][] = [];
-  const size = long ? 4 : 7;
-  days.forEach(([day], i) => {
-    if (i > 0 && day.slice(0, size) !== days[i - 1][0].slice(0, size)) {
-      const date = new Date(`${day}T00:00:00Z`);
-      const month = date.toLocaleDateString("en-US", { timeZone: "UTC", month: "short" });
-      found.push([i, long ? day.slice(0, 4) : month === "Jan" ? `Jan ${day.slice(0, 4)}` : month]);
-    }
-  });
-  const every = Math.ceil(found.length / count);
-  return found.filter((_, i) => i % every === 0);
-}
-
 export function PriceChart({ data }: { data: Prices }) {
   const choices = ranges(data.days);
   const [range, setRange] = useState<Range>(choices.includes("1Y") ? "1Y" : "Max");
   const [kind, setKind] = useState<Kind>("price");
   const [at, setAt] = useState<number | null>(null);
-  const [width, setWidth] = useState(800);
-  const frame = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!frame.current || !window.ResizeObserver) return;
-    const watcher = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width || 800));
-    watcher.observe(frame.current);
-    return () => watcher.disconnect();
-  }, []);
+  const [frame, width] = useWidth();
 
   const days = within(data.days, range);
   const value = (d: PriceDay) => (kind === "price" ? d[2] : d[3]);
@@ -167,7 +137,7 @@ export function PriceChart({ data }: { data: Prices }) {
               </text>
             </g>
           ))}
-          {dateTicks(days, width < 500 ? 4 : 8).map(([i, text]) => (
+          {dateTicks(days.map((d) => d[0]), width < 500 ? 4 : 8, days.length > 400).map(([i, text]) => (
             <text
               key={i}
               x={Math.min(x(i), width - 30)}

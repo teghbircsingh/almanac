@@ -17,7 +17,7 @@ tags:
 | ink / muted | `#202923` `#5A665D` | Main / supporting text |
 | accent | `#426B54` | Actions |
 | positive / negative | `#2F6E4E` `#A34A39` | Gains / losses and errors |
-| gold / gold-soft | `#7D6536` `#B69A62` | Caution text / decoration only |
+| gold / gold-soft | `#7D6536` `#B69A62` | Caution text / bars that take away, always with a sign and a number |
 | line / control | `#E5E0D5` `#83897F` | Dividers / input borders |
 
 Muted, positive, negative and gold are darker than the original brief so text reaches 4.5:1 contrast. A test enforces it.
@@ -28,6 +28,8 @@ Muted, positive, negative and gold are darker than the original brief so text re
 - **Shared parts:** `Dialog` for details, `Toggle` for one choice from a few, `Explain` for help beside a label.
 - **Figures in tables:** `c` means calculated, `*` means a note or earlier version, a dash means unavailable. Each opens its details.
 - **Charts:** one line in accent, thin gridlines, no second axis. Values are readable by mouse, arrow keys and a table.
+- **Waterfall:** one row per step, so long names fit on a phone. Green is a total, gold takes away, an outline adds. Each row has its number and opens its details.
+- **Correlation charts:** the line chart always runs from −1 to 1, so a small wobble cannot look dramatic.
 - **Map:** solid line direct, long dashes indirect, gold dots ended. Arrow points to who receives. Thickness only for a disclosed share. Undisclosed parties have a dashed border and a question mark. Small text stays readable: the map zooms to the company you open and does not shrink everything.
 - **Layout:** 16px card corners, no shadows, no cards inside cards, 44px minimum touch targets.
 - **Access:** skip link, visible focus, focus moves to the page heading, reduced motion respected.

@@ -9,6 +9,30 @@ tags:
 ---
 # Test results
 
+## 2026-12-27, M3C visual learning: all passing
+| Check | Result |
+|---|---|
+| Backend tests | 444 passed (59 new) |
+| Interface tests | 88 passed (13 new) |
+| Lint, format, type check, production build | Clean |
+
+| Requirement | How it was checked |
+|---|---|
+| Pictures match the reports | For 12 companies, every step that is a printed figure equals the annual report, and all steps add up. Nine sets of missing lines were tried too |
+| 20 downloaded companies, up to 10 years each | Every step adds up in every year |
+| Driver tree | Examples worked out by hand. Every branch adds up for 12 companies. The value equals the Valuation tab |
+| Correlation | Against Python's own statistics library and a published data set (Anscombe). The part without the market equals the correlation of what a regression leaves over |
+| Traps | Missing days, spin-offs, flat prices, too few days, two rising but unrelated prices, a market fund that stops early |
+| Paths on the map | Loops, double links, ended links, no link, and companies not on the map |
+
+**Used in the running app (a copy of the real database, vault disconnected):** both tabs, Compare and all four map views, at 1280 pixels and at phone width; the company page also at 1440. No errors from the app.
+
+**Found by using it, then fixed:** the Drivers tab was wider than a phone screen, the chosen tab was out of sight on a phone, and "Last year: 0%" stood under numbers that are your own guess.
+
+**Real example:** NVIDIA and AMD over one year: 0.51, likely range 0.41 to 0.59. Between 2021 and 2026 the 90-day figure moved from 0.34 to 0.92, so one number says little.
+
+**Not tested:** the market fund download with a real account. On screen, that part was checked with made-up prices in a throwaway database.
+
 ## 2026-12-27, M3B Obsidian foundation: all passing
 | Check | Result |
 |---|---|

@@ -26,7 +26,10 @@ One Python process on this Mac serves the interface and a JSON API at `127.0.0.1
 | Valuation | `backend/app/valuation/` | `engine.py` is pure math; `company.py` picks a method and starting assumptions; `multiples.py` compares with the past |
 | Research summary | `backend/app/research.py` | Fixed rules over stored facts; no AI |
 | Outlook | `backend/app/outlook.py` | Two ratings from fixed rules, and the record of past ratings |
-| Connections | `backend/app/connections/` | Checked relationships, walking the map, saved maps |
+| Money flow | `backend/app/money_flow.py` | Sales to profit and profit to cash, as steps that add up |
+| Drivers | `backend/app/drivers.py` | Replays last year with your numbers; tests each valuation input |
+| Compare | `backend/app/compare/` | `statistics.py` is pure math; `movement.py` prices; `links.py` paths on the map; `pair.py` joins them |
+| Connections | `backend/app/connections/` | Checked relationships, walking the map, saved maps; `shapes.py` arranges them in other views |
 | Metric warnings | `backend/app/metric_warnings.py` | Ten fixed rules over stored figures |
 | Help text | `backend/app/explain/` | One entry per line, metric or idea |
 | Obsidian vault | `backend/app/vault/` | `sync.py` is the only code that writes notes; `blocks.py` merges text; `company.py`, `library.py` and `guide.py` make the notes; `plan.py` lists them |

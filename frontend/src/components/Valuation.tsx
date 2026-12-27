@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { request, type Scenario, type Used, type ValuationResult, type ValueCell } from "../api";
+import { useState } from "react";
+import { type Scenario, type Used, useCalculation, type ValuationResult, type ValueCell } from "../api";
 import { bigMoney, calendarDate, percent, price, worth } from "../format";
 import { Explain, useEntry } from "./Explain";
 import { NumberField } from "./Field";
@@ -13,7 +13,7 @@ type Changes = Record<string, unknown> & Partial<Record<Scenario, Record<string,
 
 const SCENARIOS: Scenario[] = ["bear", "base", "bull"];
 const NAMES: Record<Scenario, string> = { bear: "Bear", base: "Base", bull: "Bull" };
-const FIELDS: Record<string, { label: string; help: string; min: number; max: number }> = {
+export const FIELDS: Record<string, { label: string; help: string; min: number; max: number }> = {
   growth: { label: "Sales growth a year, years 1 to 5", help: "revenue_growth", min: -50, max: 100 },
   margin: { label: "Operating margin from year 5", help: "operating_margin", min: -100, max: 100 },
   roe: { label: "Return on equity, years 1 to 5", help: "return_on_equity", min: -100, max: 100 },
@@ -30,37 +30,6 @@ const UNITS = {
   equity: "For all owners together, because a value per share is unavailable",
   business: "For the whole business before debt, because the owners' part is unavailable",
 };
-
-/** Recalculates a moment after the last change. Old results stay until new ones arrive. */
-function useValuation(companyId: number, changes: Changes) {
-  const [data, setData] = useState<ValuationResult | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(true);
-  const [again, setAgain] = useState(0);
-  const latest = useRef(0);
-  const first = useRef(true);
-  const body = JSON.stringify(changes);
-  useEffect(() => {
-    const mine = ++latest.current;
-    setBusy(true);
-    const timer = setTimeout(
-      () => {
-        first.current = false;
-        request<ValuationResult>(`companies/${companyId}/valuation`, "POST", JSON.parse(body))
-          .then((result) => {
-            if (mine !== latest.current) return; // a newer change is on its way
-            setData(result);
-            setError(null);
-          })
-          .catch((problem: Error) => mine === latest.current && setError(problem.message))
-          .finally(() => mine === latest.current && setBusy(false));
-      },
-      first.current ? 0 : 300,
-    );
-    return () => clearTimeout(timer);
-  }, [companyId, body, again]);
-  return { data, error, busy, retry: () => setAgain((n) => n + 1) };
-}
 
 function Cell({ cell, unit, currency }: { cell: ValueCell; unit: Ready["unit"]; currency: string | null }) {
   if (!cell || cell[unit] === null) return <span className="text-sm text-muted">Not possible</span>;
@@ -264,7 +233,10 @@ export function Valuation({ companyId }: { companyId: number }) {
   const [changes, setChanges] = useState<Changes>({});
   const [resets, setResets] = useState(0);
   const [table, setTable] = useState(0);
-  const { data: v, error, busy, retry } = useValuation(companyId, changes);
+  const { data: v, error, busy, retry } = useCalculation<ValuationResult>(
+    `companies/${companyId}/valuation`,
+    changes,
+  );
   if (!v) {
     return error ? <Problem message={error} onRetry={retry} /> : <Loading label="Working out the valuation…" />;
   }

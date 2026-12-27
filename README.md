@@ -13,6 +13,9 @@ A private stock research app that runs on your own Mac. It downloads what compan
 - **Price against its own past:** today's price ratios next to the company's usual range.
 - **Research summary:** what changed, points for and against, and what is missing. Fixed rules write it, not AI.
 - **Outlook:** a long-term rating that leans buy, hold or sell, and a short-term one. Fixed rules make them, and the app shows every check and how the rules did in the past. That test did not prove they work.
+- **Money flow:** where each $100 of sales goes, and how profit becomes cash.
+- **Drivers:** what profit and the estimated value are made of. Change a number and see what moves.
+- **Compare:** how two companies are connected, how closely their prices move, and what might explain it.
 - **Connections map:** who supplies, buys from, owns and competes with 12 AI and chip companies. Every line links to the filing that proves it.
 - **Metric warnings:** a note when a company's own figures suggest a number looks better than it is.
 - **Obsidian notes:** company profiles, lessons and a guide to the app, written into a separate vault. Your own writing in those notes is never changed.
@@ -46,7 +49,7 @@ Run the tests:
 ```
 
 ## Where it stands
-Company research works from search to valuation. A first map shows how 12 AI and chip companies depend on each other. Research is saved as Obsidian notes. Next are pictures that explain a company's numbers, then portfolio tracking, stock discovery, options and economic data. See the [roadmap](docs/TASKS.md) and [known issues](docs/ISSUES.md).
+Company research works from search to valuation. A first map shows how 12 AI and chip companies depend on each other. Research is saved as Obsidian notes. Pictures show where a company's money goes and how two companies compare. Next is portfolio tracking, then stock discovery, options and economic data. See the [roadmap](docs/TASKS.md) and [known issues](docs/ISSUES.md).
 
 **Learn more:** [How it works](docs/HOW_IT_WORKS.md) · [Financial methodology](docs/FINANCIAL_METHODOLOGY.md) · [Architecture](docs/ARCHITECTURE.md) · [Test results](docs/TEST_RESULTS.md)
 

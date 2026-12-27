@@ -1,7 +1,7 @@
 import { ExternalLink, X } from "lucide-react";
 import { type ReactNode, useEffect, useRef } from "react";
 import { Link } from "react-router";
-import type { Connection, ConnectionMap } from "../api";
+import type { Connection, ConnectionKind, ConnectionMap } from "../api";
 import { Badge, Button } from "../components/ui";
 import { calendarDate } from "../format";
 import type { Pick } from "./Graph";
@@ -23,7 +23,8 @@ function Part({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-function AboutLink({ link, map }: { link: Connection; map: ConnectionMap }) {
+/** Everything known about one connection, with its documents. */
+export function AboutLink({ link, map }: { link: Connection; map: { kinds: ConnectionKind[] } }) {
   const kind = map.kinds.find((k) => k.id === link.type);
   const amounts = link.evidence.filter((e) => e.amount !== null);
   return (

@@ -10,11 +10,13 @@ import {
   useApi,
 } from "../api";
 import { field } from "../components/data";
+import { Toggle } from "../components/Toggle";
 import { Button, Card, Loading, Page, Problem } from "../components/ui";
 import { calendarDate } from "../format";
 import { Graph, type Pick } from "../connections/Graph";
 import { type Filters, visible } from "../connections/layout";
 import { Panel } from "../connections/Panel";
+import { Shapes, VIEWS, type View } from "../connections/Shapes";
 import { ConnectionTable } from "../connections/Table";
 
 const START = "nvda";
@@ -239,6 +241,7 @@ function Views({ state, onOpen }: { state: () => MapView; onOpen: (view: MapView
 export function Connections() {
   const [params, setParams] = useSearchParams();
   const center = params.get("center") ?? START;
+  const view = VIEWS.find(([id]) => id === params.get("view"))?.[0] ?? "network";
   const directory = useApi<Directory>("connections");
   const [opened, setOpened] = useState<string[]>([]);
   const [filters, setFilters] = useState(NO_FILTERS);
@@ -254,11 +257,13 @@ export function Connections() {
   const map = loaded.data;
   const shown = useMemo(() => (map ? visible(map, filters) : null), [map, filters]);
 
+  const place = (key: string, next: View = view) =>
+    setParams(next === "network" ? { center: key } : { center: key, view: next });
   function goTo(key: string) {
     setOpened([]);
     setSpots({});
     setPick(null);
-    setParams({ center: key });
+    place(key);
   }
   function toggle(key: string) {
     setOpened((now) => (now.includes(key) ? now.filter((k) => k !== key) : [...now, key]));
@@ -273,7 +278,7 @@ export function Connections() {
     setSpots(places);
     setFilters(rest);
     setPick(null);
-    setParams({ center: middle });
+    place(middle, "network");
     box.current?.scrollIntoView?.({ block: "center" });
   }
 
@@ -287,11 +292,15 @@ export function Connections() {
       <div className="space-y-6">
         {directory.error && !directory.data && <Problem message={directory.error} onRetry={directory.reload} />}
         {directory.data && <Search directory={directory.data} onChoose={goTo} />}
-        {loaded.error && !(map && map.center === center) && (
+        <Toggle label="How to show the connections" value={view} options={VIEWS} onChange={(v) => place(center, v)} />
+        {view !== "network" && (
+          <Shapes key={`${center} ${view}`} center={center} view={view} checkedOn={directory.data?.checked_on} onCenter={goTo} />
+        )}
+        {view === "network" && loaded.error && !(map && map.center === center) && (
           <Problem message={loaded.error} onRetry={loaded.reload} />
         )}
-        {!map && !loaded.error && <Loading label="Drawing the map…" />}
-        {map && shown && (
+        {view === "network" && !map && !loaded.error && <Loading label="Drawing the map…" />}
+        {view === "network" && map && shown && (
           <>
             <div>
               <h2 className="text-2xl">Around {middle?.name}</h2>

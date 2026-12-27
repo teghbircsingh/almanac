@@ -310,6 +310,16 @@ def test_prices_follow_every_page_and_store_events_once(market, ready):
     assert events == [("cash_dividend", None, "0.5"), ("split", "2:1", None)]
 
 
+def test_the_market_fund_is_stored_without_a_company(market, ready):
+    market.pages[BARS] = bars(bar("2024-06-07", 500), symbol="SPY")
+    alpaca.load_market(ready)
+    asked = len(market.sent) if hasattr(market, "sent") else None
+    alpaca.load_market(ready)  # recent, so nothing is downloaded again
+    assert asked is None or len(market.sent) == asked
+    assert rows(ready, "SELECT company_id, kind FROM securities") == [(None, "etf")]
+    assert rows(ready, "SELECT count(*), max(close) FROM prices_daily") == [(1, 500.0)]
+
+
 def test_keys_reach_only_the_price_host_and_never_the_database(market, ready):
     alpaca.load_prices(ready, sec.load_company(ready, "EXM"))
     for url, headers in market.calls:

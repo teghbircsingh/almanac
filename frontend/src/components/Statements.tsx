@@ -42,6 +42,61 @@ function Filing({ url, form }: { url: string; form: string }) {
   );
 }
 
+/** Where a stored figure came from, and what it was before. */
+export function FigureSource({ figure, raw }: { figure: Figure; raw: (value: number) => string }) {
+  return (
+    <>
+      <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-y border-line py-4">
+        <dt className="text-muted">Type</dt>
+        <dd>{figure.basis === "reported" ? "Reported by the company" : "Calculated by Almanac"}</dd>
+        {figure.method && (
+          <>
+            <dt className="text-muted">How</dt>
+            <dd>{figure.method}</dd>
+          </>
+        )}
+        {figure.original_value !== null && (
+          <>
+            <dt className="text-muted">As filed</dt>
+            <dd className="figures">{raw(figure.original_value)}</dd>
+          </>
+        )}
+        <dt className="text-muted">Source</dt>
+        <dd>
+          <Filing url={figure.url} form={figure.form} />
+        </dd>
+        <dt className="text-muted">Filed</dt>
+        <dd>{calendarDate(figure.filed_on)}</dd>
+        <dt className="text-muted">SEC label</dt>
+        <dd className="break-all text-sm">{figure.tag}</dd>
+      </dl>
+      {figure.notes.length > 0 && (
+        <div>
+          <h3 className="font-medium">Notes</h3>
+          <ul className="list-disc pl-5">
+            {figure.notes.map((note) => (
+              <li key={note}>{note}.</li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {figure.earlier.length > 0 && (
+        <div>
+          <h3 className="font-medium">Earlier versions</h3>
+          <ul className="figures">
+            {figure.earlier.map((v) => (
+              <li key={v.filed_on + v.value}>
+                {raw(v.value)}, filed {calendarDate(v.filed_on)} (
+                <Filing url={v.url} form={v.form} />)
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </>
+  );
+}
+
 function FigureDetail(props: {
   line: Line;
   label: string;
@@ -70,53 +125,7 @@ function FigureDetail(props: {
             <span className="font-serif text-3xl">{number(figure.value)}</span>{" "}
             <span className="text-muted">{unit}</span>
           </p>
-          <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-y border-line py-4">
-            <dt className="text-muted">Type</dt>
-            <dd>{figure.basis === "reported" ? "Reported by the company" : "Calculated by Almanac"}</dd>
-            {figure.method && (
-              <>
-                <dt className="text-muted">How</dt>
-                <dd>{figure.method}</dd>
-              </>
-            )}
-            {figure.original_value !== null && (
-              <>
-                <dt className="text-muted">As filed</dt>
-                <dd className="figures">{raw(figure.original_value)}</dd>
-              </>
-            )}
-            <dt className="text-muted">Source</dt>
-            <dd>
-              <Filing url={figure.url} form={figure.form} />
-            </dd>
-            <dt className="text-muted">Filed</dt>
-            <dd>{calendarDate(figure.filed_on)}</dd>
-            <dt className="text-muted">SEC label</dt>
-            <dd className="break-all text-sm">{figure.tag}</dd>
-          </dl>
-          {figure.notes.length > 0 && (
-            <div>
-              <h3 className="font-medium">Notes</h3>
-              <ul className="list-disc pl-5">
-                {figure.notes.map((note) => (
-                  <li key={note}>{note}.</li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {figure.earlier.length > 0 && (
-            <div>
-              <h3 className="font-medium">Earlier versions</h3>
-              <ul className="figures">
-                {figure.earlier.map((v) => (
-                  <li key={v.filed_on + v.value}>
-                    {raw(v.value)}, filed {calendarDate(v.filed_on)} (
-                    <Filing url={v.url} form={v.form} />)
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+          <FigureSource figure={figure} raw={raw} />
         </>
       )}
       {entry && (

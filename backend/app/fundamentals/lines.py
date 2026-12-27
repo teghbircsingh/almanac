@@ -97,6 +97,14 @@ LINES = (
     Line("stock_pay", "Stock-based pay", "cash_flow", (
         "ShareBasedCompensation", "AllocatedShareBasedCompensationExpense",
         "AdjustmentsForSharebasedPayments")),
+    Line("deferred_tax", "Tax charged but due later", "cash_flow", (
+        "DeferredIncomeTaxExpenseBenefit", "DeferredIncomeTaxesAndTaxCredits")),
+    # A rise in the first two uses cash; a rise in the third keeps it in the company for longer.
+    Line("receivables_rise", "Rise in unpaid customer bills", "cash_flow", (
+        "IncreaseDecreaseInAccountsReceivable", "IncreaseDecreaseInReceivables")),
+    Line("inventory_rise", "Rise in unsold goods", "cash_flow", ("IncreaseDecreaseInInventories",)),
+    Line("payables_rise", "Rise in unpaid supplier bills", "cash_flow", (
+        "IncreaseDecreaseInAccountsPayable", "IncreaseDecreaseInAccountsPayableTrade")),
     Line("capital_spending", "Capital spending", "cash_flow", (
         "PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets",
         "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities")),

@@ -14,6 +14,7 @@ from ..connections.notes import file_name
 from ..explain import ENTRIES
 from ..fundamentals.statements import statements
 from ..metric_warnings import metric_warnings
+from ..money_flow import money_flow
 from ..research import money, percent
 from ..valuation.company import value_company
 from .blocks import Note
@@ -206,6 +207,44 @@ def _figures(about: dict, years: dict, link) -> str:
     return "## Key Financial Metrics\n\n" + text + "".join(f"\n\n> [!note] {n}" for n in notes)
 
 
+def _money_flow(flow: dict | None, link) -> str:
+    """The two pictures on the Money flow tab, as tables for the latest year."""
+    out = ["## Where the Money Goes", ""]
+    if not flow or not flow["years"]:
+        return "\n".join([*out, "Unavailable. There are no usable yearly statements."])
+    year, currency = flow["years"][0], flow["currency"]
+
+    def rows(steps: list[dict], scaled: bool) -> list[list[str]]:
+        made = []
+        for s in steps:
+            name = learn_link(link, s["line"], s["label"], table=True) if s["line"] else s["label"]
+            row = [f"**{name}**" if s["kind"] == "total" else name]
+            if scaled:
+                row.append(f"{'−' if s['per_100'] < 0 else ''}{abs(s['per_100']):.2f}")
+            made.append([*row, money(s["amount"], currency)])
+        return made
+
+    hundred = learn_link(link, "hundred", "each 100 of sales")
+    for key, title, about, head in (
+        ("sales", "Sales to profit", f"What happened to {hundred}.",
+         ["Step", "Of each 100", "Amount"]),
+        ("cash", "Profit to cash", "Why cash differs from profit.", ["Step", "Amount"]),
+    ):  # fmt: skip
+        part = year[key]
+        out += [f"### {title}, {year['label'][0].lower() + year['label'][1:]}", ""]
+        if part["steps"]:
+            out += [part["takeaway"], "", about, "",
+                    table(head, rows(part["steps"], key == "sales")), ""]  # fmt: skip
+        else:
+            out += [f"Unavailable. {part['problem']}", ""]
+    filed = max((s["figure"]["filed_on"] for k in ("sales", "cash") for s in year[k]["steps"]
+                 if s["figure"]), default=None)  # fmt: skip
+    out.append("A minus takes money away. Bold rows are totals. The rows add up exactly, because "
+               "whatever the reports do not explain is shown as a row of its own."
+               + (f" Newest filing used: {filed}." if filed else ""))  # fmt: skip
+    return "\n".join(out)
+
+
 def _told(told: dict, title: str, *wanted: str) -> str:
     out = [f"## {title}", ""]
     for section in told["sections"]:
@@ -307,6 +346,7 @@ def build(conn: sqlite3.Connection, company_id: int, link, seen: dict | None = N
         "outlook": _outlook(view, link),
         "past-results": _past(view, outlook.past_ratings(conn, company_id, days)),
         "figures": _figures(about, statements(conn, company_id), link),
+        "money-flow": _money_flow(money_flow(conn, company_id), link),
         "health": _told(told, "Financial Health", "changed", "quality", "strength"),
         "bull": _told(told, "Bull Case", "for"),
         "bear": _told(told, "Bear Case", "against"),

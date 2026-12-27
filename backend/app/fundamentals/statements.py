@@ -4,6 +4,8 @@ Rules:
 - Periods come from the dates on the facts. The SEC's fiscal-year field describes the
   filing, not the number, so it is not used.
 - The latest filing wins, and earlier versions are listed when they differ.
+- Letters to shareholders about votes (14A, 14C) are skipped. Their pay tables repeat net income,
+  sometimes in millions without saying so: Arista's 3,511 million became 3,511 dollars.
 - A worked-out figure says how it was worked out. A missing one says so.
 - `as_of` hides everything filed later, which answers "what was known on that day?".
 """
@@ -67,7 +69,8 @@ class Facts:
             f"FROM facts JOIN concepts ON concepts.id = concept_id "
             f"JOIN filings ON filings.id = filing_id "
             f"WHERE facts.company_id = ? AND taxonomy IN ('us-gaap', 'ifrs-full') "
-            f"AND tag IN ({marks}) AND filed_on <= ? ORDER BY filed_on, accession",
+            f"AND tag IN ({marks}) AND filed_on <= ? AND form NOT LIKE '%14A' "
+            f"AND form NOT LIKE '%14C' ORDER BY filed_on, accession",
             (company_id, *wanted, as_of or "9999-12-31"),
         ).fetchall()
         # Some foreign companies add a US dollar translation of the latest year.

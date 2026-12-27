@@ -169,3 +169,20 @@ tags:
 **Problem:** the help text has 89 entries. That many tiny notes would bury the rest.
 **Chosen:** one note per subject, with a heading for each term that other notes link to.
 **Good:** easy to browse, and every link still lands on the right term. **Bad:** the graph view shows subjects rather than terms.
+
+## 37. A step for whatever is not explained (2026-12-27)
+**Problem:** companies rarely report every cost, so the known parts do not add up to the total.
+**Chosen:** the gap becomes a step of its own, marked as calculated.
+**Alternatives:** leave the gap out, or spread it over the other costs.
+**Good:** every picture ends exactly at the reported figure, and nothing is invented. **Bad:** the extra step can be large, and then explains little.
+
+## 38. The profit tree replays a finished year (2026-12-27)
+**Problem:** "What if sales grew 10%?" can look like a forecast.
+**Chosen:** repeat last year's sums with one number changed, and call it that. Forecasts stay on the Valuation tab.
+**Good:** every result can be checked by hand. **Bad:** it cannot show effects that take years.
+
+## 39. The market fund is downloaded only when asked (2026-12-27)
+**Problem:** to see whether two shares move together only because the whole market moves, Almanac needs a third price series.
+**Chosen:** one fund, SPY, stored as a security that belongs to no company. A button on the Compare page starts the download.
+**Alternatives:** download it for everyone at start.
+**Good:** no surprise downloads, and the fund never appears among your companies. **Bad:** that part says unavailable until you press the button.

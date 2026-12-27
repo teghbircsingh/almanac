@@ -3,7 +3,8 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { App } from "./App";
 import type { PriceDay } from "./api";
-import { ranges, rangeStart, ticks, within as slice } from "./components/PriceChart";
+import { ticks } from "./components/chart";
+import { ranges, rangeStart, within as slice } from "./components/PriceChart";
 import { bigMoney, metricValue, statementNumber } from "./format";
 
 const url = "https://www.sec.gov/Archives/x.htm";

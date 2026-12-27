@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
 import { type Company as Loaded, type Metric, type Overview, type Prices, request, useApi } from "../api";
+import { Drivers } from "../components/Drivers";
 import { Explain, ExplainProvider, useEntry } from "../components/Explain";
+import { MoneyFlow } from "../components/MoneyFlow";
 import { Outlook } from "../components/Outlook";
 import { PriceChart } from "../components/PriceChart";
 import { Statements } from "../components/Statements";
@@ -161,8 +163,15 @@ function Update({ company, onDone }: { company: Overview; onDone: () => void }) 
 }
 
 function Tab({ to, current, children }: { to: string; current: boolean; children: string }) {
+  const link = useRef<HTMLAnchorElement>(null);
+  // On a phone the row of tabs is wider than the screen.
+  useEffect(() => {
+    const row = link.current?.parentElement;
+    if (current && row) row.scrollLeft = link.current!.offsetLeft - row.offsetLeft - row.clientWidth / 3;
+  }, [current]);
   return (
     <Link
+      ref={link}
       to={to}
       preventScrollReset
       aria-current={current ? "page" : undefined}
@@ -180,6 +189,8 @@ const TABS = [
   ["outlook", "Outlook"],
   ["summary", "Summary"],
   ["financials", "Financials"],
+  ["money", "Money flow"],
+  ["drivers", "Drivers"],
   ["valuation", "Valuation"],
 ] as const;
 
@@ -223,7 +234,7 @@ function CompanyPage({ id }: { id: string }) {
             setVersion(version + 1);
           }}
         />
-        <nav aria-label="Company sections" className="flex gap-6 overflow-x-auto border-b sm:gap-8 border-line">
+        <nav aria-label="Company sections" className="flex gap-6 overflow-x-auto whitespace-nowrap border-b border-line sm:gap-8">
           {TABS.map(([id, label]) => (
             <Tab key={id} to={id === "overview" ? "?" : `?tab=${id}`} current={tab === id}>
               {label}
@@ -236,7 +247,9 @@ function CompanyPage({ id }: { id: string }) {
         {tab === "outlook" && <Outlook key={version} companyId={c.id} />}
         {tab === "summary" && <Summary key={version} companyId={c.id} />}
         {tab === "valuation" && <Valuation key={version} companyId={c.id} />}
-        {!["financials", "outlook", "summary", "valuation"].includes(tab) && (
+        {tab === "money" && <MoneyFlow key={version} companyId={c.id} />}
+        {tab === "drivers" && <Drivers key={version} companyId={c.id} />}
+        {!TABS.some(([id]) => id === tab && id !== "overview") && (
           <div className="space-y-6">
             {c.warnings.map((w) => (
               <p key={w} role="note" className="rounded-card border border-line bg-ivory px-5 py-4 text-gold">
@@ -264,6 +277,11 @@ function CompanyPage({ id }: { id: string }) {
             <p>
               <Link to="?tab=outlook" className="underline underline-offset-4">
                 See the long-term and short-term outlook
+              </Link>
+            </p>
+            <p>
+              <Link to={`/compare?a=${c.id}`} className="underline underline-offset-4">
+                Compare {c.name} with another company
               </Link>
             </p>
           </div>

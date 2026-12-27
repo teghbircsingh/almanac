@@ -14,8 +14,20 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import __version__, companies, connections, db, keychain, outlook, research, storage
+from . import (
+    __version__,
+    companies,
+    compare,
+    connections,
+    db,
+    keychain,
+    money_flow,
+    outlook,
+    research,
+    storage,
+)
 from .config import Config, load_config
+from .drivers import DriverRequest, drivers
 from .explain import ENTRIES
 from .fundamentals.statements import statements
 from .ingest import alpaca, sec
@@ -298,13 +310,46 @@ def create_app(config: Config | None = None) -> FastAPI:
                 raise HTTPException(404, NOT_LOADED)
             return statements(conn, company_id, period, as_of.isoformat() if as_of else None)
 
-    # Nothing is saved by the three routes below: they only calculate.
+    # Nothing is saved by the routes below: they only calculate.
     @app.post("/api/companies/{company_id}/valuation")
     def company_valuation(company_id: int, changes: Changes) -> dict:
         with db.session(config.db_path) as conn:
             if (found := value_company(conn, company_id, changes)) is None:
                 raise HTTPException(404, NOT_LOADED)
             return found
+
+    @app.post("/api/companies/{company_id}/drivers")
+    def company_drivers(company_id: int, asked: DriverRequest) -> dict:
+        with db.session(config.db_path) as conn:
+            if (found := drivers(conn, company_id, asked)) is None:
+                raise HTTPException(404, NOT_LOADED)
+            return found
+
+    @app.get("/api/companies/{company_id}/money-flow")
+    def company_money_flow(company_id: int) -> dict:
+        with db.session(config.db_path) as conn:
+            if (found := money_flow.money_flow(conn, company_id)) is None:
+                raise HTTPException(404, NOT_LOADED)
+            return found
+
+    @app.get("/api/compare/choices")
+    def compare_choices() -> list[dict]:
+        with db.session(config.db_path) as conn:
+            return compare.choices(conn)
+
+    @app.get("/api/compare")
+    def compare_two(a: str = Query(max_length=60), b: str = Query(max_length=60)) -> dict:
+        with db.session(config.db_path) as conn:
+            found = compare.compare(conn, a, b)
+            if isinstance(found, str):
+                raise HTTPException(404, found)
+            return found
+
+    @app.post("/api/market-fund")
+    def load_market_fund() -> dict:
+        """One fund that follows the whole US market, downloaded only when the user asks."""
+        alpaca.load_market(config)
+        return {"loaded": True}
 
     @app.get("/api/companies/{company_id}/multiples")
     def company_multiples(company_id: int) -> dict:
@@ -342,6 +387,13 @@ def create_app(config: Config | None = None) -> FastAPI:
         with db.session(config.db_path) as conn:
             found = connections.surroundings(conn, center, [k for k in opened.split(",") if k])
             if found is None:
+                raise HTTPException(404, "That company is not on the map.")
+            return found
+
+    @app.get("/api/connections/shapes")
+    def connection_shapes(center: str = Query(max_length=60)) -> dict:
+        with db.session(config.db_path) as conn:
+            if (found := connections.shapes(conn, center)) is None:
                 raise HTTPException(404, "That company is not on the map.")
             return found
 

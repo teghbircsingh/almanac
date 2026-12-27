@@ -1,4 +1,4 @@
-import type { Connection, ConnectionKind, ConnectionMap, Evidence } from "../api";
+import type { Connection, ConnectionKind, ConnectionMap, Evidence, LinkSet } from "../api";
 import { bigMoney } from "../format";
 import { otherEnd } from "./layout";
 
@@ -29,7 +29,7 @@ export function rolesOf(map: ConnectionMap, links: Connection[], key: string): s
   return [...new Set(shared.map((l) => role(l, key, map.kinds)))].join(", ");
 }
 
-export function sentence(link: Connection, map: ConnectionMap): string {
+export function sentence(link: Connection, map: Pick<LinkSet, "nodes" | "kinds">): string {
   const name = (key: string) => shortName(map.nodes.find((n) => n.key === key)?.name ?? key);
   const kind = map.kinds.find((k) => k.id === link.type)?.label ?? link.type;
   return `${kind}: ${name(link.from)} ${link.two_way ? "and" : "to"} ${name(link.to)}`;

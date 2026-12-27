@@ -9,6 +9,15 @@ tags:
 ---
 # Changelog
 
+## 0.8.0 (2026-12-27): pictures that explain the numbers, M3C
+- **What changed:** company pages have two new tabs. Money flow shows where each $100 of sales goes and how profit becomes cash. Drivers splits profit and the estimated value into parts you can change. A new Compare page shows how two companies are connected and how closely their prices move. Connections has three more views.
+- **Why:** a picture shows at a glance what a table hides, and a driver you can change teaches what matters.
+- **What you can do now:** open a company, then Money flow or Drivers. Open Compare and pick two companies. Restart Almanac first.
+- **Fixed:** Arista's 2025 profit showed as almost zero. A later report on managers' pay repeated it without the millions, and Almanac took the newest figure. Those reports are now ignored.
+- **Obsidian:** company notes have a new section, Where the Money Goes, and there are three new App Guide notes.
+- **Database:** no change.
+- **Limits:** correlation without the market needs one extra download, which you start yourself. See [Issues](ISSUES.md) 42 to 47.
+
 ## 0.7.0 (2026-12-27): Obsidian notes, M3B
 - **What changed:** Almanac writes notes into its own Obsidian vault: one per company, six Learn notes, ten App Guide notes, a copy of these development docs, and a start page.
 - **Why:** research should stay readable for years, next to your own thoughts.

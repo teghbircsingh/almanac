@@ -9,11 +9,12 @@ tags:
 ---
 # Financial methodology
 
-Statements, price adjustment and valuation are built. **Options and statistics are approved designs, not built.**
+Statements, price adjustment and valuation are built. Of the statistics, correlation is built. **Options and track records are approved designs, not built.**
 
 ## How reported numbers become statements
 - **Tag order:** each line has a list of accepted tags in `lines.py`; the first with a figure for the period wins. Partial tags are left out, so a gap shows as unavailable.
 - **Which version:** the latest filing wins and earlier values are kept. A rounded repeat is not a restatement.
+- **Left out:** proxy statements (forms ending in 14A or 14C). They repeat a few figures, sometimes without the millions.
 - **Periods:** taken from the dates on each number. A year is 350 to 380 days. Quarters may be 12 or 16 weeks.
 - **Fourth quarter:** the year minus nine months, both as first filed. Never done for per-share figures.
 - **Calculated lines:** gross profit, free cash flow, and, only if missing, liabilities, equity, net income and pre-tax income. Each says how it was worked out.
@@ -107,7 +108,26 @@ Code: `backend/app/outlook.py`. The cut-offs are judgment, set before the test o
 
 **Normal monthly swing.** Standard deviation of the last 60 daily moves × √21.
 
+## Money flow
+- **Per 100 of sales:** each figure ÷ revenue × 100. A cost is a minus, and each reported total is a level the steps must reach.
+- **Everything else:** a total minus the known steps before it. It is never spread over other steps.
+- **Profit to cash:** net income, plus costs that used no cash (depreciation, stock pay, deferred tax), minus the rise in unpaid customer bills and unsold goods, plus the rise in unpaid supplier bills. What is still missing to reach cash from operations is everything else. Then minus capital spending.
+- **Banks and insurers:** one step for all costs, and no cash picture.
+
+## Driver tree
+- **Profit:** last year's sums with your numbers. Costs keep their share of sales. The part of overhead you call fixed stays at last year's amount. Interest and other items do not change. Net income = income before tax × (1 − tax share) + minority and other items.
+- **Value:** the base case at the middle discount rate, from the same code as the Valuation tab. Each effect is a full recalculation with one input moved by one step.
+
+## Correlation
+- **Data:** daily returns with dividends, from one shared trading day to the next. Never prices, because two prices that both rise look alike whatever they do. Spin-off days are left out.
+- **Number:** Pearson's r over 30, 90 and 180 days, and 1, 3 and 5 years (252 trading days a year). A range with too few days shows nothing.
+- **Likely range:** 95%, by Fisher's method: tanh(atanh r ± 1.96 ÷ √(n − 3)).
+- **Without the market:** partial correlation, (r_ab − r_am × r_bm) ÷ √((1 − r_am²)(1 − r_bm²)), where m is the fund SPY. All three use exactly the same days.
+- **Over time:** 90 days at a time, one point a week. A gap of 0.4 or more between the highest and lowest is called unstable.
+- **Most unusual day:** the day furthest from normal for either share. The page also gives the correlation without it.
+
 ## Traps to test
+- Arista's proxy statement gives net income as 3511, without the millions, and is filed after the annual report.
 - General Mills, BlackRock and Hershey have put part of their sales under the plain "Revenues" label. Mastercard's lower figure is real: it is after rebates.
 - McDonald's lists debt due soon as long-term, because it can refinance it. Adding the parts counts it twice.
 - Caterpillar's debt due within a year is missing from the SEC feed. The repayment schedule fills the gap in annual reports only.

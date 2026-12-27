@@ -10,7 +10,8 @@ export function Grid(props: {
   rows: { head: ReactNode; cells: ReactNode[] }[];
 }) {
   return (
-    <div className="-mx-6 overflow-x-auto px-6" tabIndex={0} role="region" aria-label={props.label}>
+    // "relative" keeps hidden labels inside the scrolling box, so they cannot widen the page.
+    <div className="relative -mx-6 overflow-x-auto px-6" tabIndex={0} role="region" aria-label={props.label}>
       <table className="figures w-full text-right">
         <thead>
           <tr className="border-b border-line text-sm text-muted">
