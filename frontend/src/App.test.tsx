@@ -31,6 +31,8 @@ responses["/api/companies"] = [
   { id: 1, name: "Example Co", ticker: "EXM", facts_updated_at: null, last_price_on: "2026-12-23", fact_count: 1234 },
 ];
 responses["/api/keys/alpaca"] = { saved: false };
+responses["/api/portfolios"] = [];
+responses["/api/explain"] = [];
 responses["/api/vault"] = { connected: false, suggested: "~/Almanac Vault" };
 const calls: [string, RequestInit | undefined][] = [];
 let offline = false;
@@ -74,7 +76,7 @@ test("home explains when the server is unreachable, and recovers", async () => {
   await screen.findByText("Add your name");
 });
 
-test.each(["discover", "portfolio", "markets", "options", "research"])(
+test.each(["discover", "markets", "options", "research"])(
   "%s says it is not built and shows no money or percentages",
   (path) => {
     open(`/${path}`);

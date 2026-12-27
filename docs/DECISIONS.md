@@ -186,3 +186,25 @@ tags:
 **Chosen:** one fund, SPY, stored as a security that belongs to no company. A button on the Compare page starts the download.
 **Alternatives:** download it for everyone at start.
 **Good:** no surprise downloads, and the fund never appears among your companies. **Bad:** that part says unavailable until you press the button.
+
+## 40. Two returns, side by side (2026-12-27)
+**Problem:** one number cannot say both how good the investments were and what you earned.
+**Chosen:** show the time-weighted and the money-weighted return together, each with a sentence on what it is for.
+**Alternatives:** gain divided by deposits, which many apps show. It mixes up timing and skill.
+**Good:** the gap between them teaches something. **Bad:** two numbers need explaining.
+
+## 41. Prices for holdings are downloaded only when asked (2026-12-27)
+**Problem:** asking a service for prices tells it which tickers interest you.
+**Chosen:** a button, with a sentence beside it saying what is sent. Shares and amounts are never sent.
+**Good:** you decide each time. **Bad:** prices can be old, so each shows its date.
+
+## 42. An import guesses, then shows everything (2026-12-27)
+**Problem:** each broker uses its own columns and words, and they change them.
+**Chosen:** one flexible reader. It lists every row as new, already here or skipped with a reason, and saves nothing until you agree. An import can be undone.
+**Alternatives:** a fixed reader per broker, which breaks without warning.
+**Good:** works for brokers we never saw. **Bad:** you must read the preview.
+
+## 43. Cash tracking is a choice (2026-12-27)
+**Problem:** many people know their trades but not their deposits. Without deposits, cash goes below zero and returns make no sense.
+**Chosen:** turn it off, and each purchase counts as money put in.
+**Good:** honest returns from trades alone. **Bad:** idle cash is then left out.

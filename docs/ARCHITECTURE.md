@@ -29,6 +29,7 @@ One Python process on this Mac serves the interface and a JSON API at `127.0.0.1
 | Money flow | `backend/app/money_flow.py` | Sales to profit and profit to cash, as steps that add up |
 | Drivers | `backend/app/drivers.py` | Replays last year with your numbers; tests each valuation input |
 | Compare | `backend/app/compare/` | `statistics.py` is pure math; `movement.py` prices; `links.py` paths on the map; `pair.py` joins them |
+| Portfolio | `backend/app/portfolio/` | `ledger.py` and `returns.py` are pure math; `imports.py` reads broker files; `store.py` saves; `view.py` builds the page |
 | Connections | `backend/app/connections/` | Checked relationships, walking the map, saved maps; `shapes.py` arranges them in other views |
 | Metric warnings | `backend/app/metric_warnings.py` | Ten fixed rules over stored figures |
 | Help text | `backend/app/explain/` | One entry per line, metric or idea |
@@ -36,7 +37,7 @@ One Python process on this Mac serves the interface and a JSON API at `127.0.0.1
 | Prices | `backend/app/prices.py` | Adjusts for splits and dividends when asked |
 | Keys | `backend/app/keychain.py` | Reads and writes the macOS Keychain |
 
-**Planned modules:** `portfolio/` (M4), `discovery/` (M5), `options/` (M6), `macro/`, `briefs/` and `scheduler/` (M7), AI memos and `evals/` (M8).
+**Planned modules:** `discovery/` (M5), `options/` (M6), `macro/`, `briefs/` and `scheduler/` (M7), AI memos and `evals/` (M8).
 
 ## Data rules
 - Statements are worked out from `facts` on request, never stored, so a mapping fix corrects every year at once.
@@ -50,6 +51,9 @@ One Python process on this Mac serves the interface and a JSON API at `127.0.0.1
 - `facts` holds every reported version. Join `filings.filed_on` to ask what was known on a date.
 - `prices_daily` holds prices as traded; adjusted prices are calculated from `corporate_actions`.
 - Money the user enters is decimal text. Reported facts and prices are floating point.
+- In `transactions`, `amount` is the change in cash with its sign, fees included. Holdings and returns are replayed from it on request and never stored.
+- Every change to a portfolio is replayed before it is saved. An import preview does the real import and takes it back.
+- Prices you type are in `own_prices`, apart from downloaded ones. Imported files are not kept.
 - Theses, predictions and outcomes cannot be updated or deleted; the database refuses.
 - Real and hypothetical portfolios cannot be converted into each other.
 

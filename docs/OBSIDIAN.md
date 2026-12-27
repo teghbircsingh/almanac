@@ -109,7 +109,7 @@ Until M7, notes update only while Almanac is open. M7 adds an optional macOS bac
 | M3 | One explanation file per metric, shown as in-app help | 14, 15 |
 | M3A ✓ | Relationship data that notes can link to | 13 |
 | M3B ✓ | Connect a vault, safe sync, privacy, conflicts, company profiles with their connections, Learn, App Guide and Development notes, settings panel | 2, 4, 9, 12, 13 (links), 14-16, 20-24, 26, 27 |
-| M4 | Journal and decision notes, lessons | 18 |
+| M4C, M4D | Journal and decision notes, lessons | 18 |
 | M5 | Discovery and alternative-data notes, What Changed, Mark as reviewed | 3, 11 |
 | M6 | Options research and options lessons | 14-16 |
 | M7 | Background service, full Home note, morning, evening and weekly briefs, macro notes, industry maps | 5-8, 13, 25 |

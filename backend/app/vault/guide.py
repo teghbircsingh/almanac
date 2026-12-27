@@ -201,6 +201,27 @@ FEATURES = (
         "code": "`backend/app/metric_warnings.py`",
     },
     {
+        "id": "portfolio", "title": "Portfolio",
+        "what": "Shows what you own, what it cost, and how it did apart from your deposits.",
+        "brief": ["Enter trades by hand or import a CSV file from your broker.",
+                  "Real and hypothetical portfolios can never be mixed.",
+                  "Your holdings and amounts are never written to this vault."],
+        "use": "Open Portfolio and create one. Add a deposit and a purchase, or import a file and "
+               "check the preview. Then choose Get latest prices.",
+        "data": "Your own entries. Daily closing prices, splits and dividends from Alpaca, or a "
+                "price you type.",
+        "how": "It replays your entries day by day. Splits change your shares by themselves. The "
+               "oldest shares count as sold first.",
+        "updated": "Figures are worked out each time you open the page. Prices are downloaded only "
+                   "when you press the button, which sends ticker names and nothing else.",
+        "read": "Compare the two returns. If your own dollars did worse than the investments, you "
+                "added money at unlucky moments.",
+        "limits": "US dollars only. No options, short sales or mergers yet. Prices start in 2016. "
+                  "Dividends must be entered. Not for taxes.",
+        "learn": ["time_weighted", "money_weighted", "money_put_in", "cost_basis"],
+        "code": "`backend/app/portfolio/`",
+    },
+    {
         "id": "vault", "title": "Obsidian notes",
         "what": "Almanac writes its research into this vault, and leaves your writing alone.",
         "brief": ["Numbers go one way: from Almanac to the notes.",

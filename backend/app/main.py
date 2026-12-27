@@ -35,6 +35,9 @@ from .ingest.client import NoDataError, SourceError
 from .logs import setup_logging
 from .market_hours import market_status
 from .metric_warnings import metric_warnings
+from .portfolio import api as portfolio_api
+from .portfolio.imports import ImportProblem
+from .portfolio.store import PortfolioError
 from .valuation.company import CalculatorInput, Changes, calculate, value_company
 from .valuation.engine import AssumptionError
 from .valuation.multiples import multiples
@@ -168,6 +171,14 @@ def create_app(config: Config | None = None) -> FastAPI:
     @app.exception_handler(vault_api.VaultError)
     async def vault_problem(_: Request, error: vault_api.VaultError) -> JSONResponse:
         return JSONResponse({"detail": str(error)}, 409)
+
+    @app.exception_handler(PortfolioError)
+    async def portfolio_problem(_: Request, error: PortfolioError) -> JSONResponse:
+        return JSONResponse({"detail": str(error)}, 409)
+
+    @app.exception_handler(ImportProblem)
+    async def import_problem(_: Request, error: ImportProblem) -> JSONResponse:
+        return JSONResponse({"detail": str(error)}, 422)
 
     @app.exception_handler(keychain.KeychainError)
     async def keychain_problem(_: Request, error: keychain.KeychainError) -> JSONResponse:
@@ -424,6 +435,7 @@ def create_app(config: Config | None = None) -> FastAPI:
             return found
 
     app.include_router(vault_api.routes(config))
+    app.include_router(portfolio_api.routes(config))
 
     @app.post("/api/tools/dcf")
     def dcf_calculator(given: CalculatorInput) -> dict:

@@ -116,6 +116,14 @@ Passing tests prove only what they check. The first restore bug passed every tes
 
 **Returns, not prices.** Two prices that both rose for ten years look alike even if they never moved on the same day. Comparing the daily percentage changes avoids that trap.
 
+**Ledger.** A list of everything that happened, in order. Almanac stores only your entries and replays them to find what you hold. Correct one old entry and every later figure corrects itself.
+
+**Time-weighted and money-weighted return.** You put in $100 and it doubles to $200. Then you add $1,000, and everything falls by half, to $600. The investment is back where it began: a time-weighted return of 0%. You put in $1,100 and have $600, so your own dollars lost a lot. Both are true. The first judges the investment, the second also judges your timing.
+
+**First in, first out (FIFO).** When you sell some shares, the oldest are counted as sold. This decides how much of your gain is realized.
+
+**CSV file.** A table saved as plain text, with commas between the columns. Every broker names the columns differently, so Almanac guesses and shows you the guess.
+
 **Query.** A question put to the database. Typing "apple" in search asks for every listing whose name or ticker matches, best match first.
 
 **Markdown.** Plain text with a few signs, such as `##` for a heading. Obsidian shows it nicely, and any other program can still open it in 20 years.

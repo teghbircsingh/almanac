@@ -206,8 +206,8 @@ def test_two_companies(pair):
     assert states["rates"] == "unknown"
 
     with db.session(config.db_path) as conn:
-        security, ticker = alpaca._market_security(conn)
-        assert ticker == "SPY" and alpaca._market_security(conn)[0] == security
+        security, ticker = alpaca.market_security(conn)
+        assert ticker == "SPY" and alpaca.market_security(conn)[0] == security
         prices(conn, security, market)
     year = client.get("/api/compare?a=1&b=2").json()["movement"]["windows"][3]
     assert year["market"] < year["value"]
@@ -218,7 +218,7 @@ def test_two_companies(pair):
 def test_a_market_fund_that_stops_early_is_not_used(pair):
     client, config, market, *_ = pair
     with db.session(config.db_path) as conn:
-        prices(conn, alpaca._market_security(conn)[0], market[:-5])
+        prices(conn, alpaca.market_security(conn)[0], market[:-5])
     year = client.get("/api/compare?a=1&b=2").json()["movement"]["windows"][3]
     assert (
         year["value"] is not None and year["market"] is None and "Update" in year["market_missing"]

@@ -3,7 +3,7 @@ title: Connections and visual learning
 note_type: design
 status: active
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 tags:
   - development
 ---
@@ -81,7 +81,7 @@ The first set is a small, hand-checked group from AI and semiconductors. Each co
 | Network, with a table beside it | M3A |
 | Two companies compared: path, correlation, differences | M3C ✓ |
 | Supply chain, ecosystem, dependency | M3C ✓ |
-| Your portfolio | M4 |
+| Your portfolio | M4E |
 | What happens if, Follow the money | M7 |
 
 ## What free data cannot do

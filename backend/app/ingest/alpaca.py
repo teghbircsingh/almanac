@@ -145,7 +145,7 @@ def market_fund(conn: sqlite3.Connection) -> int | None:
     return row and row[0]
 
 
-def _market_security(conn: sqlite3.Connection) -> tuple[int, str]:
+def market_security(conn: sqlite3.Connection) -> tuple[int, str]:
     security_id = (
         market_fund(conn)
         or conn.execute(
@@ -161,7 +161,12 @@ def load_prices(config: Config, company_id: int) -> None:
 
 def load_market(config: Config) -> None:
     """Prices of the market fund, to see what two shares have in common beyond the market."""
-    _load(config, _market_security, "#market")
+    _load(config, market_security, "#market")
+
+
+def load_security(config: Config, security_id: int, ticker: str) -> None:
+    """Prices of anything in a portfolio, such as a fund. Only the ticker is sent."""
+    _load(config, lambda conn: (security_id, ticker), "")
 
 
 def _load(

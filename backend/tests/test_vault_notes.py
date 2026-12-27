@@ -162,7 +162,10 @@ def test_markdown_shape(root):
 def test_nothing_private_reaches_a_note(config, root):
     with db.session(config.db_path) as conn:
         tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-        private = {"portfolios", "transactions", "watchlist", "settings"}
+        private = {
+            "portfolios", "transactions", "portfolio_imports", "own_prices",
+            "watchlist", "settings",
+        }  # fmt: skip
         assert private <= tables
         asked = []
         conn.set_trace_callback(asked.append)

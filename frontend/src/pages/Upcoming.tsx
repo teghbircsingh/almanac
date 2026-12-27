@@ -1,4 +1,4 @@
-import { BookOpen, ChartPie, Compass, Landmark, type LucideIcon, SlidersHorizontal } from "lucide-react";
+import { BookOpen, Compass, Landmark, type LucideIcon, SlidersHorizontal } from "lucide-react";
 import { EmptyState, Page } from "../components/ui";
 
 type Section = {
@@ -23,19 +23,6 @@ export const upcoming: Record<string, Section> = {
       ["Second source", "Whether anything independent backs it up."],
       ["The case against", "Why it may already be reflected in the price."],
       ["Watchlist", "Companies you're following."],
-    ],
-  },
-  portfolio: {
-    title: "Portfolio",
-    intro: "What you own, how it's doing, and where your risks overlap.",
-    icon: ChartPie,
-    milestone: 4,
-    headline: "No holdings yet",
-    plans: [
-      ["Your holdings", "Entered by hand or imported from a brokerage file."],
-      ["True performance", "Returns kept separate from money you add or withdraw."],
-      ["Hidden overlap", "The same companies held through different funds."],
-      ["Stress tests", "Rough effects of a market fall or a rate rise."],
     ],
   },
   markets: {

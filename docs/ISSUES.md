@@ -29,7 +29,7 @@ tags:
 | 16 | Figures by division are not in the SEC feed, so sum-of-the-parts valuation is not possible yet | Medium | SEC data | Open |
 | 17 | Some lines stay unavailable because companies use private labels, such as Microsoft's depreciation and NVIDIA's marketable securities | Low | SEC data | Accepted |
 | 18 | Splits paid as share dividends are not used to restate per-share figures until a report shows them | Low | `statements.py` | Open |
-| 19 | Changed assumptions reset when you leave the page | Medium | Valuation | Open, M4 |
+| 19 | Changed assumptions reset when you leave the page | Medium | Valuation | Open, M4C |
 | 20 | Faster growth does not raise reinvestment by itself, so high-growth cases can look too good | Medium | `valuation/` | Accepted; the help text says so |
 | 21 | Property companies need a cash measure that adds back depreciation. Ours values them too low, or not at all (BXP, Invitation Homes) | Medium | `valuation/` | Open; the page warns |
 | 22 | Companies with a new SEC record lose their history: ExxonMobil shows no statements, and Sysco cannot be downloaded | Medium | SEC data | Open |
@@ -58,6 +58,13 @@ tags:
 | 45 | Broadcom has no usable net income for its latest year, so it has no driver tree and no cash picture | Low | SEC data | Open; the page says what is missing |
 | 46 | Compare cannot check interest rates, raw materials or investors' mood as explanations. It marks them unknown | Low | `compare/` | Rates and raw materials planned for M7 |
 | 47 | The likely range of a correlation assumes calm, independent days, so the real uncertainty is larger | Low | `compare/statistics.py` | Accepted; the page says so |
+| 49 | CSV import was tested on made-up files in three brokers' layouts, not on real exports | Medium | `portfolio/imports.py` | Open; the preview shows every row, and you can correct the columns |
+| 50 | Portfolio price downloads, funds above all, have been tested only with stand-in answers | Medium | `portfolio/api.py` | Open; press Get latest prices to try it |
+| 51 | Mergers, spin-offs, short sales, options, margin loans and shares moved between brokers are not supported | Medium | `portfolio/` | Open; the import skips them and says so. Options planned for M6 |
+| 52 | Portfolios are in US dollars only, and prices start in 2016 | Low | `portfolio/` | Accepted; the daily return then starts later and says so |
+| 53 | Dividends are not added for you. The page says how many seem to be missing and about how much | Low | `portfolio/view.py` | Open |
+| 54 | An old ticker in a file, such as FB for Meta, becomes a separate holding without prices | Low | `portfolio/store.py` | Open; change the ticker in the entry |
+| 55 | PDF statements cannot be read | Low | `portfolio/imports.py` | Accepted; brokers also offer CSV |
 
 ## Fixed issues
 **48. Profit almost zero (2026-12-27).** Arista's 2025 net income showed as 3,511 dollars instead of 3.5 billion. Its proxy statement, which covers managers' pay and votes, repeats the figure without the millions, and it was filed last. Proxy statements are now left out of the statements. A test repeats the case.

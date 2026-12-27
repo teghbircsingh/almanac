@@ -7,6 +7,7 @@ import { Company } from "./pages/Company";
 import { Compare } from "./pages/Compare";
 import { Design } from "./pages/Design";
 import { Home } from "./pages/Home";
+import { Portfolio } from "./pages/Portfolio";
 import { Settings } from "./pages/Settings";
 import { Tools } from "./pages/Tools";
 import { Upcoming, upcoming } from "./pages/Upcoming";
@@ -104,6 +105,8 @@ export function App() {
           ))}
           <Route path="/companies" element={<Companies />} />
           <Route path="/companies/:id" element={<Company />} />
+          <Route path="/portfolio" element={<Portfolio />} />
+          <Route path="/portfolio/:id" element={<Portfolio />} />
           <Route path="/compare" element={<Compare />} />
           <Route
             path="/connections"

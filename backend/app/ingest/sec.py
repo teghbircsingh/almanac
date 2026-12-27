@@ -130,6 +130,14 @@ def _save_ticker(
     ).fetchone()
     if current and current["company_id"] == company_id:
         return
+    if current and current["company_id"] is None:
+        # You entered this ticker in a portfolio before downloading the company.
+        conn.execute(
+            "UPDATE securities SET company_id = ?, kind = 'stock', name = ?, exchange = ? "
+            "WHERE id = ?",
+            (company_id, name, exchange, current["security_id"]),
+        )
+        return
     if current:  # the ticker now belongs to someone else
         conn.execute(
             "UPDATE ticker_history SET valid_to = ? WHERE ticker = ? AND valid_to IS NULL",

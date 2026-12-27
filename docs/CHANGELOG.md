@@ -9,6 +9,15 @@ tags:
 ---
 # Changelog
 
+## 0.9.0 (2026-12-27): your portfolio, M4A
+- **What changed:** the Portfolio page works. You can keep several portfolios, enter trades by hand or import a broker's CSV file. It shows value, cost, gains and two returns: one for the investments and one for your own dollars.
+- **Why:** a growing account can hide poor investments when the growth is only deposits.
+- **What you can do now:** open Portfolio and create one. A hypothetical one is good for practice. Restart Almanac first.
+- **Privacy:** shares and amounts stay on this Mac and out of Obsidian. Get latest prices sends ticker names to Alpaca, only when you press it.
+- **Planning:** M4 is split into five parts, M4A to M4E.
+- **Database:** migration `0006` adds imports, your own prices and the cash choice.
+- **Limits:** no file from a real broker has been tried yet. See [Issues](ISSUES.md) 49 to 55.
+
 ## 0.8.0 (2026-12-27): pictures that explain the numbers, M3C
 - **What changed:** company pages have two new tabs. Money flow shows where each $100 of sales goes and how profit becomes cash. Drivers splits profit and the estimated value into parts you can change. A new Compare page shows how two companies are connected and how closely their prices move. Connections has three more views.
 - **Why:** a picture shows at a glance what a table hides, and a driver you can change teaches what matters.

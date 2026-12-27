@@ -126,6 +126,17 @@ Code: `backend/app/outlook.py`. The cut-offs are judgment, set before the test o
 - **Over time:** 90 days at a time, one point a week. A gap of 0.4 or more between the highest and lowest is called unstable.
 - **Most unusual day:** the day furthest from normal for either share. The page also gives the correlation without it.
 
+## Portfolio
+- **Cost:** shares × price + fees. The oldest shares are sold first. Sums use exact fractions.
+- **Check:** value − money put in = realized + unrealized gains + dividends + interest − account fees. This always holds exactly.
+- **Splits:** taken from the price source on the day they take effect. A split you enter within 30 days of it is not counted again.
+- **Time-weighted return:** daily value ÷ (value the day before + money put in) multiplied through time. Money put in counts from the start of its day, money taken out leaves at the end. Flows on one day are netted.
+- **Money-weighted return:** the rate at which all flows grow into the end value, the same equation as XIRR. If more than one rate fits, none is shown.
+- **Yearly rate:** (1 + return)^(365 ÷ days) − 1, only from 365 days on.
+- **Prices:** closes as traded. A price up to 7 days old still counts. A longer gap means the daily return starts after it, or is unavailable.
+- **Cash below zero:** no daily return, because a deposit is probably missing.
+- **Without cash tracking:** each purchase is money put in; each sale and dividend is money taken out.
+
 ## Traps to test
 - Arista's proxy statement gives net income as 3511, without the millions, and is filed after the annual report.
 - General Mills, BlackRock and Hershey have put part of their sales under the plain "Revenues" label. Mastercard's lower figure is real: it is after rebates.

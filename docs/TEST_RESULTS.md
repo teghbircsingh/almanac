@@ -9,6 +9,26 @@ tags:
 ---
 # Test results
 
+## 2026-12-27, M4A portfolio: all passing
+| Check | Result |
+|---|---|
+| Backend tests | 503 passed (59 new) |
+| Interface tests | 95 passed (7 more than before) |
+| Lint, format, type check, production build | Clean |
+
+| Requirement | How it was checked |
+|---|---|
+| Money-weighted return | The published XIRR example (37.336%), a textbook case solved with the quadratic formula, and 100 random cases |
+| Time-weighted return | The same textbook case, and 50 random histories against a second method: the fund-unit accounting that funds use |
+| Gains add up | 200 random histories, exactly, with and without cash tracking |
+| Splits, sales of too many shares, cash below zero, missing prices | Worked examples |
+| Broker files | Made-up files in three brokers' layouts, 11 kinds of bad rows, repeated files, undo |
+| Privacy | No ticker or price in the log, no portfolio table read for Obsidian, prices requested only on demand |
+
+**Used in the running app (a copy of the database, with made-up holdings):** entries over seven years with two splits, a file import, a missing price, and phone width. Figures checked by hand. No browser errors.
+
+**Not tested:** a real broker's file, price downloads for a portfolio with a real Alpaca account, Safari, screen readers.
+
 ## 2026-12-27, M3C visual learning: all passing
 | Check | Result |
 |---|---|

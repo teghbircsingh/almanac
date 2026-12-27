@@ -637,3 +637,107 @@ export type ShapesData = LinkSet & {
   ecosystem: { name: string; members: { key: string; links: string[] }[] }[];
   depends: { key: string; link: string; side: "customer" | "supplier"; share: number | null }[];
 };
+
+// --- portfolios ---
+export type PortfolioKind = "actual" | "hypothetical" | "research";
+export type Portfolio = {
+  id: number;
+  name: string;
+  kind: PortfolioKind;
+  tracks_cash: boolean;
+  archived_at: string | null;
+  entries: number;
+};
+export type EntryKind = "buy" | "sell" | "deposit" | "withdrawal" | "dividend" | "interest" | "fee" | "split";
+/** Money and shares stay text, exactly as saved. `amount` is the change in cash. */
+export type PortfolioEntry = {
+  id: number;
+  kind: EntryKind;
+  day: string;
+  ticker: string | null;
+  quantity: string | null;
+  price: string | null;
+  amount: string;
+  fees: string;
+  note: string | null;
+  import_id: number | null;
+};
+export type Holding = {
+  security_id: number;
+  ticker: string;
+  name: string;
+  company_id: number | null;
+  shares: number;
+  cost: number;
+  average_cost: number;
+  price: { value: number; day: string; change: number | null; source: string } | null;
+  value: number | null;
+  gain: number | null;
+  gain_percent: number | null;
+  weight: number | null;
+  old_price: boolean;
+  dividends: number;
+  realized: number;
+  own_price_days: string[];
+  lots: { day: string; shares: number; cost: number }[];
+};
+export type PortfolioReturn = { total: number; yearly: number | null; from: string; partial?: string | null };
+export type ValueDay = { day: string; value: number | null; put_in: number; growth?: number };
+export type Performance = {
+  days: ValueDay[];
+  to: string | null;
+  time: PortfolioReturn | null;
+  time_missing: string | null;
+  money: PortfolioReturn | null;
+  money_missing: string | null;
+  latest_day: { day: string; change: number; percent: number | null } | null;
+  waiting: number;
+};
+export type PortfolioView = {
+  portfolio: Portfolio;
+  problem: string | null;
+  totals: {
+    value: number | null;
+    known_value: number;
+    missing: string[];
+    cash: number | null;
+    money_in: number;
+    money_out: number;
+    put_in: number;
+    cost: number;
+    unrealized: number | null;
+    realized: number;
+    dividends: number;
+    interest: number;
+    fees: number;
+    trade_fees: number;
+    gain: number | null;
+  } | null;
+  holdings: Holding[];
+  sold: { ticker: string; name: string; realized: number; dividends: number }[];
+  performance: Performance | null;
+  notes: { tone: "info" | "warn"; text: string }[];
+  expected_day: string;
+  imports: { id: number; file_name: string; imported_at: string; entries: number }[];
+  entries: PortfolioEntry[];
+};
+export type ImportPreview = {
+  header: string[];
+  columns: Record<string, string>;
+  problem: string | null;
+  counts: { new: number; duplicate: number; skipped: number };
+  new_tickers: string[];
+  rows: {
+    line: number;
+    status: "new" | "duplicate" | "skipped";
+    reason: string | null;
+    kind: EntryKind | null;
+    day: string | null;
+    ticker: string | null;
+    quantity: string | null;
+    price: string | null;
+    amount: string | null;
+    fees: string;
+    text: string;
+  }[];
+};

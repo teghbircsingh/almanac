@@ -536,6 +536,46 @@ ENTRIES = (
           "What is left can still come from their industry and not from any dealings between them.",
           "Correlation of what remains after removing each share's usual response to the market",
           ("correlation",)),
+    Entry("money_put_in", "Money put in", "idea",
+          "Everything you added to a portfolio, minus everything you took out.",
+          "Value minus this number is what you gained or lost. A deposit makes a portfolio larger, "
+          "but it is not a gain.",
+          "Without cash tracking, each purchase counts as money put in, and each sale or dividend "
+          "as money taken out.",
+          "Deposits − withdrawals", ("time_weighted", "money_weighted")),
+    Entry("cost_basis", "Cost", "idea",
+          "What you paid for the shares you still hold, fees included.",
+          "It is the starting point for every gain or loss.",
+          "Almanac counts the oldest shares as sold first. Your broker or tax form may not, so do "
+          "not use this for taxes.",
+          "Shares × price paid + fees", ("realized_gain", "unrealized_gain")),
+    Entry("realized_gain", "Realized gain", "idea",
+          "The profit or loss on shares you have sold.",
+          "It is final: later price moves cannot change it.",
+          "Selling winners early and keeping losers makes this look good while the rest gets "
+          "worse. Read it with the unrealized gain.",
+          "Money from the sale − fees − cost of the shares sold",
+          ("unrealized_gain", "cost_basis")),
+    Entry("unrealized_gain", "Unrealized gain", "idea",
+          "The profit or loss you would have if you sold everything at the latest price.",
+          "It shows how your current holdings are doing.",
+          "It moves every day, and it leaves out tax and dividends.",
+          "Value now − cost", ("realized_gain", "cost_basis")),
+    Entry("time_weighted", "Time-weighted return", "idea",
+          "How well the investments did, whatever you added or took out along the way.",
+          "Funds and indexes report this kind of return, so it is the fair one to compare.",
+          "It can be positive while you lost money, if you added most of your money just before a "
+          "fall. It needs a price for every day.",
+          "(1 + return of day 1) × (1 + return of day 2) × … − 1",
+          ("money_weighted", "money_put_in")),
+    Entry("money_weighted", "Money-weighted return", "idea",
+          "How well your own dollars did, including when you added and withdrew them.",
+          "It answers what you actually earned. The gap to the time-weighted return shows whether "
+          "your timing helped or hurt.",
+          "Do not compare it with a fund's return. With few entries, one lucky deposit can decide "
+          "it.",
+          "The one rate at which all your deposits grow into today's value. Spreadsheets call it "
+          "XIRR", ("time_weighted", "money_put_in")),
     Entry("warn_low_pe", "Low price against earnings", "warning",
           "The price looks low next to last year's profit, compared with this company's own past.",
           "It can be a bargain. It can also mean buyers expect profit to fall.",
