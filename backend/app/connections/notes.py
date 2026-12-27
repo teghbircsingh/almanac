@@ -1,10 +1,11 @@
-"""Writes a company's connections as a Markdown note. M3B will place it in the Obsidian vault.
+"""Writes a company's connections as Markdown, for its note in the Obsidian vault.
 
 This only returns text. It never touches a file.
 """
 
 import re
 import sqlite3
+from collections.abc import Callable
 
 from .guide import KINDS
 from .walk import surroundings
@@ -42,6 +43,14 @@ def note(conn: sqlite3.Connection, key: str) -> str | None:
         f"# {file_name(me['name'])}: who it depends on",
         "",
     ]
+    lines += body(found, key)
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def body(found: dict, key: str, link: Callable[[dict], str] = _link) -> list[str]:
+    """One bullet per connection, grouped by type, each with the document that supports it."""
+    people = {n["key"]: n for n in found["nodes"]}
+    me, lines = people[key], []
     if not found["links"]:
         lines.append("No defensible connection found.")
     for active, heading in ((True, None), (False, "Ended")):
@@ -55,10 +64,10 @@ def note(conn: sqlite3.Connection, key: str) -> str | None:
                 role = kind.out if x["from"] == key else kind.into
                 proof = x["evidence"][0]
                 lines.append(
-                    f"- {_link(other)}: {role.lower()}. {x['summary']} ({x['confidence']}, "
+                    f"- {link(other)}: {role.lower()}. {x['summary']} ({x['confidence']}, "
                     f"[{proof['document']}, filed {proof['filed_on']}]({proof['url']}))"
                 )
             lines.append("")
     if me["note"]:
         lines += ["> [!note] Gaps", f"> {me['note']}", ""]
-    return "\n".join(lines).rstrip() + "\n"
+    return lines

@@ -26,6 +26,7 @@ from .metric_warnings import metric_warnings
 from .valuation.company import CalculatorInput, Changes, calculate, value_company
 from .valuation.engine import AssumptionError
 from .valuation.multiples import multiples
+from .vault import api as vault_api
 
 SECURITY_HEADERS = {
     "Content-Security-Policy": (
@@ -107,6 +108,7 @@ def create_app(config: Config | None = None) -> FastAPI:
             )
         db.backup_if_due(config)
         logger.info("Almanac %s started", __version__)
+        vault_api.sync_soon(config)
         yield
         logger.info("Almanac stopped")
 
@@ -150,6 +152,10 @@ def create_app(config: Config | None = None) -> FastAPI:
     @app.exception_handler(storage.StorageLimitError)
     async def storage_problem(_: Request, error: storage.StorageLimitError) -> JSONResponse:
         return JSONResponse({"detail": str(error)}, 507)
+
+    @app.exception_handler(vault_api.VaultError)
+    async def vault_problem(_: Request, error: vault_api.VaultError) -> JSONResponse:
+        return JSONResponse({"detail": str(error)}, 409)
 
     @app.exception_handler(keychain.KeychainError)
     async def keychain_problem(_: Request, error: keychain.KeychainError) -> JSONResponse:
@@ -264,6 +270,7 @@ def create_app(config: Config | None = None) -> FastAPI:
         with db.session(config.db_path) as conn:
             row = conn.execute(f"{COMPANIES} WHERE companies.id = ?", (company_id,)).fetchone()
             outlook.record(conn, company_id)
+        vault_api.sync_soon(config)
         return {**dict(row), "price_problem": price_problem}
 
     @app.get("/api/companies/{company_id}")
@@ -363,6 +370,8 @@ def create_app(config: Config | None = None) -> FastAPI:
             if (found := metric_warnings(conn, company_id)) is None:
                 raise HTTPException(404, NOT_LOADED)
             return found
+
+    app.include_router(vault_api.routes(config))
 
     @app.post("/api/tools/dcf")
     def dcf_calculator(given: CalculatorInput) -> dict:

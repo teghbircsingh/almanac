@@ -439,3 +439,37 @@ export type OutlookData = {
     since: number | null;
   }[];
 };
+
+export type VaultNote = {
+  id: string;
+  name: string;
+  type: string;
+  problem: string | null;
+  updated_at: string;
+  url: string;
+};
+export type VaultStatus =
+  | { connected: false; suggested: string }
+  | {
+      connected: true;
+      path: string;
+      paused: boolean;
+      last_sync_at: string | null;
+      last_error: string | null;
+      last_result: { created: number; updated: number; unchanged: number; problems: string[] } | null;
+      notes: number;
+      bytes: number;
+      recent: VaultNote[];
+      deleted: VaultNote[];
+      held: VaultNote[];
+      conflicts: { id: number; name: string; block: string; yours: string; almanac: string }[];
+      home_url: string | null;
+    };
+export type VaultPreview = {
+  path: string;
+  problem: string | null;
+  known: boolean;
+  cloud: string | null;
+  folders: { name: string; notes: number }[];
+  samples: { path: string; text: string }[];
+};

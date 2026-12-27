@@ -31,6 +31,7 @@ responses["/api/companies"] = [
   { id: 1, name: "Example Co", ticker: "EXM", facts_updated_at: null, last_price_on: "2026-12-23", fact_count: 1234 },
 ];
 responses["/api/keys/alpaca"] = { saved: false };
+responses["/api/vault"] = { connected: false, suggested: "~/Almanac Vault" };
 const calls: [string, RequestInit | undefined][] = [];
 let offline = false;
 let rejectSave = false;

@@ -22,8 +22,8 @@ Read `docs/PROJECT_STATUS.md` first, then only the doc you need. The user's full
 - Show source, date and freshness beside every figure. Never signal by color alone.
 - After each meaningful checkpoint, update the affected docs: status, tasks, changelog, issues, decisions, test results.
 - Keep `docs/` readable in Obsidian: flat YAML properties at the top, relative Markdown links, plain English. `tests/test_docs.py` checks this.
-- When a new programming or finance concept enters the app, explain it briefly in `docs/HOW_IT_WORKS.md` (or a Learn note once M3B exists).
-- Obsidian is part of the product, scheduled across milestones. Follow `docs/OBSIDIAN.md`; design each feature so it can produce a note later.
+- When a new programming or finance concept enters the app, explain it briefly in `docs/HOW_IT_WORKS.md` or in `backend/app/explain/entries.py`, which also becomes a Learn note.
+- Obsidian is part of the product, scheduled across milestones. Follow `docs/OBSIDIAN.md`; give each new feature an App Guide entry in `backend/app/vault/guide.py`.
 
 ## Commands
 - Run: `./start.command` · Backup: `./start.command backup` · Restore: `./start.command restore FILE`

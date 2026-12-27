@@ -9,6 +9,30 @@ tags:
 ---
 # Test results
 
+## 2026-12-27, M3B Obsidian foundation: all passing
+| Check | Result |
+|---|---|
+| Backend tests | 385 passed (41 new) |
+| Interface tests | 75 passed (3 new) |
+| Lint, format, type check, production build | Clean |
+
+All tests use temporary vaults.
+
+| Requirement | How it was checked |
+|---|---|
+| Personal text survives | 100 random rounds of adding text and syncing. Everything outside Almanac's sections was compared each time |
+| Killed while writing | 12 real kills at random moments, and a stop at each step of a write. No broken or duplicate notes, no false conflicts |
+| 12 company profiles | Revenue, profit and cash in the notes match the figures printed in the companies' reports |
+| Things going wrong | Renamed, moved, deleted, copied and locked notes; missing or swapped vault; read-only folder; full disk; restored older database; a note edited during a sync |
+| Privacy | Making the notes asks the database nothing about portfolios, transactions, the watchlist or settings |
+| Links, properties, Markdown | Every link leads to a note and a heading that exist. Properties are read by a separate YAML reader |
+
+**Used in the running app (test database, 20 companies):** preview, connect, an edited section, a deleted note, a renamed note, and phone width. No browser errors.
+
+**Found by using it, then fixed:** after a rename, the `related` property kept the old link; and on a phone, the two versions of a conflict ran off the screen.
+
+**Not tested:** how the notes look inside Obsidian itself, the "Open in Obsidian" link, and a disk that is really full. The full disk was simulated.
+
 ## 2026-12-27, M3D outlook: all passing
 | Check | Result |
 |---|---|

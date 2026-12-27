@@ -2,6 +2,7 @@ import { type FormEvent, useState } from "react";
 import { Link } from "react-router";
 import { request, type Settings as Saved, type Status, useApi } from "../api";
 import { Companies, field, PriceKeys } from "../components/data";
+import { Vault } from "../components/Vault";
 import { Badge, Button, Card, Loading, Page, Problem } from "../components/ui";
 import { dateTime, gigabytes } from "../format";
 
@@ -97,6 +98,7 @@ export function Settings() {
 
         <Companies onChanged={status.reload} />
         <PriceKeys onChanged={status.reload} />
+        <Vault />
 
         {status.error && !status.data && (
           <Problem message={status.error} onRetry={status.reload} />

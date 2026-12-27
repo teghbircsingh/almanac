@@ -9,6 +9,14 @@ tags:
 ---
 # Changelog
 
+## 0.7.0 (2026-12-27): Obsidian notes, M3B
+- **What changed:** Almanac writes notes into its own Obsidian vault: one per company, six Learn notes, ten App Guide notes, a copy of these development docs, and a start page.
+- **Why:** research should stay readable for years, next to your own thoughts.
+- **What you can do now:** read a company's figures, Outlook ratings and how the rules did in the past, all with dates and sources. Write anywhere outside Almanac's sections. Settings has sync, pause, conflicts and deleted notes.
+- **Safety:** Almanac accepts only a new, empty folder. It never deletes a note, and keeps your version when you edit one of its sections.
+- **Database:** migration `0005` adds four tables for the vault. They hold no figures.
+- **Limits:** notes update only while Almanac is open. See [Issues](ISSUES.md) 38 to 41.
+
 ## 0.6.0 (2026-12-27): the outlook, M3D
 - **What changed:** each company page has an Outlook tab with a long-term rating that may lean buy, hold or sell, and a short-term rating. It shows every check behind them, both sides of the case, and what would change the rating.
 - **Why:** the original requirements ask for a clear view, and the app always answered "Insufficient evidence".

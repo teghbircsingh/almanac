@@ -1,0 +1,185 @@
+"""The App Guide: one entry per feature that works today. Change it whenever the feature changes."""
+
+FEATURES = (
+    {
+        "id": "companies", "title": "Company pages",
+        "what": "Search for a US-listed company and see its price, key figures and statements.",
+        "brief": ["Select any figure to see the filing and date it came from.",
+                  "A question mark explains a term in plain language.",
+                  "Missing figures say unavailable. They are never shown as zero."],
+        "use": "Open Companies, type a name or ticker, and download it. Then open its page. "
+               "Overview shows the price chart and key figures. Statements has years or quarters.",
+        "data": "Reported figures from the SEC. Daily prices from Alpaca, if you added free keys.",
+        "how": "Companies label each figure they file. Almanac matches those labels to standard "
+               "statement lines, and keeps every version that was ever filed.",
+        "updated": "When you download the company or check for updates. Data under 6 hours old is "
+                   "not downloaded again.",
+        "read": "Look at several years, not one. Rising margins and cash that keeps up with profit "
+                "are good signs. A sudden jump deserves a look at the filing.",
+        "limits": "Some lines are missing because companies use private labels. Figures by part "
+                  "of the business are missing too. Foreign companies have no market value here.",
+        "learn": ["revenue", "operating_margin", "restatement"],
+        "code": "`backend/app/companies.py` and `backend/app/fundamentals/`",
+    },
+    {
+        "id": "valuation", "title": "Valuation",
+        "what": "Estimates what a company is worth in a poor, a middling and a good case.",
+        "brief": ["The method depends on the type of business. Banks get a different one.",
+                  "It also shows what must happen to justify today's price.",
+                  "You can change every assumption."],
+        "use": "Open a company, then Valuation. Read the three cases, then change one assumption "
+               "at a time and see how far the answer moves.",
+        "data": "The company's own reported figures, plus the latest share price.",
+        "how": "It forecasts ten years of cash, makes later cash worth less, and adds it up. For "
+               "banks it adds to book value the profit above what owners require.",
+        "updated": "Calculated each time you open the page. Changed assumptions are not saved.",
+        "read": "Look at the distance between the cases before the middle number. If the price is "
+                "above even the good case, buyers expect more than this company's past suggests.",
+        "limits": "The starting assumptions are simple rules, not forecasts. Most of the value "
+                  "often comes from after year 10, which nobody can check. It fits property "
+                  "companies and utilities badly.",
+        "learn": ["dcf", "reverse_dcf", "scenarios", "discount_rate", "residual_income"],
+        "code": "`backend/app/valuation/`",
+    },
+    {
+        "id": "multiples", "title": "Price against its own past",
+        "what": "Compares today's price ratios with the company's usual range.",
+        "brief": ["It compares a company with itself, not with others.",
+                  "The usual range is the middle half of past values.",
+                  "It needs at least four years of data."],
+        "use": "Open a company, then Valuation, and find the table of price ratios.",
+        "data": "Yearly reports from the SEC and prices from Alpaca, which start in 2016.",
+        "how": "For each past year it takes the price on the first trading day after the annual "
+               "report came out, and divides by the figures known then.",
+        "updated": "Calculated each time you open the page.",
+        "read": "Below the usual range can mean a bargain, or that buyers expect worse. Find out "
+                "which before you decide.",
+        "limits": "The past range may have been wrong too, and a changed business deserves a new "
+                  "one. A year with very low profit makes the ratio jump.",
+        "learn": ["price_to_earnings", "usual_range"],
+        "code": "`backend/app/valuation/multiples.py`",
+    },
+    {
+        "id": "calculator", "title": "DCF calculator",
+        "what": "A practice tool: type any numbers and see how a discounted cash flow reacts.",
+        "brief": ["It starts with a made-up example company.",
+                  "It solves for the growth that a price needs.",
+                  "Nothing you type is saved."],
+        "use": "Open Tools. Change the growth or the discount rate and watch the value.",
+        "data": "Only what you type.",
+        "how": "The same tested math as the Valuation tab, with fewer inputs.",
+        "updated": "At once, as you change a number.",
+        "read": "Notice how much a single point of growth or discount rate changes the value. That "
+                "is how uncertain every estimate of this kind is.",
+        "limits": "Good math on poor inputs gives a poor answer.",
+        "learn": ["dcf", "sensitivity", "terminal_value"],
+        "code": "`backend/app/valuation/engine.py`",
+    },
+    {
+        "id": "summary", "title": "Research summary",
+        "what": "Lists what the stored figures show, for and against a company.",
+        "brief": ["Fixed rules write it. No AI is used.",
+                  "Each sentence is marked as fact, calculated or estimate, with its filing.",
+                  "It also lists what is missing."],
+        "use": "Open a company, then Summary. Read the points against first.",
+        "data": "SEC filings and daily prices already on this Mac.",
+        "how": "Each rule has a simple cut-off. A figure past the cut-off becomes a sentence.",
+        "updated": "Calculated each time you open the page.",
+        "read": "Use it as a list of things to check. More points for than against does not mean "
+                "that the company is a good buy.",
+        "limits": "It knows nothing about products, rivals or managers, and every figure comes "
+                  "from the company's own reports.",
+        "learn": ["calculated", "free_cash_flow"],
+        "code": "`backend/app/research.py`",
+    },
+    {
+        "id": "outlook", "title": "Outlook ratings",
+        "what": "A long-term rating that may lean buy, hold or sell, and a short-term one.",
+        "brief": ["Fixed rules give both. You can see every check.",
+                  "The test on past data did not prove that they work.",
+                  "It is a place to start research, not advice."],
+        "use": "Open a company, then Outlook. Read the checks that failed and what would change "
+               "the rating.",
+        "data": "SEC filings and daily prices.",
+        "how": "Long term: five checks decide if the business is strong, mixed or weak, and the "
+               "price is compared with our own cases. Short term: three signs are counted.",
+        "updated": "Calculated each time you open the page. One rating is saved for good after "
+                   "each download that brings a new price.",
+        "read": "Read the reasons, not only the label. Insufficient evidence is a normal answer.",
+        "limits": "On past data, leans buy was ahead on average but not reliably. The short-term "
+                  "rating predicted nothing. About one large company in five gets no rating.",
+        "learn": ["outlook_long", "outlook_short", "momentum", "monthly_swing"],
+        "code": "`backend/app/outlook.py`",
+    },
+    {
+        "id": "connections", "title": "Connections map",
+        "what": "Shows who supplies, buys from, owns and competes with a company.",
+        "brief": ["Every line links to the document that supports it.",
+                  "Customers a company does not name stay unnamed.",
+                  "It covers 12 AI and chip companies so far."],
+        "use": "Open Connections and pick a company. Select a line to see why it exists. Open more "
+               "companies to go further out.",
+        "data": "Annual reports, read one at a time on 2026-12-26.",
+        "how": "Each connection is stored with its document, date and the words to search for.",
+        "updated": "Only when someone reads a newer report. Each line shows when it was checked.",
+        "read": "Ask what happens to one company if the other has a bad year. A customer with a "
+                "large share of sales is a risk.",
+        "limits": "A missing line does not mean there is no relationship. Most companies do not "
+                  "name their customers or suppliers.",
+        "learn": [],
+        "code": "`backend/app/connections/`",
+    },
+    {
+        "id": "warnings", "title": "Metric warnings",
+        "what": "Points out when a company's figure may look better than it is.",
+        "brief": ["Ten fixed rules look at the company's own figures.",
+                  "Each warning says what triggered it and what to check.",
+                  "A missing figure never triggers one."],
+        "use": "Open a company. Warnings, if any, are on its page.",
+        "data": "SEC filings, and prices for three of the rules.",
+        "how": "Each rule compares two or more figures, such as sales growth with goodwill.",
+        "updated": "Calculated each time you open the page.",
+        "read": "A warning is a question, not a verdict. Follow the check it suggests.",
+        "limits": "No warning does not mean no problem. The cut-offs are simple.",
+        "learn": ["warn_low_pe", "warn_roe", "warn_bought_growth"],
+        "code": "`backend/app/metric_warnings.py`",
+    },
+    {
+        "id": "vault", "title": "Obsidian notes",
+        "what": "Almanac writes its research into this vault, and leaves your writing alone.",
+        "brief": ["Numbers go one way: from Almanac to the notes.",
+                  "If you edit a section Almanac wrote, your version stays.",
+                  "Almanac never deletes a note."],
+        "use": "In Almanac, open Settings and find Obsidian vault. You can sync, pause, settle "
+               "conflicts and bring back a deleted note there.",
+        "data": "Almanac's own database.",
+        "how": "Each generated section sits between hidden markers with a fingerprint of its text. "
+               "If the text no longer matches the fingerprint, you edited it, and Almanac stops.",
+        "updated": "When Almanac starts, after you download a company, and when you choose Sync "
+                   "now. Never while Almanac is closed.",
+        "read": "Check the dates at the top of a note. The figures are a dated copy, so Almanac "
+                "itself may be newer.",
+        "limits": "A figure changed in a note does not change in Almanac. Links back to Almanac "
+                  "work only while it runs.",
+        "learn": [],
+        "code": "`backend/app/vault/`",
+    },
+    {
+        "id": "safety", "title": "Settings, backups and storage",
+        "what": "Keeps your data on this Mac, backed up, and within its space limit.",
+        "brief": ["Only this Mac can open Almanac.",
+                  "It keeps the seven latest backups.",
+                  "Downloads stop before the disk gets too full."],
+        "use": "Open Settings to see space used, data sources and the last backup.",
+        "data": "Your own Mac.",
+        "how": "One file holds the database. Each backup is checked before older ones are removed. "
+               "Price keys are kept in the macOS Keychain.",
+        "updated": "A backup is made at start if the last one is over a day old.",
+        "read": "Under Data sources, Connected means the last download worked. A last problem says "
+                "what went wrong.",
+        "limits": "The backups are on the same disk as the original, so copy one elsewhere "
+                  "sometimes. Backups do not include this vault.",
+        "learn": [],
+        "code": "`backend/app/db.py`, `storage.py` and `keychain.py`",
+    },
+)  # fmt: skip

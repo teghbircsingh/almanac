@@ -21,7 +21,7 @@ flowchart LR
   SEC["SEC filings"] --> API
   Prices["Prices from Alpaca"] --> API
   Sources["Macro<br/>planned"] -.-> API
-  API -.->|planned| Vault["Obsidian notes"]
+  API --> Vault["Obsidian notes"]
 ```
 
 Solid lines work today. Dotted lines are planned.
@@ -105,6 +105,14 @@ Passing tests prove only what they check. The first restore bug passed every tes
 **Direct and indirect.** Direct means the two companies deal with each other. Competitors are indirect: they affect each other through customers, not through a contract.
 
 **Query.** A question put to the database. Typing "apple" in search asks for every listing whose name or ticker matches, best match first.
+
+**Markdown.** Plain text with a few signs, such as `##` for a heading. Obsidian shows it nicely, and any other program can still open it in 20 years.
+
+**Fingerprint (hash).** A short code worked out from a text. Change one letter and the code changes completely. Almanac keeps the fingerprint of each section it wrote in the note. If the text no longer matches, you edited it, and Almanac leaves it alone.
+
+**Atomic write.** All or nothing. Almanac writes the new note to a hidden file first, then swaps it with the old one in a single step. If the Mac loses power halfway, you have the old note or the new one, never half of each.
+
+**Sync conflict.** Two sides changed the same text, so no program can know which is right. Almanac keeps both and asks you.
 
 **Environment variable.** A setting passed to a program from outside. `ALMANAC_PORT=8766` runs Almanac at a different address without changing code.
 

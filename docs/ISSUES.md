@@ -48,6 +48,10 @@ tags:
 | 34 | When a company splits off a part of itself, the total return counts the value handed out as a loss. This affects the chart and "Return since" in the rating record | Medium | `prices.py` | Open; the chart mentions spin-offs. Corrected by hand in the outlook test |
 | 35 | A ticker reused by another company can add that company's prices to a delisted one, as with ANSYS | Low | `ingest/alpaca.py` | Open; affects delisted companies only |
 | 36 | A missing price split can create a false jump, as with Chesapeake in April 2020 | Low | Alpaca data | Open; seen once in about 700 companies |
+| 38 | Backups cover the database, not the vault, so your own writing has no copy unless you make one | Medium | Vault | Open, M9; Setup explains |
+| 39 | Almanac cannot tell whether Obsidian Sync is switched on for the vault | Low | Vault | Accepted; the preview says so |
+| 40 | With hundreds of companies, each sync recalculates every note and could take minutes. It took about 4 seconds with 20 | Low | `vault/` | Open; it runs in the background |
+| 41 | If you change one of the properties Almanac fills in, your value stays and it stops updating, without a message | Low | `vault/blocks.py` | Accepted |
 
 ## Fixed issues
 **24. Partial revenue (2026-12-24).** "Revenues" is now ignored for a year when it is under a quarter of sales to customers, below its own first months, below the cost of goods in a profitable year, or when costs plus profit add up to the larger figure. Mastercard and EQT, whose lower revenue is real, are unchanged. Tests cover each rule.

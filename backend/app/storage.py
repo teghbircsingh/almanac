@@ -2,6 +2,8 @@
 
 import os
 import shutil
+import sqlite3
+from contextlib import closing
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -46,9 +48,20 @@ def directory_size(root: Path) -> int:
     return total
 
 
+def vault_bytes(config: Config) -> int:
+    """Notes sit outside the project, but count towards the same limit."""
+    if not config.db_path.exists():
+        return 0
+    try:
+        with closing(sqlite3.connect(config.db_path, timeout=2)) as conn:
+            return conn.execute("SELECT coalesce(sum(bytes), 0) FROM vault_notes").fetchone()[0]
+    except sqlite3.Error:
+        return 0
+
+
 def report(config: Config, incoming_bytes: int = 0) -> StorageReport:
     data = directory_size(config.data_dir)
-    app = directory_size(config.project_root)
+    app = directory_size(config.project_root) + vault_bytes(config)
     if not config.data_dir.resolve().is_relative_to(config.project_root.resolve()):
         app += data
     free = shutil.disk_usage(config.data_dir).free

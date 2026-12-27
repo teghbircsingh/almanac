@@ -29,10 +29,11 @@ One Python process on this Mac serves the interface and a JSON API at `127.0.0.1
 | Connections | `backend/app/connections/` | Checked relationships, walking the map, saved maps |
 | Metric warnings | `backend/app/metric_warnings.py` | Ten fixed rules over stored figures |
 | Help text | `backend/app/explain/` | One entry per line, metric or idea |
+| Obsidian vault | `backend/app/vault/` | `sync.py` is the only code that writes notes; `blocks.py` merges text; `company.py`, `library.py` and `guide.py` make the notes; `plan.py` lists them |
 | Prices | `backend/app/prices.py` | Adjusts for splits and dividends when asked |
 | Keys | `backend/app/keychain.py` | Reads and writes the macOS Keychain |
 
-**Planned modules:** `vault/` for Obsidian (M3B), `portfolio/` (M4), `discovery/` (M5), `options/` (M6), `macro/`, `briefs/` and `scheduler/` (M7), AI memos and `evals/` (M8).
+**Planned modules:** `portfolio/` (M4), `discovery/` (M5), `options/` (M6), `macro/`, `briefs/` and `scheduler/` (M7), AI memos and `evals/` (M8).
 
 ## Data rules
 - Statements are worked out from `facts` on request, never stored, so a mapping fix corrects every year at once.
@@ -59,7 +60,7 @@ flowchart LR
   Writer --> Vault["Obsidian vault"]
   Vault -->|"conflicts, moved notes"| Writer
 ```
-Planned from M3B. Numbers flow only from the database to notes. Rules are in [Obsidian](OBSIDIAN.md). The writer is the only code allowed to touch the vault.
+"What changed?" and "Worth keeping?" are planned for M5. The rest works. Numbers flow only from the database to notes. Rules are in [Obsidian](OBSIDIAN.md). The writer is the only code allowed to touch the vault.
 
 ## Security
 - Only local host names are accepted, which stops DNS-rebinding attacks.

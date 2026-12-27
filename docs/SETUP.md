@@ -3,7 +3,7 @@ title: Setup
 note_type: guide
 status: active
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-27
 tags:
   - development
 ---
@@ -48,7 +48,15 @@ To restore, stop Almanac, then:
 Your current database is saved first.
 
 ## Read these docs in Obsidian
-In Obsidian, choose **Open folder as vault** and pick the project's `docs` folder. Start with `PROJECT_STATUS`. Your research vault will be a separate one, set up in M3B.
+In Obsidian, choose **Open folder as vault** and pick the project's `docs` folder. Start with `PROJECT_STATUS`. Your research vault is a separate one, described next.
+
+## Connect the research vault
+1. In **Settings**, find **Obsidian vault**. Keep the suggested folder or type another new, empty one.
+2. Choose **Preview** to see samples. Nothing is written yet.
+3. Choose **Connect and write the notes**.
+4. In Obsidian, choose **Open folder as vault** and pick that folder. Start with `Start Here`.
+
+Almanac's backups cover its database, not the vault. Copy the vault folder yourself to keep your own writing safe.
 
 ## Problems
 - **"Another program is using port 8765":** run `ALMANAC_PORT=8766 ./start.command`

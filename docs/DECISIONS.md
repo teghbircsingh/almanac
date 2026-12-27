@@ -153,3 +153,19 @@ tags:
 **Problem:** changing rules after seeing the results makes them look better on the past and no better afterwards.
 **Chosen:** keep the rules agreed before the test. Any later change gets a new rules version, which the rating record stores.
 **Good:** the test stays fair. **Bad:** known weak spots stay until there is a reason, other than past returns, to fix them.
+
+## 34. Each note carries the fingerprints of its own sections (2026-12-27)
+**Problem:** Almanac must know whether you edited a section. A list kept only in the database would be wrong after a crash, or after restoring a backup, and every note would look edited.
+**Chosen:** the hidden marker above each section holds the fingerprint of what Almanac wrote there.
+**Alternatives:** fingerprints in the database, as first designed.
+**Good:** crashes and restored backups cause no false alarms. **Bad:** the markers are a little longer when you view the raw text.
+
+## 35. Only new, empty folders can become the vault (2026-12-27)
+**Problem:** decision 11 allowed a folder inside an existing vault, with a warning.
+**Chosen:** refuse it. The user asked that existing vaults are never opened or changed.
+**Good:** a wrong click cannot harm old notes. **Bad:** research cannot live beside older notes in one vault.
+
+## 36. Six Learn notes, not one per term (2026-12-27)
+**Problem:** the help text has 89 entries. That many tiny notes would bury the rest.
+**Chosen:** one note per subject, with a heading for each term that other notes link to.
+**Good:** easy to browse, and every link still lands on the right term. **Bad:** the graph view shows subjects rather than terms.
