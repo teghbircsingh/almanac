@@ -2,7 +2,6 @@
 
 A private stock research app that runs on your own Mac. It downloads what companies report to the SEC, shows where every number came from, and helps you test what a stock price assumes.
 
-It never places trades, and it never gives you one "fair value".
 
 ![The calculator, showing how an example company's value changes with sales growth and the discount rate](docs/images/calculator.jpg)
 *The discounted cash flow calculator, with its built-in example company.*
