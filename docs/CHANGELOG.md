@@ -9,6 +9,16 @@ tags:
 ---
 # Changelog
 
+## 0.11.0 (2026-12-28): theses, assumptions and a journal, M4C
+- **What changed:** the Research page works. A thesis holds your idea, the evidence for and against, and what would prove you wrong. You can tie each assumption to a reported figure, and Almanac checks it against every later report. The journal records why you bought, sold or passed. The Valuation tab can save your assumptions.
+- **Why:** memory changes to fit the result. What you wrote beforehand does not.
+- **What you can do now:** open Research and write a thesis about a company you have downloaded. Restart Almanac first.
+- **Permanent:** theses, assumptions and entries cannot be edited or deleted. You add an update or a later thought beside them. Only saved valuations can be deleted.
+- **Portfolio:** the health section says which holdings have no thesis, or one that weakened.
+- **Obsidian:** one note per thesis and one journal note per year, in your own words. Dollar amounts stay out unless you switch them on in Settings.
+- **Database:** migration `0007` adds assumptions, reviews, the journal and saved valuations.
+- **Limits:** see [Issues](ISSUES.md) 62 to 66.
+
 ## 0.10.0 (2026-12-28): portfolio risk, M4B
 - **What changed:** Portfolio has a new tab, Risk and market. It compares you with the same deposits put into a market fund, and shows the largest fall, volatility, beta, Sharpe and Sortino ratios. It also shows sectors, currencies, how holdings move together, and stress tests. Overview has a health section and Almanac's outlook beside each holding. Home has a portfolio card.
 - **Why:** a good return means little until you know what risk it took, and whether a simple fund did better.

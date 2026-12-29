@@ -77,7 +77,7 @@ test("home explains when the server is unreachable, and recovers", async () => {
   await screen.findByText(/Nothing here yet/);
 });
 
-test.each(["discover", "markets", "options", "research"])(
+test.each(["discover", "markets", "options"])(
   "%s says it is not built and shows no money or percentages",
   (path) => {
     open(`/${path}`);
@@ -96,7 +96,7 @@ test("navigation marks the current page and moves focus to its heading", async (
 });
 
 test("menu closes with Escape and returns focus", async () => {
-  open("/research");
+  open("/markets");
   const toggle = screen.getByRole("button", { name: "Open menu" });
   await userEvent.click(toggle);
   expect(toggle.getAttribute("aria-expanded")).toBe("true");

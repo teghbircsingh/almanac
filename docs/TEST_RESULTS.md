@@ -9,6 +9,28 @@ tags:
 ---
 # Test results
 
+## 2026-12-28, M4C theses and journal: all passing
+| Check | Result |
+|---|---|
+| Backend tests | 599 passed (67 new) |
+| Interface tests | 108 passed (9 net new) |
+| Lint, format, type check, production build | Clean |
+
+| Requirement | How it was checked |
+|---|---|
+| An old thesis cannot be rewritten | Direct attempts to change or delete each kind of record in the database are refused |
+| Each assumption shows its evidence | Each result lists period, value, filing and date |
+| Status rules | By hand: at least, at most, rises, falls, missing figures, a restated figure, the same quarter a year before |
+| Only later reports count | Periods already known when it was written are left out |
+| Obsidian | Notes in temporary vaults, with and without amounts |
+| Bad input | Empty reasons, future dates, invalid tickers, hidden characters |
+
+**Used in the running app (a throwaway database):** made-up assumptions about Apple dated January 2024, checked against its three real annual reports since. Also an update, an answer, a late journal entry, a saved valuation, and a temporary vault. At 1211 pixels and phone width. No browser errors.
+
+**Found by using it, then fixed:** the timeline dated a 2024 result to November 2026, because later reports repeat the same figure. It now uses the first report about that period, and a test covers it.
+
+**Not tested:** a thesis waiting for a real new report, Safari, screen readers.
+
 ## 2026-12-28, M4B portfolio risk: all passing
 | Check | Result |
 |---|---|

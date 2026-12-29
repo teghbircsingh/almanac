@@ -247,6 +247,30 @@ FEATURES = (
         "code": "`backend/app/portfolio/`",
     },
     {
+        "id": "journal", "title": "Theses and journal",
+        "what": "Keeps your reasons as you wrote them, and checks them against new reports.",
+        "brief": ["A thesis is your idea, the case for and against it, and what would prove you "
+                  "wrong.",
+                  "An assumption can be tied to a reported figure. Almanac then checks each new "
+                  "report.",
+                  "A journal entry says why you bought, sold or passed."],
+        "use": "Open Research. Write a thesis, then add assumptions to it. After you download new "
+               "reports for that company, look at the status of each one. On a company's "
+               "Valuation tab you can save your own assumptions and attach them to a thesis.",
+        "data": "Your own words, plus the figures and prices already on this Mac.",
+        "how": "The database refuses to change or delete what you wrote. An update becomes a new "
+               "version beside the old one. Only periods reported after you wrote an assumption "
+               "count. Rises and falls compare with the same period a year earlier.",
+        "updated": "Each time you open the page. New reports arrive when you check a company for "
+                   "updates.",
+        "read": "Holding so far means nothing reported speaks against it. It does not mean you "
+                "are right. Look at the price and the assumptions separately.",
+        "limits": "Figures for divisions, customers and products are not in the data, so you "
+                  "judge those yourself. A mistake cannot be erased, only marked.",
+        "learn": ["thesis", "assumption", "wrong_if"],
+        "code": "`backend/app/journal/`",
+    },
+    {
         "id": "vault", "title": "Obsidian notes",
         "what": "Almanac writes its research into this vault, and leaves your writing alone.",
         "brief": ["Numbers go one way: from Almanac to the notes.",

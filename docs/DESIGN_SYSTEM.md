@@ -31,6 +31,8 @@ Muted, positive, negative and gold are darker than the original brief so text re
 - **Waterfall:** one row per step, so long names fit on a phone. Green is a total, gold takes away, an outline adds. Each row has its number and opens its details.
 - **Portfolio chart:** value is a solid accent line, money put in a dashed gray one. Missing prices leave a gap. The market fund is a long-dashed gold line. All these charts share `LineChart.tsx`.
 - **Checks:** an icon and a word, watch, unknown or fine. What needs attention stands open; the rest is one click away.
+- **Assumption status:** an icon and a word: check supported, dashed circle partly, cross contradicted, clock too early, question mark unknown, triangle needs your review. A line through the text means dropped.
+- **Writing forms:** stand on the page, not in a dialog, so a stray click cannot lose long text. They say what cannot be undone before the button.
 - **Correlation charts:** the line chart always runs from −1 to 1, so a small wobble cannot look dramatic.
 - **Map:** solid line direct, long dashes indirect, gold dots ended. Arrow points to who receives. Thickness only for a disclosed share. Undisclosed parties have a dashed border and a question mark. Small text stays readable: the map zooms to the company you open and does not shrink everything.
 - **Layout:** 16px card corners, no shadows, no cards inside cards, 44px minimum touch targets.

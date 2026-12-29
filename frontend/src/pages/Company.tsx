@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
-import { type Company as Loaded, type Metric, type Overview, type Prices, request, useApi } from "../api";
+import { type Company as Loaded, type Metric, type Overview, type Prices, request, type ThesisRow, useApi } from "../api";
 import { Drivers } from "../components/Drivers";
 import { Explain, ExplainProvider, useEntry } from "../components/Explain";
 import { MoneyFlow } from "../components/MoneyFlow";
@@ -12,6 +12,7 @@ import { Button, Card, Change, Loading, Page, Problem } from "../components/ui";
 import { Valuation } from "../components/Valuation";
 import { Warnings } from "../components/Warnings";
 import { bigMoney, calendarDate, dateTime, metricValue, price } from "../format";
+import { ThesisList } from "./Research";
 
 function Row({ metric, currency }: { metric: Metric; currency: string | null }) {
   const title = useEntry(metric.id)?.title ?? metric.id.replaceAll("_", " ");
@@ -162,6 +163,25 @@ function Update({ company, onDone }: { company: Overview; onDone: () => void }) 
   );
 }
 
+/** Your own theses on this company. Without any, just the way to start one. */
+function MyTheses({ company }: { company: Overview }) {
+  const { data } = useApi<ThesisRow[]>(`theses?company_id=${company.id}`);
+  return (
+    <>
+      {!!data?.length && (
+        <Card title="Your theses">
+          <ThesisList rows={data} />
+        </Card>
+      )}
+      <p>
+        <Link to={`/research?company=${company.id}`} className="underline underline-offset-4">
+          Write down why you would own {company.name}, or not
+        </Link>
+      </p>
+    </>
+  );
+}
+
 function Tab({ to, current, children }: { to: string; current: boolean; children: string }) {
   const link = useRef<HTMLAnchorElement>(null);
   // On a phone the row of tabs is wider than the screen.
@@ -266,6 +286,7 @@ function CompanyPage({ id }: { id: string }) {
             )}
             <Warnings key={version} companyId={c.id} />
             <KeyFigures company={c} />
+            <MyTheses company={c} />
             {c.map_key && (
               <p>
                 <Link to={`/connections?center=${c.map_key}`} className="underline underline-offset-4">

@@ -35,6 +35,12 @@ class Paused(BaseModel):
     paused: bool
 
 
+class Amounts(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    include: bool
+
+
 class Keep(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -89,6 +95,7 @@ def status(config: Config) -> dict:
     home = next((r for r in written if r["type"] == "home"), None)
     return {
         "connected": True, "path": found["path"], "paused": bool(found["paused"]),
+        "amounts": bool(found["amounts"]),
         "last_sync_at": found["last_sync_at"], "last_error": found["last_error"],
         "last_result": json.loads(found["last_result"]) if found["last_result"] else None,
         "notes": len(written), "bytes": sum(r["bytes"] for r in written),
@@ -157,6 +164,14 @@ def routes(config: Config) -> APIRouter:
     @router.put("/paused")
     def pause(wanted: Paused) -> dict:
         vault.pause(config, wanted.paused)
+        return status(config)
+
+    @router.put("/amounts")
+    def amounts(wanted: Amounts) -> dict:
+        """Dollar amounts of journal entries. Off unless the user switches it on."""
+        with db.session(config.db_path) as conn:
+            conn.execute("UPDATE vaults SET amounts = ? WHERE connected = 1", (wanted.include,))
+        sync_soon(config)
         return status(config)
 
     @router.post("/notes/{note_id}/recreate")

@@ -9,14 +9,14 @@ tags:
 ---
 # Development command center
 
-**Now:** M4B is built. The Portfolio page compares you with a market fund and shows falls, swings, sectors, stress tests and health checks. Home has a portfolio card.
-**Next:** M4C, the journal and thesis cards. M4 is split into five parts in the [roadmap](TASKS.md).
+**Now:** M4C is built. Research holds your theses and your journal. Almanac checks each thesis against new reports, and saves your valuation assumptions.
+**Next:** M4D, the paper watchlist and lessons. M4 is split into five parts in the [roadmap](TASKS.md).
 
 ## At a glance
 | Works | Placeholder only | Not started |
 |---|---|---|
-| Start, stop, crash recovery | Discover, Markets | Journal and theses (M4C) |
-| Database, backups, restore | Options, Research | Watchlist, same-bet checker (M4D, M4E) |
+| Start, stop, crash recovery | Discover, Markets | Watchlist and lessons (M4D) |
+| Database, backups, restore | Options | Same-bet checker (M4E) |
 | Storage guard, logs, web protections | | Macro and alternative data; AI features |
 | Home, Settings, Design system | | |
 | Company search, price chart, key figures | | |
@@ -34,19 +34,21 @@ tags:
 | Supply chain, ecosystem and dependency views of the map | | |
 | Portfolios: entries, CSV import, holdings, two kinds of return | | |
 | Portfolio risk: market comparison, stress tests, health checks | | |
+| Theses with assumptions checked against reports, journal | | |
+| Saved valuation assumptions | | |
 
 - **Tests:** see [Test results](TEST_RESULTS.md)
 - **Open problems:** see [Issues](ISSUES.md)
 - **Blocked:** nothing.
 
 ## Next exact task
-**M4C:** journal, theses and saved assumptions, using the checklist in the [roadmap](TASKS.md). Start with the tables that already exist for theses and predictions: the database refuses to change them, so an old thesis stays as written. Then tie each assumption to a stored figure.
+**M4D:** paper watchlist, decision reviews and lessons, using the checklist in the [roadmap](TASKS.md). A journal entry of the kind "passed" already keeps the date, price and reasons, so build on `journal_entries` before adding a table. The total return since a day is worked out in `backend/app/journal/thesis.py`, and the market fund is already used by Portfolio.
 
-**You can help by** pressing Download the market fund under Portfolio, Risk and market. It has never run with your real keys. Importing a real broker file helps too: say in words which rows look wrong, and do not paste account details into a chat.
+**You can help by** writing one real thesis under Research and saying which questions feel useless. Also by pressing Download the market fund under Portfolio, Risk and market. It has never run with your real keys. Importing a real broker file helps too: say in words which rows look wrong, and do not paste account details into a chat.
 
 **When a feature changes,** also change its entry in `backend/app/vault/guide.py`, which becomes its App Guide note. New kinds of notes are added in `backend/app/vault/plan.py`.
 
-**Traps:** The preview folder `/tmp/almanac-preview` may hold an older test database: look before copying over it, and disconnect the vault in any copy of the real one. Portfolio data may never go to an outside service. Test files must use made-up holdings. In `transactions`, `amount` is the change in cash with its sign, fees included. Also, only `backend/app/vault/sync.py` may write to the vault. Test on temporary vaults, never on the user's. Documents on www.sec.gov need the user's contact email, so ask first.
+**Traps:** The preview folder `/tmp/almanac-preview` may hold an older test database: look before copying over it, and disconnect the vault in any copy of the real one. Portfolio data may never go to an outside service. Test files must use made-up holdings. In `transactions`, `amount` is the change in cash with its sign, fees included. Theses, assumptions and journal entries cannot be deleted, so never write test ones into the real database. Also, only `backend/app/vault/sync.py` may write to the vault. Test on temporary vaults, never on the user's. Documents on www.sec.gov need the user's contact email, so ask first.
 
 **Recommended:** new session, standard model at high effort.
 

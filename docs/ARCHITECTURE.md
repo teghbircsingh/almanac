@@ -31,10 +31,11 @@ One Python process on this Mac serves the interface and a JSON API at `127.0.0.1
 | Compare | `backend/app/compare/` | `statistics.py` is pure math; `movement.py` prices; `links.py` paths on the map; `pair.py` joins them |
 | Portfolio | `backend/app/portfolio/` | `ledger.py` and `returns.py` are pure math; `imports.py` reads broker files; `store.py` saves; `view.py` builds the page |
 | Portfolio risk | `backend/app/portfolio/` | `risk.py`, `stress.py`, `health.py` and `sectors.py` are pure rules and math; `risk_page.py` joins them with prices |
+| Theses and journal | `backend/app/journal/` | `measures.py` holds the pure rules that judge an assumption; `thesis.py` saves versions and builds the page; `diary.py` keeps the journal |
 | Connections | `backend/app/connections/` | Checked relationships, walking the map, saved maps; `shapes.py` arranges them in other views |
 | Metric warnings | `backend/app/metric_warnings.py` | Ten fixed rules over stored figures |
 | Help text | `backend/app/explain/` | One entry per line, metric or idea |
-| Obsidian vault | `backend/app/vault/` | `sync.py` is the only code that writes notes; `blocks.py` merges text; `company.py`, `library.py` and `guide.py` make the notes; `plan.py` lists them |
+| Obsidian vault | `backend/app/vault/` | `sync.py` is the only code that writes notes; `blocks.py` merges text; `company.py`, `library.py`, `reasoning.py` and `guide.py` make the notes; `plan.py` lists them |
 | Prices | `backend/app/prices.py` | Adjusts for splits and dividends when asked |
 | Keys | `backend/app/keychain.py` | Reads and writes the macOS Keychain |
 
@@ -42,7 +43,7 @@ One Python process on this Mac serves the interface and a JSON API at `127.0.0.1
 
 ## Data rules
 - Statements are worked out from `facts` on request, never stored, so a mapping fix corrects every year at once.
-- Valuations are calculated on request and never stored. Changed assumptions travel with the request.
+- Valuations are calculated on request. Changed assumptions travel with the request. Saving one keeps your changes and the result of that day in `saved_valuations`; a thesis keeps its own copy.
 - Outlook ratings are calculated on request. One is saved in `outlook_log` after each download that brings a new price day; the database refuses to change it.
 - `Books(..., as_of=day)` shows a company as it was known on that day, which the test on past data relies on.
 - `fetches` records when each address was last read. Data under 6 hours old (24 for the ticker list) is not downloaded again.
@@ -56,7 +57,8 @@ One Python process on this Mac serves the interface and a JSON API at `127.0.0.1
 - Every change to a portfolio is replayed before it is saved. An import preview does the real import and takes it back.
 - Risk, stress tests and health are worked out on request and never stored. Ratings beside holdings are kept in memory until their data or the day changes.
 - Prices you type are in `own_prices`, apart from downloaded ones. Imported files are not kept.
-- Theses, predictions and outcomes cannot be updated or deleted; the database refuses.
+- Theses, assumptions, reviews, journal entries, predictions and outcomes cannot be updated or deleted; the database refuses.
+- The status of an assumption is worked out on request from the statements and never stored. `known_to` holds the newest period known when it was written; only later ones count.
 - Real and hypothetical portfolios cannot be converted into each other.
 
 ## Obsidian

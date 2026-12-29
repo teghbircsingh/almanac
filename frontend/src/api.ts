@@ -485,6 +485,7 @@ export type VaultStatus =
       connected: true;
       path: string;
       paused: boolean;
+      amounts: boolean;
       last_sync_at: string | null;
       last_error: string | null;
       last_result: { created: number; updated: number; unchanged: number; problems: string[] } | null;
@@ -837,3 +838,126 @@ export type HoldingRating = {
   price_on: string | null;
 };
 export type Ratings = { holdings: HoldingRating[]; check: HealthCheck | null };
+
+export type Stage = "researching" | "owned" | "passed" | "closed";
+export type Horizon = "under_1" | "1_to_3" | "3_to_5" | "over_5";
+export type AssumptionStatus = "supported" | "partly" | "contradicted" | "too_early" | "unknown" | "review" | "dropped";
+export type Test = "at_least" | "at_most" | "rises" | "falls";
+export type MeasureUnit = Metric["unit"] | "shares";
+export type Cited = { label: string; filed_on: string; url: string | null };
+export type Point = { text: string; from: "you" | "almanac"; url: string | null; sources: Cited[] };
+export type SavedValuation = {
+  id: number;
+  saved_at: string;
+  name: string | null;
+  changes: Record<string, unknown>;
+  result: {
+    problem: string | null;
+    unit: Unit | null;
+    currency: string | null;
+    price: { day: string; close: number } | null;
+    rates: number[] | null;
+    worth?: Record<Scenario, (number | null)[]>;
+  };
+};
+export type MeasureReading = {
+  label: string;
+  end: string;
+  value: number | null;
+  missing: string | null;
+  form: string | null;
+  filed_on: string | null;
+  url: string | null;
+  restated: boolean;
+};
+export type Assumption = {
+  id: number;
+  made_at: string;
+  statement: string;
+  breaks: boolean;
+  measure: string | null;
+  test: Test | null;
+  level: number | null;
+  every: "annual" | "quarterly" | null;
+  unit: MeasureUnit | null;
+  start: MeasureReading | null;
+  status: AssumptionStatus;
+  status_label: string;
+  by: "you" | "figures";
+  why: string;
+  results: (MeasureReading & { compared: number | null; passed: boolean | null })[];
+  reviews: { made_at: string; status: AssumptionStatus; note: string; url: string | null }[];
+};
+export type Verdict = { id: "none" | "broken" | "look" | "holding" | "early"; label: string; text: string };
+export type ThesisPrice = {
+  then: number | null;
+  then_day: string | null;
+  now: number | null;
+  now_day: string | null;
+  change: number | null;
+};
+export type ThesisVersion = {
+  version: number;
+  made_at: string;
+  stage: Stage;
+  stage_label: string;
+  price: number | null;
+  price_day: string | null;
+  summary: string;
+  horizon: Horizon | null;
+  horizon_label: string | null;
+  for: Point[];
+  against: Point[];
+  wrong_if: string[];
+  expected: string[];
+  catalysts: string[];
+  questions: string[];
+  valuation: Omit<SavedValuation, "id"> | null;
+  change_note: string | null;
+  changed: { field: string; added: string[]; removed: string[] }[];
+};
+export type Thesis = {
+  id: number;
+  company_id: number;
+  name: string;
+  ticker: string | null;
+  created_at: string;
+  stage: Stage;
+  stage_label: string;
+  currency: string | null;
+  verdict: Verdict;
+  price: ThesisPrice;
+  price_note: string | null;
+  figures_to: string | null;
+  versions: ThesisVersion[];
+  assumptions: Assumption[];
+  timeline: { at: string; kind: string; text: string; version: number | null; url: string | null }[];
+};
+export type ThesisRow = Pick<Thesis, "id" | "company_id" | "name" | "ticker" | "created_at" | "stage" | "stage_label" | "verdict" | "price"> & {
+  summary: string;
+  statuses: AssumptionStatus[];
+};
+export type ThesisChoices = {
+  currency: string | null;
+  measures: { id: string; unit: MeasureUnit; annual: MeasureReading | null; quarterly: MeasureReading | null }[];
+  points: { for: { text: string; sources: Cited[] }[]; against: { text: string; sources: Cited[] }[] };
+  valuations: { id: number; name: string | null; saved_at: string }[];
+};
+export type JournalKind = "bought" | "sold" | "passed" | "note";
+export type JournalEntry = {
+  id: number;
+  written_at: string;
+  kind: JournalKind;
+  day: string;
+  ticker: string | null;
+  name: string | null;
+  company_id: number | null;
+  thesis_id: number | null;
+  price: number | null;
+  price_day: string | null;
+  amount: string | null;
+  body: Record<string, string>;
+  days_late: number | null;
+  later: { id: number; written_at: string; text: string; mistake: boolean }[];
+  mistake: boolean;
+};

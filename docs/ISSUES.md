@@ -29,7 +29,7 @@ tags:
 | 16 | Figures by division are not in the SEC feed, so sum-of-the-parts valuation is not possible yet | Medium | SEC data | Open |
 | 17 | Some lines stay unavailable because companies use private labels, such as Microsoft's depreciation and NVIDIA's marketable securities | Low | SEC data | Accepted |
 | 18 | Splits paid as share dividends are not used to restate per-share figures until a report shows them | Low | `statements.py` | Open |
-| 19 | Changed assumptions reset when you leave the page | Medium | Valuation | Open, M4C |
+| 19 | Changed assumptions reset when you leave the page | Medium | Valuation | Fixed in M4C |
 | 20 | Faster growth does not raise reinvestment by itself, so high-growth cases can look too good | Medium | `valuation/` | Accepted; the help text says so |
 | 21 | Property companies need a cash measure that adds back depreciation. Ours values them too low, or not at all (BXP, Invitation Homes) | Medium | `valuation/` | Open; the page warns |
 | 22 | Companies with a new SEC record lose their history: ExxonMobil shows no statements, and Sysco cannot be downloaded | Medium | SEC data | Open |
@@ -71,8 +71,15 @@ tags:
 | 59 | A spin-off looks like a fall in the largest fall, volatility and past stress tests (see 34) | Medium | `portfolio/` | Open |
 | 60 | Dividends you did not enter make your side of the market comparison look worse, while the fund's are reinvested | Medium | `portfolio/risk_page.py` | Open; the page says so (see 53) |
 | 61 | The holiday list marks a few past days as closed although the market was open, such as 2021-06-18 | Low | `market_hours.py` | Accepted; risk figures do not rely on it |
+| 62 | An assumption can test company totals only, not a product or division, because those figures are not in the feed (see 16) | Medium | `journal/measures.py` | Open; you can judge such a claim yourself |
+| 63 | A thesis or journal entry with a typing mistake, or something private, cannot be removed. You can only mark an entry as a mistake | Medium | `journal/` | Accepted; the forms say so before you save |
+| 64 | Your own text goes into Obsidian as written, including any amount you type in it | Medium | `vault/reasoning.py` | Accepted; the forms and Settings say so |
+| 65 | Assumptions are checked against downloaded reports only. Without Check for updates on the company page, a new report goes unnoticed | Medium | `journal/` | Open; the page shows the newest period used. Automatic updates planned for M7 |
+| 66 | An unsaved thesis is lost if you leave the page while writing | Low | `research/ThesisForm.tsx` | Open |
 
 ## Fixed issues
+**19. Lost assumptions (2026-12-28).** The Valuation tab now saves what you changed. The newest saved set loads by itself, with its date shown. If saved sets cannot be loaded, the page says so and shows the starting values.
+
 **48. Profit almost zero (2026-12-27).** Arista's 2025 net income showed as 3,511 dollars instead of 3.5 billion. Its proxy statement, which covers managers' pay and votes, repeats the figure without the millions, and it was filed last. Proxy statements are now left out of the statements. A test repeats the case.
 
 **24. Partial revenue (2026-12-24).** "Revenues" is now ignored for a year when it is under a quarter of sales to customers, below its own first months, below the cost of goods in a profitable year, or when costs plus profit add up to the larger figure. Mastercard and EQT, whose lower revenue is real, are unchanged. Tests cover each rule.

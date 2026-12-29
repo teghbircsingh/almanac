@@ -1,4 +1,4 @@
-import { BookOpen, Compass, Landmark, type LucideIcon, SlidersHorizontal } from "lucide-react";
+import { Compass, Landmark, type LucideIcon, SlidersHorizontal } from "lucide-react";
 import { EmptyState, Page } from "../components/ui";
 
 type Section = {
@@ -48,18 +48,6 @@ export const upcoming: Record<string, Section> = {
       ["Most you could lose", "Shown as prominently as the potential gain."],
       ["Three-way comparison", "The option, the shares, and doing nothing."],
       ["Time and volatility", "How you can be right and still lose money."],
-    ],
-  },
-  research: {
-    title: "Research",
-    intro: "Memos, your theses, and an honest record of how they turned out.",
-    icon: BookOpen,
-    milestone: 8,
-    headline: "No research yet",
-    plans: [
-      ["Memos", "The case for, the case against, and what would settle it."],
-      ["Journal", "Your reasoning, saved so it can't be rewritten later."],
-      ["Track record", "Predictions against simple baselines, with sample size."],
     ],
   },
 };

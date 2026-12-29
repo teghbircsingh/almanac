@@ -330,9 +330,12 @@ def _connections(conn: sqlite3.Connection, key: str | None, link) -> tuple[str, 
     return head + seen + text.strip(), sorted({r for r in related if r.startswith("[[")})
 
 
-def build(conn: sqlite3.Connection, company_id: int, link, seen: dict | None = None) -> Note:
+def build(conn: sqlite3.Connection, company_id: int, link, seen: dict | None = None,
+          theses: list[dict] | tuple = ()) -> Note:  # fmt: skip
     company = conn.execute("SELECT * FROM companies WHERE id = ?", (company_id,)).fetchone()
     name = display_name(conn, company)
+    from .reasoning import thesis_lines
+
     about, told = companies.overview(conn, company_id), research.summary(conn, company_id)
     view = outlook.outlook(conn, company_id)
     if seen is not None:
@@ -353,6 +356,7 @@ def build(conn: sqlite3.Connection, company_id: int, link, seen: dict | None = N
         "valuation": _valuation(value_company(conn, company_id), told, link),
         "warnings": _warnings(metric_warnings(conn, company_id) or []),
         "connections": relations,
+        "theses": "## Your Theses\n\n" + thesis_lines(theses, link) if theses else "",
         "gaps": "## What This Note Leaves Out\n\n" + "\n".join(f"- {g}" for g in gaps)
                 + "\n\n**Questions to ask yourself**\n"
                 + "\n".join(f"- {q}" for q in told["questions"]),
@@ -362,6 +366,7 @@ def build(conn: sqlite3.Connection, company_id: int, link, seen: dict | None = N
                    f"- [This company in Almanac]({APP}/companies/{company_id}), while it is "
                    "running\n- Prices: Alpaca. Each figure above names its own filing and date.",
     }  # fmt: skip
+    blocks = {k: v for k, v in blocks.items() if v}
     properties = {
         "id": note_id(company), "title": name, "note_type": "company",
         "ticker": about["ticker"] or "", "sector": about["industry"] or "",

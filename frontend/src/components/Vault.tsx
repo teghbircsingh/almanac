@@ -84,7 +84,8 @@ function Connect({ suggested, busy, run }: { suggested: string; busy: boolean; r
             ))}
           </div>
           <p className="text-muted">
-            Portfolio amounts, your email and your keys are never included. Almanac cannot tell
+            Your theses and journal are copied as you wrote them, without dollar amounts. Portfolio
+            values, your email and your keys are never included. Almanac cannot tell
             whether you use Obsidian Sync. If you switch it on, these notes leave this Mac.
           </p>
           {seen.cloud && (
@@ -243,9 +244,26 @@ function Panel({ vault, busy, run }: { vault: Connected; busy: boolean; run: Run
         </section>
       )}
       <p className="text-muted">
-        Notes update when Almanac starts, after a download, and when you choose Sync now. All of
-        them are made from templates, with no AI. Portfolio amounts are left out.
+        Notes update when Almanac starts, after a download, when you write in Research, and when you choose Sync now. All of
+        them are made from templates, with no AI. Theses and journal entries are copied as you wrote
+        them. Portfolio values are left out.
       </p>
+      <label className="flex items-start gap-3">
+        <input
+          type="checkbox"
+          className="mt-1.5 size-4"
+          checked={vault.amounts}
+          disabled={busy}
+          onChange={(e) => run("vault/amounts", "PUT", { include: e.target.checked })}
+        />
+        <span>
+          Include the dollar amounts of journal entries
+          <span className="block text-sm text-muted">
+            Off by default. The notes follow within about ten seconds. An amount you type inside your
+            own text is copied either way.
+          </span>
+        </span>
+      </label>
       <Button tone="quiet" disabled={busy} onClick={() => run("vault/disconnect", "POST")}>
         Disconnect, and keep the notes
       </Button>

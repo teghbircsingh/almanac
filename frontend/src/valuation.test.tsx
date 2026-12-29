@@ -58,18 +58,33 @@ const dcf = {
   years: [{ year: 1, revenue: 1, operating_income: 1, cash_flow: 1, present_value: 1 }], sensitivity: full.sensitivities[0],
 };
 
+const set = (id: number, name: string | null, changes: object) => ({
+  id, name, changes, saved_at: "2026-12-20T18:00:00Z",
+  result: { problem: null, unit: "share", currency: "USD", price: { day: "2026-12-19", close: 99 }, rates: [0.08, 0.1, 0.12], worth: { bear: [1, 2, 3], base: [4, 105, 6], bull: [7, 8, 9] } },
+});
 let valuation: unknown;
 let refuse: string | null;
 let sent: { path: string; body: Record<string, unknown> }[];
+let kept: unknown[] | null;
 
 beforeEach(() => {
   valuation = full;
   refuse = null;
   sent = [];
+  kept = null;
   HTMLDialogElement.prototype.showModal = function () { this.open = true; };
   HTMLDialogElement.prototype.close = function () { this.open = false; };
   vi.stubGlobal("scrollTo", () => {});
   vi.stubGlobal("fetch", async (path: string, init?: RequestInit) => {
+    if (path.startsWith("/api/companies/1/valuations") && kept) {
+      if (init?.method === "POST") {
+        const body = JSON.parse(String(init.body));
+        sent.push({ path, body });
+        kept = [set(8, body.name, body.changes), ...kept];
+      }
+      if (init?.method === "DELETE") kept = kept.filter((k) => !path.endsWith(`/${(k as { id: number }).id}`));
+      return Response.json(kept);
+    }
     if (init?.method === "POST") {
       sent.push({ path, body: JSON.parse(String(init.body)) });
       if (refuse) return Response.json({ detail: refuse }, { status: 422 });
@@ -177,4 +192,22 @@ test("worth never shows a negative share price", () => {
   expect(worth(12.345, "share", "USD")).toBe("$12.35");
   expect(worth(2e9, "equity", "TWD")).toBe("TWD 2 billion");
   expect(percent(0.0551)).toBe("5.5%");
+});
+
+test("saved assumptions load by themselves, and can be saved again and deleted", async () => {
+  kept = [set(7, "Careful", { tax_rate: 0.3 })];
+  open("/companies/1?tab=valuation");
+  await screen.findByText(/Using the assumptions you saved on Dec 20, 2026/);
+  expect(sent[0]).toEqual({ path: "/api/companies/1/valuation", body: { tax_rate: 0.3 } });
+  expect(screen.getByRole("main").textContent).toContain("Base case then: $105.00 a share. Price then: $99.00 on Dec 19, 2026.");
+  const field = await screen.findByLabelText("Base: Sales growth a year, years 1 to 5");
+  await userEvent.clear(field);
+  await userEvent.type(field, "12.5");
+  await waitFor(() => expect(screen.getByRole("main").textContent).toContain("then save them to keep them"));
+  await userEvent.type(screen.getByLabelText("Name, if you like"), "Hopeful");
+  await userEvent.click(screen.getByRole("button", { name: "Save my assumptions" }));
+  await screen.findByText(/Hopeful, Dec 20, 2026 \(in use\)/);
+  expect(sent.find((s) => s.path.endsWith("valuations"))!.body).toMatchObject({ name: "Hopeful", changes: { tax_rate: 0.3, base: { growth: 0.125 } } });
+  await userEvent.click(screen.getByRole("button", { name: /Delete Careful/ }));
+  await waitFor(() => expect(screen.queryByText(/Careful/)).toBeNull());
 });

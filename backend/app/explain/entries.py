@@ -644,6 +644,28 @@ ENTRIES = (
           "unrelated often fall together.",
           "Value of each holding × its assumed fall, added up",
           ("beta", "largest_fall")),
+    Entry("thesis", "Investment thesis", "idea",
+          "Your reason to own, or not own, a share, written down before you know how it ends.",
+          "Memory rewrites itself. A dated reason lets you judge your thinking later, not only "
+          "the result.",
+          "A good result can follow bad reasoning, and the other way round. Write the case "
+          "against as carefully as the case for.",
+          related=("assumption", "wrong_if")),
+    Entry("assumption", "Assumption", "idea",
+          "One thing that has to be true for your thesis to work, such as a margin staying "
+          "above 40%.",
+          "A small, checkable claim can be tested by the next report. A whole story cannot.",
+          "Only periods reported after you wrote it count, because what was already known proves "
+          "nothing. A few good quarters are weak proof.",
+          "Held in every period: supported. Held in none: contradicted. Mixed: partly supported, "
+          "or needs your review if the latest period failed", ("thesis", "wrong_if")),
+    Entry("wrong_if", "What would prove you wrong", "idea",
+          "A fact that would make you give up the idea, decided before it happens.",
+          "Once you own something, it is tempting to explain away bad news. A rule set in "
+          "advance is harder to ignore.",
+          "Pick something you could really see in a report. “If the price falls” is not a reason "
+          "by itself, because the price can fall while the business does well.",
+          related=("thesis", "assumption")),
     Entry("warn_low_pe", "Low price against earnings", "warning",
           "The price looks low next to last year's profit, compared with this company's own past.",
           "It can be a bargain. It can also mean buyers expect profit to fall.",

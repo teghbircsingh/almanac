@@ -105,3 +105,8 @@ export function worth(value: number, unit: "share" | "equity" | "business", curr
   if (value < 0) return "Below zero";
   return unit === "share" ? price(value) : bigMoney(value, currency);
 }
+
+/** The day of a saved moment, in this Mac's time zone. */
+export function dayOf(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-US", { dateStyle: "medium" });
+}

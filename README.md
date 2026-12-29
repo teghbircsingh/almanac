@@ -8,7 +8,7 @@ A private stock research app that runs on your own Mac. It downloads what compan
 
 ## What it does
 - **Company pages:** yearly and quarterly statements. Select any figure to see its filing, date and earlier versions.
-- **Valuation:** bear, base and bull cases, with a method that fits the type of business. You can change every assumption.
+- **Valuation:** bear, base and bull cases, with a method that fits the type of business. You can change every assumption and save your own.
 - **What the price implies:** the sales growth, or return on equity for banks, needed to justify today's price.
 - **Price against its own past:** today's price ratios next to the company's usual range.
 - **Research summary:** what changed, points for and against, and what is missing. Fixed rules write it, not AI.
@@ -20,7 +20,8 @@ A private stock research app that runs on your own Mac. It downloads what compan
 - **Metric warnings:** a note when a company's own figures suggest a number looks better than it is.
 - **Portfolio:** trades by hand or from a broker's CSV file, with gains and returns kept apart from deposits.
 - **Portfolio risk:** you against the same deposits in a market fund, the largest fall, swings, sectors, stress tests with their assumptions, and health checks.
-- **Obsidian notes:** company profiles, lessons and a guide to the app, written into a separate vault. Your own writing in those notes is never changed.
+- **Theses and journal:** why you own something or passed, locked as you wrote it. Each assumption is checked against later reports, with the filing beside it.
+- **Obsidian notes:** company profiles, your theses and journal, lessons and a guide to the app, written into a separate vault. Your own writing in those notes is never changed.
 - **Plain-language help:** a short explanation beside every metric.
 
 ## Ideas behind it
@@ -51,7 +52,7 @@ Run the tests:
 ```
 
 ## Where it stands
-Company research works from search to valuation. A first map shows how 12 AI and chip companies depend on each other. Research is saved as Obsidian notes. Pictures show where a company's money goes and how two companies compare. A portfolio page tracks trades, shows returns apart from deposits, and measures risk. Next is a research journal, then stock discovery, options and economic data. See the [roadmap](docs/TASKS.md) and [known issues](docs/ISSUES.md).
+Company research works from search to valuation. A first map shows how 12 AI and chip companies depend on each other. Research is saved as Obsidian notes. Pictures show where a company's money goes and how two companies compare. A portfolio page tracks trades, shows returns apart from deposits, and measures risk. Theses and a journal keep your reasons, and later reports test them. Next are a paper watchlist and lessons, then stock discovery, options and economic data. See the [roadmap](docs/TASKS.md) and [known issues](docs/ISSUES.md).
 
 **Learn more:** [How it works](docs/HOW_IT_WORKS.md) · [Financial methodology](docs/FINANCIAL_METHODOLOGY.md) · [Architecture](docs/ARCHITECTURE.md) · [Test results](docs/TEST_RESULTS.md)
 

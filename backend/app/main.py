@@ -32,12 +32,15 @@ from .explain import ENTRIES
 from .fundamentals.statements import statements
 from .ingest import alpaca, sec
 from .ingest.client import NoDataError, SourceError
+from .journal import api as journal_api
+from .journal.diary import JournalError
 from .logs import setup_logging
 from .market_hours import market_status
 from .metric_warnings import metric_warnings
 from .portfolio import api as portfolio_api
 from .portfolio.imports import ImportProblem
 from .portfolio.store import PortfolioError
+from .valuation import saved
 from .valuation.company import CalculatorInput, Changes, calculate, value_company
 from .valuation.engine import AssumptionError
 from .valuation.multiples import multiples
@@ -186,6 +189,10 @@ def create_app(config: Config | None = None) -> FastAPI:
     async def portfolio_problem(_: Request, error: PortfolioError) -> JSONResponse:
         return JSONResponse({"detail": str(error)}, 409)
 
+    @app.exception_handler(JournalError)
+    async def journal_problem(_: Request, error: JournalError) -> JSONResponse:
+        return JSONResponse({"detail": str(error)}, 409)
+
     @app.exception_handler(ImportProblem)
     async def import_problem(_: Request, error: ImportProblem) -> JSONResponse:
         return JSONResponse({"detail": str(error)}, 422)
@@ -331,6 +338,25 @@ def create_app(config: Config | None = None) -> FastAPI:
                 raise HTTPException(404, NOT_LOADED)
             return statements(conn, company_id, period, as_of.isoformat() if as_of else None)
 
+    @app.get("/api/companies/{company_id}/valuations")
+    def saved_valuations(company_id: int) -> list[dict]:
+        with db.session(config.db_path) as conn:
+            return saved.saved(conn, company_id)
+
+    @app.post("/api/companies/{company_id}/valuations", status_code=201)
+    def save_valuation(company_id: int, wanted: saved.SaveRequest) -> list[dict]:
+        with db.session(config.db_path) as conn:
+            if not saved.save(conn, company_id, wanted):
+                raise HTTPException(404, NOT_LOADED)
+            return saved.saved(conn, company_id)
+
+    @app.delete("/api/companies/{company_id}/valuations/{saved_id}")
+    def delete_valuation(company_id: int, saved_id: int) -> list[dict]:
+        with db.session(config.db_path) as conn:
+            if not saved.delete(conn, company_id, saved_id):
+                raise HTTPException(404, "That saved valuation no longer exists.")
+            return saved.saved(conn, company_id)
+
     # Nothing is saved by the routes below: they only calculate.
     @app.post("/api/companies/{company_id}/valuation")
     def company_valuation(company_id: int, changes: Changes) -> dict:
@@ -446,6 +472,7 @@ def create_app(config: Config | None = None) -> FastAPI:
 
     app.include_router(vault_api.routes(config))
     app.include_router(portfolio_api.routes(config))
+    app.include_router(journal_api.routes(config, lambda: vault_api.sync_soon(config)))
 
     @app.post("/api/tools/dcf")
     def dcf_calculator(given: CalculatorInput) -> dict:

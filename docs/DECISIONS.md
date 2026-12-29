@@ -230,3 +230,24 @@ tags:
 **Problem:** made-up shocks to rates or oil need numbers we cannot support.
 **Chosen:** falls you set yourself, plus three real falls replayed with today's holdings. A holding with no price from then is estimated from its beta and marked.
 **Good:** every number can be traced. **Bad:** the next crisis will not look like the last three.
+
+## 48. What you wrote cannot be changed (2026-12-28)
+**Problem:** after a share rises or falls, it is tempting to improve the old reasoning.
+**Chosen:** the database refuses to change or delete a thesis, an assumption or a journal entry. An update is a new version and needs a reason.
+**Alternatives:** editing with a history, which nobody reads.
+**Good:** an honest record. **Bad:** typing mistakes stay too.
+
+## 49. Only later reports count as evidence (2026-12-28)
+**Problem:** an assumption that fits figures you already saw proves nothing.
+**Chosen:** each assumption remembers the newest period known when it was written. Only later periods can support or contradict it.
+**Good:** no false comfort. **Bad:** a new thesis says "Too early to say" for months.
+
+## 50. Status comes from figures, not from you (2026-12-28)
+**Problem:** people explain away bad news.
+**Chosen:** where a figure can test a claim, the figure decides between supported, partly and contradicted. Your answer is shown beside it. It decides only when no figure can, or when a claim that held has just failed.
+**Good:** hard to fool yourself. **Bad:** the rule is blunt, and one odd year counts fully.
+
+## 51. Price and thesis are shown apart (2026-12-28)
+**Problem:** a rising price feels like proof, and a falling one like failure.
+**Chosen:** the verdict uses only the assumptions. The price change stands beside it, with a sentence when the two disagree.
+**Good:** teaches the difference. **Bad:** two answers to read instead of one.

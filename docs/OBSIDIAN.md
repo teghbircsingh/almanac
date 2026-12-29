@@ -3,7 +3,7 @@ title: Obsidian second brain
 note_type: design
 status: active
 created: 2026-12-24
-updated: 2026-12-27
+updated: 2026-12-28
 tags:
   - development
 ---
@@ -109,11 +109,12 @@ Until M7, notes update only while Almanac is open. M7 adds an optional macOS bac
 | M3 | One explanation file per metric, shown as in-app help | 14, 15 |
 | M3A ✓ | Relationship data that notes can link to | 13 |
 | M3B ✓ | Connect a vault, safe sync, privacy, conflicts, company profiles with their connections, Learn, App Guide and Development notes, settings panel | 2, 4, 9, 12, 13 (links), 14-16, 20-24, 26, 27 |
-| M4C, M4D | Journal and decision notes, lessons | 18 |
+| M4C ✓ | Thesis notes with updates and assumptions, one journal note per year | 10, 18 |
+| M4D | Decision reviews and lessons | 18 |
 | M5 | Discovery and alternative-data notes, What Changed, Mark as reviewed | 3, 11 |
 | M6 | Options research and options lessons | 14-16 |
 | M7 | Background service, full Home note, morning, evening and weekly briefs, macro notes, industry maps | 5-8, 13, 25 |
-| M8 | Thesis notes and addendums, retrospectives, monthly to annual reviews, research performance, knowledge checks, creative features | 8, 10, 17, 19, 28 |
+| M8 | Written memos, retrospectives, monthly to annual reviews, research performance, knowledge checks, creative features | 8, 10, 17, 19, 28 |
 | M9 | Vault failure tests, archiving, interview-ready project guide | 24, 27, 28 |
 
 Sections 1, 29 and 30 are goals and instructions that apply throughout.
@@ -135,6 +136,8 @@ Sections 1, 29 and 30 are goals and instructions that apply throughout.
 - **Company notes leave out competitive advantage and upcoming events.** No checked source exists for them yet. The note says so.
 - **"What I understand" is not inferred.** Learning summaries use quiz results and your own notes only.
 - **Original theses are locked in the database.** A vault file can always be edited, so the note is a copy and the database is the proof.
+- **One journal note per year, not one per decision.** Short entries read better together, and each has its own section.
+- **Thesis and journal notes say `generated_by: user`.** The words are yours; Almanac only copies them and adds figures. Dollar amounts stay out unless you switch them on.
 - **Coursework links** wait until the user lists their courses.
 
 ## Cost

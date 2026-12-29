@@ -5,7 +5,7 @@ import { Vault } from "./components/Vault";
 const note = { id: "almanac-a", name: "Alpha", type: "company", problem: null,
   updated_at: "2026-12-27T10:00:00Z", url: "obsidian://open?path=%2Fv%2FAlpha.md" };
 const connected = {
-  connected: true, path: "/v", paused: false, last_sync_at: "2026-12-27T10:00:00Z",
+  connected: true, path: "/v", paused: false, amounts: false, last_sync_at: "2026-12-27T10:00:00Z",
   last_error: null, last_result: { created: 1, updated: 2, unchanged: 3, problems: [] },
   notes: 6, bytes: 9000, recent: [note], deleted: [], held: [], conflicts: [],
   home_url: "obsidian://open?path=%2Fv%2FStart.md",
@@ -73,4 +73,6 @@ test("conflicts, deleted notes and pausing", async () => {
   expect(calls.at(-1)?.[0]).toBe("/api/vault/notes/almanac-a/recreate");
   await userEvent.click(screen.getByRole("button", { name: "Pause syncing" }));
   expect(calls.at(-1)).toEqual(["/api/vault/paused", { paused: true }]);
+  await userEvent.click(screen.getByLabelText(/Include the dollar amounts/));
+  expect(calls.at(-1)).toEqual(["/api/vault/amounts", { include: true }]);
 });

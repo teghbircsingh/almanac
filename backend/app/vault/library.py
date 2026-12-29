@@ -134,9 +134,10 @@ class _Shifted:
         return self.match.start() + self.shift
 
 
-def start(rated: list[dict], docs: list[tuple[str, str]], link) -> Note:
+def start(rated: list[dict], docs: list[tuple[str, str]], link, theses=()) -> Note:
     """The front page until the full command center arrives in M7."""
     from .company import cell, table
+    from .reasoning import thesis_lines
 
     welcome = """> [!summary] Almanac writes research here. Your own writing stays yours.
 
@@ -144,7 +145,7 @@ def start(rated: list[dict], docs: list[tuple[str, str]], link) -> Note:
 - If you edit a section Almanac wrote, it keeps your version and asks you in Settings.
 - Rename or move notes freely. A note you delete stays deleted until you ask for it again.
 - The folder `09 Personal` is yours alone. Make it when you want it.
-- Portfolio amounts are never written here unless you choose that in a later version."""
+- Dollar amounts are left out unless you switch them on in Settings."""
     companies = "## Companies\n\n" + (table(
         ["Company", "Long term", "Short term", "Price day"],
         [[link(r["id"], r["name"], "", True), cell(r["long"]), cell(r["short"]),
@@ -158,7 +159,10 @@ def start(rated: list[dict], docs: list[tuple[str, str]], link) -> Note:
     guides = "## App Guide\n\n" + "\n".join(
         f"- {link('almanac-guide-' + f['id'], f['title'])}: {f['what']}" for f in FEATURES
     )
-    blocks = {"welcome": welcome, "companies": companies, "learn": learned, "guide": guides}
+    blocks = {"welcome": welcome, "companies": companies}
+    if theses:
+        blocks["theses"] = "## Your Theses\n\n" + thesis_lines(theses, link)
+    blocks |= {"learn": learned, "guide": guides}
     if docs:
         blocks["development"] = "## Development\n\n" + "\n".join(
             f"- {link(i, title)}" for i, title in docs

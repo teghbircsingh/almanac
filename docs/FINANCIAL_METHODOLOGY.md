@@ -149,6 +149,14 @@ Code: `backend/app/outlook.py`. The cut-offs are judgment, set before the test o
 - **Stress tests:** value × fall, added up. Market fall: beta of each holding over the past year × the fall, never below −100%. Without 60 shared days, beta is taken as 1 and marked as a guess. Past falls run between the S&P 500's closing highs and lows: 2020-02-19 to 2020-03-23, 2022-01-03 to 2022-10-12, 2025-02-19 to 2025-04-08.
 - **Health limits:** one company 20%, one sector 40%, unknown 25%, cash 25%, fewer than 5 equal holdings, average correlation 0.6, beta 1.3, 10% below the high, a daily move over 3 times the usual of the last 60 days.
 
+## Testing an assumption
+- **What counts:** periods that ended after the newest period known when the assumption was written.
+- **At least, at most:** the reported value against your level. Equal counts as held.
+- **Rises, falls:** against the same period a year earlier (350 to 380 days), because quarters have seasons.
+- **Status:** supported if all known periods held, contradicted if none did, partly if some failed but the newest held. If it held before and the newest failed, it needs your review. Unknown periods do not count either way.
+- **Restated figures:** the newest version is used, and the page says so. The timeline uses the date of the first report about the period.
+- **Price since:** total return with splits and dividends, from the last close when you wrote the thesis. It never affects the status. A note appears when the price moved 10% or more.
+
 ## Traps to test
 - Arista's proxy statement gives net income as 3511, without the millions, and is filed after the annual report.
 - General Mills, BlackRock and Hershey have put part of their sales under the plain "Revenues" label. Mastercard's lower figure is real: it is after rebates.

@@ -10,8 +10,9 @@ from .. import market_hours, outlook, prices
 from ..companies import files_abroad
 from ..compare.statistics import aligned_returns, correlation
 from ..ingest.alpaca import MARKET_FUND, market_fund
+from ..journal.thesis import holdings_check
 from . import risk, store
-from .health import NOT_COVERED, health, ratings_check, unusual_move
+from .health import NOT_COVERED, health, ratings_check, unusual_move, urgent_first
 from .returns import ReturnError
 from .sectors import SECTORS
 from .sectors import sector as sector_of
@@ -274,6 +275,8 @@ def risk_view(conn: sqlite3.Connection, portfolio_id: int) -> dict:
             "correlation": _together(assets),
         }  # fmt: skip
         checks = health(holdings, exposure, measured, [], cash and cash / value, unusual)
+    if reasons := holdings_check(conn, holdings):
+        checks = urgent_first([*checks, reasons])
     return {
         "ready": True, "figures": measured, "exposure": exposure, "health": checks,
         "not_covered": NOT_COVERED, "missing": missing,

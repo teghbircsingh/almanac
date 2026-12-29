@@ -132,6 +132,14 @@ Passing tests prove only what they check. The first restore bug passed every tes
 
 **First in, first out (FIFO).** When you sell some shares, the oldest are counted as sold. This decides how much of your gain is realized.
 
+**Thesis.** Your reason to own a share, or not to, written before you know the result. A useful one says what would prove it wrong.
+
+**Assumption.** One claim the thesis needs, such as "gross margin stays above 40%". Almanac compares it with each later report and never with figures you had already seen.
+
+**Hindsight bias.** Once you know the result, it feels as if you had known all along. A locked note from before is the cure.
+
+**Append-only.** Records can be added but never changed or deleted. The database itself refuses, not only the buttons on the page.
+
 **CSV file.** A table saved as plain text, with commas between the columns. Every broker names the columns differently, so Almanac guesses and shows you the guess.
 
 **Query.** A question put to the database. Typing "apple" in search asks for every listing whose name or ticker matches, best match first.

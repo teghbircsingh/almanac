@@ -10,7 +10,6 @@ MUCH_CASH, FEW_HOLDINGS, ALIKE = 0.25, 5, 0.6
 BIG_BETA, BELOW_HIGH, UNUSUAL, USUAL_DAYS = 1.3, -0.10, 3, 60
 NOT_COVERED = (
     "Upcoming events, such as earnings dates: planned with the calendar.",
-    "Changes to your own reasons for owning something: planned with the journal.",
     "The same company held twice, directly and inside a fund: planned with the same-bet checker.",
 )
 
@@ -22,6 +21,11 @@ def _check(name: str, title: str, watch: bool | None, text: str, rule: str) -> d
 
 def _pct(value: float) -> str:
     return f"{abs(value):.0%}" if abs(value) >= 0.095 or not value else f"{abs(value):.1%}"
+
+
+def urgent_first(checks: list[dict]) -> list[dict]:
+    order = {"watch": 0, "unknown": 1, "good": 2}
+    return sorted(checks, key=lambda c: order[c["tone"]])
 
 
 def unusual_move(split_adjusted: list[float]) -> tuple[float, float] | None:
@@ -121,5 +125,4 @@ def health(holdings: list[dict], exposure: dict, risk: dict, missing: list[str],
         "No holding's latest daily move stands out.",
         f"Watch when the latest move is over {UNUSUAL} times its usual size over "
         f"{USUAL_DAYS} days."))  # fmt: skip
-    order = {"watch": 0, "unknown": 1, "good": 2}
-    return sorted(out, key=lambda c: order[c["tone"]])
+    return urgent_first(out)

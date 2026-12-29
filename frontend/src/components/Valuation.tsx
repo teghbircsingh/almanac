@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { type Scenario, type Used, useCalculation, type ValuationResult, type ValueCell } from "../api";
-import { bigMoney, calendarDate, percent, price, worth } from "../format";
+import { request, type SavedValuation, type Scenario, useApi, type Used, useCalculation, type ValuationResult, type ValueCell } from "../api";
+import { bigMoney, calendarDate, dayOf, percent, price, worth } from "../format";
+import { field } from "./data";
 import { Explain, useEntry } from "./Explain";
 import { NumberField } from "./Field";
 import { Multiples } from "./Multiples";
@@ -229,8 +230,117 @@ const SHORT: Record<string, string> = {
   terminal_growth: "Final growth",
 };
 
+/** The newest saved set is loaded first, so your work is still here next time. */
 export function Valuation({ companyId }: { companyId: number }) {
-  const [changes, setChanges] = useState<Changes>({});
+  const saved = useApi<SavedValuation[]>(`companies/${companyId}/valuations`);
+  if (!saved.data && !saved.error) return <Loading label="Loading your saved assumptions…" />;
+  return (
+    <Assumed
+      companyId={companyId}
+      sets={saved.data ?? []}
+      problem={saved.data ? null : saved.error}
+      onSets={saved.setData}
+    />
+  );
+}
+
+function SavedSets(props: {
+  companyId: number;
+  sets: SavedValuation[];
+  problem: string | null;
+  changes: Changes;
+  loaded: number | null;
+  onSets: (sets: SavedValuation[]) => void;
+  onLoad: (set: SavedValuation | null) => void;
+}) {
+  const [name, setName] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState<{ ok: boolean; text: string } | null>(
+    props.problem ? { ok: false, text: `Saved assumptions could not be loaded. ${props.problem}` } : null,
+  );
+  const path = `companies/${props.companyId}/valuations`;
+  async function run(act: () => Promise<SavedValuation[]>, done: (sets: SavedValuation[]) => void, text: string) {
+    setBusy(true);
+    try {
+      const next = await act();
+      props.onSets(next);
+      done(next);
+      setResult({ ok: true, text });
+    } catch (error) {
+      setResult({ ok: false, text: (error as Error).message });
+    } finally {
+      setBusy(false);
+    }
+  }
+  const middle = (s: SavedValuation) => s.result.worth?.base[1] ?? null;
+  return (
+    <Card title="Your saved assumptions">
+      <form
+        className="flex flex-wrap items-end gap-3"
+        onSubmit={(event) => {
+          event.preventDefault();
+          void run(
+            () => request<SavedValuation[]>(path, "POST", { name: name.trim() || null, changes: props.changes }),
+            (next) => {
+              setName("");
+              props.onLoad(next[0]);
+            },
+            "Saved. They load by themselves next time.",
+          );
+        }}
+      >
+        <label className="block min-w-0 flex-1 basis-56 font-medium">
+          Name, if you like
+          <input className={field} maxLength={60} autoComplete="off" value={name} onChange={(e) => setName(e.target.value)} />
+        </label>
+        <Button type="submit" disabled={busy}>{busy ? "Saving…" : "Save my assumptions"}</Button>
+      </form>
+      <p role="status" className={result?.ok === false ? "mt-2 text-negative" : "mt-2 text-positive"}>{result?.text}</p>
+      {props.sets.length > 0 && (
+        <ul className="divide-y divide-line">
+          {props.sets.map((s) => {
+            const title = `${s.name ?? "Saved assumptions"}, ${dayOf(s.saved_at)}`;
+            return (
+              <li key={s.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                <div className="min-w-0">
+                  <p className="font-medium wrap-anywhere">{title}{s.id === props.loaded && " (in use)"}</p>
+                  <p className="figures text-sm text-muted">
+                    {middle(s) !== null && s.result.unit
+                      ? `Base case then: ${worth(middle(s)!, s.result.unit, s.result.currency)}${s.result.unit === "share" ? " a share" : ""}. `
+                      : "No estimate then. "}
+                    {s.result.price && `Price then: ${price(s.result.price.close)} on ${calendarDate(s.result.price.day)}.`}
+                  </p>
+                </div>
+                <div className="flex gap-2">
+                  <Button tone="quiet" aria-label={`Use ${title}`} disabled={busy} onClick={() => props.onLoad(s)}>Use</Button>
+                  <Button
+                    tone="quiet"
+                    aria-label={`Delete ${title}`}
+                    disabled={busy}
+                    onClick={() => run(() => request<SavedValuation[]>(`${path}/${s.id}`, "DELETE"), () => s.id === props.loaded && props.onLoad(null), "Deleted. A thesis that used them keeps its own copy.")}
+                  >
+                    Delete
+                  </Button>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      <p className="text-sm text-muted">
+        Only what you changed is saved. The rest follows Almanac's starting values, which move with new reports. Other pages keep
+        using the starting values.
+      </p>
+    </Card>
+  );
+}
+
+function Assumed(props: { companyId: number; sets: SavedValuation[]; problem: string | null; onSets: (sets: SavedValuation[]) => void }) {
+  const { companyId } = props;
+  const [changes, setChanges] = useState<Changes>((props.sets[0]?.changes ?? {}) as Changes);
+  const [loaded, setLoaded] = useState<number | null>(props.sets[0]?.id ?? null);
+  const inUse = props.sets.find((s) => s.id === loaded);
+  const same = inUse && JSON.stringify(inUse.changes) === JSON.stringify(changes);
   const [resets, setResets] = useState(0);
   const [table, setTable] = useState(0);
   const { data: v, error, busy, retry } = useCalculation<ValuationResult>(
@@ -278,7 +388,11 @@ export function Valuation({ companyId }: { companyId: number }) {
         </label>
       </Card>
       <p role="status" className="text-sm text-muted">
-        {busy ? "Recalculating…" : "Estimates from the assumptions below. Change any of them. Changes are not saved."}
+        {busy
+          ? "Recalculating…"
+          : inUse && same
+            ? `Using the assumptions you saved on ${dayOf(inUse.saved_at)}.`
+            : "Estimates from the assumptions below. Change any of them, then save them to keep them."}
       </p>
       {error && (
         <div role="alert" className="rounded-card border border-negative px-5 py-4 text-negative">
@@ -328,6 +442,7 @@ export function Valuation({ companyId }: { companyId: number }) {
                     tone="quiet"
                     onClick={() => {
                       setChanges({});
+                      setLoaded(null);
                       setResets(resets + 1);
                     }}
                   >
@@ -386,6 +501,21 @@ export function Valuation({ companyId }: { companyId: number }) {
               </div>
             </Card>
           </div>
+          <SavedSets
+            companyId={companyId}
+            sets={props.sets}
+            problem={props.problem}
+            changes={changes}
+            loaded={same ? loaded : null}
+            onSets={props.onSets}
+            onLoad={(set) => {
+              setLoaded(set?.id ?? null);
+              if (!set) return;
+              setChanges(set.changes as Changes);
+              setTable(0);
+              setResets(resets + 1);
+            }}
+          />
           <Card title="What matters most" aside="Estimate">
             <p className="-mt-2 text-muted">
               The base case with two assumptions changed at a time. The underlined value is your

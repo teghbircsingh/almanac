@@ -1,11 +1,14 @@
 """Which notes should exist. New kinds of notes are added here."""
 
 import sqlite3
+from functools import cache
 
 from .. import outlook
 from ..config import Config
 from ..connections.notes import file_name
-from . import company, library
+from ..journal.diary import day_of
+from ..journal.thesis import view as thesis_view
+from . import company, library, reasoning
 from .guide import FEATURES
 from .sync import Spec
 
@@ -16,13 +19,39 @@ def plan(conn: sqlite3.Connection, config: Config) -> list[Spec]:
         "SELECT company_id, ticker FROM ticker_history JOIN securities ON securities.id = "
         "security_id WHERE valid_to IS NULL")}  # fmt: skip
     specs, people, seen = [], [], {}
+    of_company: dict[int, list[int]] = {}
+    for r in conn.execute("SELECT t.id, company_id FROM theses t JOIN securities s "
+                          "ON s.id = security_id ORDER BY t.id"):  # fmt: skip
+        of_company.setdefault(r["company_id"], []).append(r["id"])
+    names: dict[int, str] = {}
+    thesis = cache(lambda i: thesis_view(conn, i))
+
+    def theses(company_id: int) -> list[dict]:
+        return [thesis(i) for i in of_company.get(company_id, ())]
+
     for row in found:
         name = company.display_name(conn, row)
         people.append((row["id"], company.note_id(row), name))
+        names[row["id"]] = name
         other = f"{name} ({file_name(tickers.get(row['id']) or str(row['cik']))})"
         specs.append(Spec(
             company.note_id(row), "company", str(row["id"]), "02 Companies", (name, other),
-            lambda link, i=row["id"]: company.build(conn, i, link, seen),
+            lambda link, i=row["id"]: company.build(conn, i, link, seen, theses(i)),
+        ))  # fmt: skip
+    for company_id, ids in of_company.items():
+        for i in ids:
+            made, name = thesis(i)["created_at"], names[company_id]
+            title = f"{name} thesis {day_of(made)}"
+            specs.append(Spec(
+                reasoning.thesis_id(i, made), "thesis", str(i), "03 Theses", (title,),
+                lambda link, i=i, t=title: reasoning.thesis_note(thesis(i), t, conn, link),
+            ))  # fmt: skip
+    shown = conn.execute("SELECT amounts FROM vaults WHERE connected = 1").fetchone()
+    for year, entries in reasoning.by_year(conn, bool(shown and shown["amounts"])).items():
+        specs.append(Spec(
+            f"almanac-journal-{year}", "journal", year, "05 Portfolio and Journal",
+            (f"Journal {year}",),
+            lambda link, y=year, e=entries: reasoning.journal_note(y, e, conn, link),
         ))  # fmt: skip
     for category, (title, _) in library.SUBJECTS.items():
         specs.append(Spec(
@@ -51,7 +80,8 @@ def plan(conn: sqlite3.Connection, config: Config) -> list[Spec]:
             long, short = company.ratings(view)
             rated.append({"id": note_id, "name": name, "long": long, "short": short,
                           "price_on": view["price_on"]})  # fmt: skip
-        return library.start(rated, docs, link)
+        mine = [thesis(i) for ids in of_company.values() for i in ids]
+        return library.start(rated, docs, link, mine)
 
     specs.append(Spec("almanac-home-start", "home", "start", "00 Home", ("Start Here",), start))
     return specs
