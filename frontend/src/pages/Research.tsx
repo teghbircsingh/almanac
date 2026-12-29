@@ -7,9 +7,12 @@ import { Explain, ExplainProvider } from "../components/Explain";
 import { Toggle } from "../components/Toggle";
 import { Badge, Button, Change, EmptyState, Loading, Page, Problem } from "../components/ui";
 import { dayOf } from "../format";
+import { DecisionPage } from "../research/DecisionPage";
 import { Journal } from "../research/Journal";
+import { Lessons } from "../research/Lessons";
 import { ThesisForm } from "../research/ThesisForm";
 import { ThesisPage } from "../research/ThesisPage";
+import { Watchlist } from "../research/Watchlist";
 import { VerdictLabel } from "../research/words";
 
 /** One line per thesis, also used on the company page. */
@@ -77,20 +80,21 @@ function Theses() {
   );
 }
 
-const TABS = [["theses", "Theses"], ["journal", "Journal"]] as const;
+const TABS = [["theses", "Theses"], ["journal", "Journal"], ["watchlist", "Paper watchlist"], ["lessons", "Lessons"]] as const;
 
 export function Research() {
-  const { id } = useParams();
+  const { id, entry } = useParams();
   const [search, setSearch] = useSearchParams();
   if (id) return <ExplainProvider><ThesisPage key={id} id={id} /></ExplainProvider>;
-  const tab = search.get("tab") === "journal" ? "journal" : "theses";
+  if (entry) return <ExplainProvider><DecisionPage key={entry} id={entry} /></ExplainProvider>;
+  const tab = TABS.find(([name]) => name === search.get("tab"))?.[0] ?? "theses";
   return (
     <ExplainProvider>
-      <Page title="Research" intro="Your reasons, kept as you wrote them, and what has been reported since.">
+      <Page title="Research" intro="Your reasons, kept as you wrote them, and what has happened since.">
         <div className="mb-6">
-          <Toggle label="Section" value={tab} options={TABS} onChange={(next) => setSearch(next === "journal" ? { tab: next } : {})} />
+          <Toggle label="Section" value={tab} options={TABS} onChange={(next) => setSearch(next === "theses" ? {} : { tab: next })} />
         </div>
-        {tab === "journal" ? <Journal /> : <Theses />}
+        {tab === "journal" ? <Journal /> : tab === "watchlist" ? <Watchlist /> : tab === "lessons" ? <Lessons /> : <Theses />}
         <p className="mt-10 text-sm text-muted">Written memos and a track record of predictions are planned for later. They are not built yet.</p>
       </Page>
     </ExplainProvider>

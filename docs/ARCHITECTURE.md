@@ -32,6 +32,7 @@ One Python process on this Mac serves the interface and a JSON API at `127.0.0.1
 | Portfolio | `backend/app/portfolio/` | `ledger.py` and `returns.py` are pure math; `imports.py` reads broker files; `store.py` saves; `view.py` builds the page |
 | Portfolio risk | `backend/app/portfolio/` | `risk.py`, `stress.py`, `health.py` and `sectors.py` are pure rules and math; `risk_page.py` joins them with prices |
 | Theses and journal | `backend/app/journal/` | `measures.py` holds the pure rules that judge an assumption; `thesis.py` saves versions and builds the page; `diary.py` keeps the journal |
+| Look backs and lessons | `backend/app/journal/` | `aftermath.py` holds the pure rules for what followed; `decisions.py` joins them with prices and keeps reviews; `lessons.py` keeps lessons |
 | Connections | `backend/app/connections/` | Checked relationships, walking the map, saved maps; `shapes.py` arranges them in other views |
 | Metric warnings | `backend/app/metric_warnings.py` | Ten fixed rules over stored figures |
 | Help text | `backend/app/explain/` | One entry per line, metric or idea |
@@ -57,8 +58,9 @@ One Python process on this Mac serves the interface and a JSON API at `127.0.0.1
 - Every change to a portfolio is replayed before it is saved. An import preview does the real import and takes it back.
 - Risk, stress tests and health are worked out on request and never stored. Ratings beside holdings are kept in memory until their data or the day changes.
 - Prices you type are in `own_prices`, apart from downloaded ones. Imported files are not kept.
-- Theses, assumptions, reviews, journal entries, predictions and outcomes cannot be updated or deleted; the database refuses.
+- Theses, assumptions, reviews, journal entries, look backs, lessons, predictions and outcomes cannot be updated or deleted; the database refuses.
 - The status of an assumption is worked out on request from the statements and never stored. `known_to` holds the newest period known when it was written; only later ones count.
+- Results after a decision are worked out on request. A look back keeps a copy of the result of its day.
 - Real and hypothetical portfolios cannot be converted into each other.
 
 ## Obsidian

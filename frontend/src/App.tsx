@@ -110,6 +110,7 @@ export function App() {
           <Route path="/portfolio/:id" element={<Portfolio />} />
           <Route path="/research" element={<Research />} />
           <Route path="/research/theses/:id" element={<Research />} />
+          <Route path="/research/decisions/:entry" element={<Research />} />
           <Route path="/compare" element={<Compare />} />
           <Route
             path="/connections"

@@ -9,6 +9,7 @@ from .. import prices
 KINDS = {"bought": "Bought", "sold": "Sold", "passed": "Passed", "note": "Note"}
 PARTS = {
     "why": "Why", "expected": "What I expect to happen", "unsure": "What I am unsure about",
+    "drew": "What drew me to it", "catalysts": "Events that could matter",
     "evidence": "What influenced me", "feeling": "How I feel about it",
     "change_mind": "What would change my mind", "horizon": "How long I plan to hold or wait",
 }  # fmt: skip
@@ -24,7 +25,7 @@ def day_of(moment: str) -> str:
     return datetime.fromisoformat(moment).astimezone().date().isoformat()
 
 
-def _security(conn: sqlite3.Connection, ticker: str | None) -> int | None:
+def security(conn: sqlite3.Connection, ticker: str | None) -> int | None:
     row = ticker and conn.execute(
         "SELECT security_id FROM ticker_history WHERE ticker = ? AND valid_to IS NULL", (ticker,)
     ).fetchone()  # fmt: skip
@@ -48,7 +49,7 @@ def _late(day: str, written: str) -> int | None:
 
 
 def add(conn: sqlite3.Connection, wanted: dict) -> int:
-    security_id = _security(conn, wanted["ticker"])
+    security_id = security(conn, wanted["ticker"])
     if wanted["thesis_id"] is not None:
         row = conn.execute("SELECT security_id FROM theses WHERE id = ?",
                            (wanted["thesis_id"],)).fetchone()  # fmt: skip
@@ -59,9 +60,10 @@ def add(conn: sqlite3.Connection, wanted: dict) -> int:
     body = {k: wanted[k] for k in PARTS if wanted.get(k)}
     return conn.execute(
         "INSERT INTO journal_entries (kind, day, ticker, security_id, thesis_id, price, "
-        "price_day, amount, body_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        "price_day, amount, body_json, hold_months) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         (wanted["kind"], wanted["day"], wanted["ticker"], security_id, wanted["thesis_id"],
-         *_price(conn, security_id, wanted["day"]), wanted["amount"], json.dumps(body)),
+         *_price(conn, security_id, wanted["day"]), wanted["amount"], json.dumps(body),
+         wanted["hold_months"]),
     ).lastrowid  # fmt: skip
 
 
@@ -83,6 +85,7 @@ def entries(conn: sqlite3.Connection, amounts: bool = True, thesis_id: int | Non
     where = "" if thesis_id is None else "WHERE e.thesis_id = ?"
     rows = conn.execute(
         "SELECT e.id, e.written_at, e.kind, e.day, e.ticker, e.thesis_id, e.price, e.price_day, "
+        "e.security_id, e.hold_months, "
         f"e.body_json, {'e.amount' if amounts else 'NULL'} AS dollars, s.company_id, "
         "coalesce(c.name, s.name) AS name FROM journal_entries e "
         "LEFT JOIN securities s ON s.id = e.security_id "
@@ -92,6 +95,7 @@ def entries(conn: sqlite3.Connection, amounts: bool = True, thesis_id: int | Non
     return [{
         "id": r["id"], "written_at": r["written_at"], "kind": r["kind"], "day": r["day"],
         "ticker": r["ticker"], "name": r["name"], "company_id": r["company_id"],
+        "security_id": r["security_id"], "hold_months": r["hold_months"],
         "thesis_id": r["thesis_id"], "price": r["price"], "price_day": r["price_day"],
         "amount": r["dollars"], "body": json.loads(r["body_json"]),
         # Writing about a decision afterwards invites hindsight, so the gap is shown.

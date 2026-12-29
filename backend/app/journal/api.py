@@ -9,10 +9,11 @@ from typing import Annotated, Literal
 from fastapi import APIRouter, HTTPException
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
 
-from .. import db
+from .. import db, keychain, storage
 from ..config import Config
+from ..ingest import alpaca
 from ..portfolio.imports import tidy_ticker
-from . import diary, measures, thesis
+from . import decisions, diary, lessons, measures, thesis
 
 GONE = "That does not exist."
 
@@ -146,10 +147,13 @@ class EntryRequest(Strict):
     why: Long
     expected: Long | None = None
     unsure: Long | None = None
+    drew: Long | None = None
+    catalysts: Long | None = None
     evidence: Long | None = None
     feeling: Long | None = None
     change_mind: Long | None = None
     horizon: Long | None = None
+    hold_months: int | None = Field(default=None, ge=1, le=600)
 
     @model_validator(mode="after")
     def complete(self) -> "EntryRequest":
@@ -157,8 +161,8 @@ class EntryRequest(Strict):
             raise ValueError("Write why. That is the part you will want to read later.")
         if self.kind != "note" and not self.ticker:
             raise ValueError("Enter a ticker.")
-        if self.kind not in ("bought", "sold"):
-            self.amount = None
+        if self.kind == "note":
+            self.amount = self.hold_months = None
         return self
 
 
@@ -171,6 +175,44 @@ class Addition(Strict):
         if not self.text:
             raise ValueError("Write something first.")
         return self
+
+
+class DecisionReview(Strict):
+    quality: Literal["reasonable", "mixed", "weak", "unsure"]
+    luck: Literal["luck", "both", "reasons", "unsure"]
+    why: Long
+    reasoning: Long | None = None
+    ignored: Long | None = None
+    drivers: Long | None = None
+    missed: Long | None = None
+    company: Long | None = None
+    case: Long | None = None
+    again: Long | None = None
+
+    @model_validator(mode="after")
+    def reason(self) -> "DecisionReview":
+        if not self.why:
+            raise ValueError("Say why you judge the decision this way.")
+        return self
+
+
+class Lesson(Strict):
+    topic: Literal["reasoning", "information", "valuation", "patience", "feelings", "luck", "other"]
+    text: Long
+    next_time: Long | None = None
+    entry_id: int | None = None
+
+    @model_validator(mode="after")
+    def some(self) -> "Lesson":
+        if not self.text:
+            raise ValueError("Write the lesson first.")
+        self.next_time = self.next_time or None
+        return self
+
+
+class LessonNote(Strict):
+    text: Line
+    retired: bool = False
 
 
 def routes(config: Config, changed: Callable[[], object]) -> APIRouter:
@@ -248,6 +290,68 @@ def routes(config: Config, changed: Callable[[], object]) -> APIRouter:
             if not diary.add_later(conn, entry_id, wanted.text, wanted.mistake):
                 raise HTTPException(404, GONE)
             result = diary.entries(conn)
+        changed()
+        return result
+
+    @router.get("/decisions")
+    def list_decisions() -> list[dict]:
+        with db.session(config.db_path) as conn:
+            return decisions.listing(conn)
+
+    @router.get("/decisions/{entry_id}")
+    def see_decision(entry_id: int) -> dict:
+        try:
+            with db.session(config.db_path) as conn:
+                return decisions.view(conn, entry_id)
+        except decisions.Missing:
+            raise HTTPException(404, GONE) from None
+
+    @router.post("/decisions/{entry_id}/reviews", status_code=201)
+    def add_look_back(entry_id: int, wanted: DecisionReview) -> dict:
+        try:
+            with db.session(config.db_path) as conn:
+                decisions.review(conn, entry_id, wanted.model_dump())
+                result = decisions.view(conn, entry_id)
+        except decisions.Missing:
+            raise HTTPException(404, GONE) from None
+        changed()
+        return result
+
+    @router.post("/decisions/prices")
+    def get_prices() -> dict:
+        """Only when asked, because it tells Alpaca which tickers interest you."""
+        with db.session(config.db_path) as conn:
+            wanted, unknown = decisions.shares(conn)
+        loaded, problems = alpaca.load_many(config, wanted)
+        if not any(p.startswith("Stopped") for p in problems):
+            try:
+                alpaca.load_market(config)
+            except (alpaca.SourceError, storage.StorageLimitError,
+                    keychain.KeychainError) as error:  # fmt: skip
+                problems.append(f"{alpaca.MARKET_FUND[0]}: {error}")
+        problems += [f"{t}: download this company first, under Companies." for t in unknown]
+        changed()
+        return {"loaded": loaded, "problems": problems}
+
+    @router.get("/lessons")
+    def list_lessons() -> list[dict]:
+        with db.session(config.db_path) as conn:
+            return lessons.listing(conn)
+
+    @router.post("/lessons", status_code=201)
+    def add_lesson(wanted: Lesson) -> list[dict]:
+        with db.session(config.db_path) as conn:
+            lessons.add(conn, wanted.model_dump())
+            result = lessons.listing(conn)
+        changed()
+        return result
+
+    @router.post("/lessons/{lesson_id}/notes", status_code=201)
+    def add_lesson_note(lesson_id: int, wanted: LessonNote) -> list[dict]:
+        with db.session(config.db_path) as conn:
+            if not lessons.note(conn, lesson_id, wanted.text, wanted.retired):
+                raise HTTPException(404, GONE)
+            result = lessons.listing(conn)
         changed()
         return result
 

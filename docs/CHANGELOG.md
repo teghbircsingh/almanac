@@ -9,6 +9,16 @@ tags:
 ---
 # Changelog
 
+## 0.12.0 (2026-12-28): paper watchlist, look backs and lessons, M4D
+- **What changed:** Research has two new tabs. Paper watchlist lists companies you decided not to buy, with your reasons and the price that day. Lessons keeps what you learned. Every decision in your journal has a page that shows what the share did after a week, 1, 3 and 6 months, a year and the time you planned, beside a market fund.
+- **Why:** a missed gain is not always a bad decision, and a missed loss not always a good one. You judge the decision first, and only then see the result.
+- **What you can do now:** open Research, then Paper watchlist, and add a company you passed on. Restart Almanac first.
+- **Permanent:** look backs and lessons cannot be edited or deleted. A look back keeps the result as it stood that day. A lesson can be marked as no longer true.
+- **Privacy:** Get latest prices sends the tickers of your decisions, and SPY, to Alpaca, only when you press it.
+- **Obsidian:** one note of decision reviews per year and one note for lessons, linked to your journal.
+- **Database:** migration `0008` adds the planned time, decision reviews and lessons.
+- **Limits:** see [Issues](ISSUES.md) 67 to 70.
+
 ## 0.11.0 (2026-12-28): theses, assumptions and a journal, M4C
 - **What changed:** the Research page works. A thesis holds your idea, the evidence for and against, and what would prove you wrong. You can tie each assumption to a reported figure, and Almanac checks it against every later report. The journal records why you bought, sold or passed. The Valuation tab can save your assumptions.
 - **Why:** memory changes to fit the result. What you wrote beforehand does not.

@@ -32,6 +32,7 @@ Muted, positive, negative and gold are darker than the original brief so text re
 - **Portfolio chart:** value is a solid accent line, money put in a dashed gray one. Missing prices leave a gap. The market fund is a long-dashed gold line. All these charts share `LineChart.tsx`.
 - **Checks:** an icon and a word, watch, unknown or fine. What needs attention stands open; the rest is one click away.
 - **Assumption status:** an icon and a word: check supported, dashed circle partly, cross contradicted, clock too early, question mark unknown, triangle needs your review. A line through the text means dropped.
+- **Results of a decision:** folded until you judge the decision, never sorted by gain, and always beside the market.
 - **Writing forms:** stand on the page, not in a dialog, so a stray click cannot lose long text. They say what cannot be undone before the button.
 - **Correlation charts:** the line chart always runs from −1 to 1, so a small wobble cannot look dramatic.
 - **Map:** solid line direct, long dashes indirect, gold dots ended. Arrow points to who receives. Thickness only for a disclosed share. Undisclosed parties have a dashed border and a question mark. Small text stays readable: the map zooms to the company you open and does not shrink everything.

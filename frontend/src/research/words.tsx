@@ -11,6 +11,17 @@ export const TESTS: Record<Test, string> = {
   rises: "is higher than a year earlier",
   falls: "is lower than a year earlier",
 };
+export const PARTS: Record<string, string> = {
+  why: "Why",
+  drew: "What drew me to it",
+  expected: "What I expect to happen",
+  unsure: "What I am unsure about",
+  catalysts: "Events that could matter",
+  evidence: "What influenced me",
+  feeling: "How I feel about it",
+  change_mind: "What would change my mind",
+  horizon: "How long I plan to hold or wait",
+};
 /** What you can answer yourself. "Needs your review" is a question, not an answer. */
 export const ANSWERS: [AssumptionStatus, string][] = [
   ["supported", "Supported"],

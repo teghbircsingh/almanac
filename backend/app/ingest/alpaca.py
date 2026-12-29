@@ -11,7 +11,7 @@ from datetime import UTC, date, datetime, timedelta
 from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
 
-from .. import db, keychain
+from .. import db, keychain, storage
 from ..config import Config
 from .client import (
     ALPACA,
@@ -167,6 +167,23 @@ def load_market(config: Config) -> None:
 def load_security(config: Config, security_id: int, ticker: str) -> None:
     """Prices of anything in a portfolio, such as a fund. Only the ticker is sent."""
     _load(config, lambda conn: (security_id, ticker), "")
+
+
+def load_many(config: Config, wanted: dict[int, str]) -> tuple[int, list[str]]:
+    """Several, by security id. One without prices is skipped; any other problem stops."""
+    problems, loaded = [], 0
+    for security_id, ticker in sorted(wanted.items(), key=lambda item: item[1]):
+        try:
+            load_security(config, security_id, ticker)
+            loaded += 1
+        except NoDataError as error:
+            if str(error) == NO_KEYS:
+                raise
+            problems.append(f"{ticker}: {error}")
+        except (SourceError, storage.StorageLimitError, keychain.KeychainError) as error:
+            problems.append(f"Stopped at {ticker}: {error}")
+            break
+    return loaded, problems
 
 
 def _load(

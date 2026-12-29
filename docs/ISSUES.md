@@ -76,6 +76,10 @@ tags:
 | 64 | Your own text goes into Obsidian as written, including any amount you type in it | Medium | `vault/reasoning.py` | Accepted; the forms and Settings say so |
 | 65 | Assumptions are checked against downloaded reports only. Without Check for updates on the company page, a new report goes unnoticed | Medium | `journal/` | Open; the page shows the newest period used. Automatic updates planned for M7 |
 | 66 | An unsaved thesis is lost if you leave the page while writing | Low | `research/ThesisForm.tsx` | Open |
+| 67 | Get latest prices for decisions has been tested only with stand-in answers, not with a real Alpaca account | Medium | `journal/api.py` | Open; press it on the Paper watchlist to try it |
+| 68 | After a spin-off, a share's later result looks worse than it was (see 34) | Medium | `journal/aftermath.py` | Open; the page says so when it happened |
+| 69 | The market fund holds 500 large US companies, so it is a rough yardstick for small or foreign ones | Low | `journal/aftermath.py` | Accepted; the help text says so |
+| 70 | Almanac does not remind you outside the Research page when a decision is ready for a look back | Low | `research/Watchlist.tsx` | Open; reminders fit with the briefs in M7 |
 
 ## Fixed issues
 **19. Lost assumptions (2026-12-28).** The Valuation tab now saves what you changed. The newest saved set loads by itself, with its date shown. If saved sets cannot be loaded, the page says so and shows the starting values.

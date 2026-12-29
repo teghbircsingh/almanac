@@ -9,6 +9,28 @@ tags:
 ---
 # Test results
 
+## 2026-12-28, M4D paper watchlist and lessons: all passing
+| Check | Result |
+|---|---|
+| Backend tests | 628 passed (29 new) |
+| Interface tests | 116 passed (8 new) |
+| Lint, format, type check, production build | Clean |
+
+| Requirement | How it was checked |
+|---|---|
+| Later results include splits and dividends | By hand, and against an account followed day by day with exact fractions in 40 random histories |
+| Beside a benchmark | The share and the fund use the same two days; a missing day gives no comparison |
+| Dates | Month ends, leap years, weekends, prices that stop early, gaps |
+| No hindsight blame | The words for a missed gain and a missed loss; the result stays folded until the decision is judged |
+| Reviews and lessons are permanent | Direct attempts to change or delete them in the database are refused |
+| Obsidian | Notes in temporary vaults, without amounts |
+
+**Used in the running app (a throwaway database):** a made-up decision to pass on NVIDIA one week before its 10-for-1 split in June 2024. One week and one month later match a sum by hand from the raw prices (5.90% and 11.56%). Also a look back, a lesson, a sold share, an unknown ticker and a temporary vault. At 1211 pixels and phone width. No browser errors.
+
+**Found by using it, then fixed:** on a phone the market columns were out of sight. The page also spoke of a planned time when there was none.
+
+**Not tested:** Get latest prices with real keys, and the real market fund (the test database holds a made-up one). Safari and screen readers.
+
 ## 2026-12-28, M4C theses and journal: all passing
 | Check | Result |
 |---|---|

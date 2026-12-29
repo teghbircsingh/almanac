@@ -666,6 +666,27 @@ ENTRIES = (
           "Pick something you could really see in a report. “If the price falls” is not a reason "
           "by itself, because the price can fall while the business does well.",
           related=("thesis", "assumption")),
+    Entry("paper_watchlist", "Paper watchlist", "idea",
+          "Companies you looked at and did not buy, with your reasons and the price that day.",
+          "People remember the one that got away and forget the ones that sank. A full list "
+          "shows both.",
+          "It only holds what you wrote down. If you add only the winners you missed, it will "
+          "mislead you.",
+          related=("decision_quality", "against_market", "thesis")),
+    Entry("decision_quality", "Decision and result", "idea",
+          "How sensible a choice was, given what you knew then. The result is a separate matter.",
+          "Chance decides a lot, above all over months. Judging only by results teaches the "
+          "wrong lessons.",
+          "Once you know the result, it feels as if it had been obvious. That is why Almanac "
+          "asks about the decision first.",
+          related=("paper_watchlist", "against_market", "thesis")),
+    Entry("against_market", "Compared with the market", "idea",
+          "The share's return minus the return of a fund that follows 500 large US companies.",
+          "If everything rose 20%, a share that rose 20% did nothing special.",
+          "The fund is not a perfect match for a small or foreign company. Neither return "
+          "counts taxes or trading costs.",
+          "Share's return − SPY's return, over the same days, with splits and dividends",
+          ("paper_watchlist", "decision_quality")),
     Entry("warn_low_pe", "Low price against earnings", "warning",
           "The price looks low next to last year's profit, compared with this company's own past.",
           "It can be a bargain. It can also mean buyers expect profit to fall.",

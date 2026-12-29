@@ -157,6 +157,14 @@ Code: `backend/app/outlook.py`. The cut-offs are judgment, set before the test o
 - **Restated figures:** the newest version is used, and the page says so. The timeline uses the date of the first report about the period.
 - **Price since:** total return with splits and dividends, from the last close when you wrote the thesis. It never affects the status. A note appears when the price moved 10% or more.
 
+## After a decision
+- **Start:** the last close on or before the day of the decision, at most 7 days older.
+- **Ends:** the last close on or before 1 week, 1, 3 and 6 months, 1 year and the planned time after that day. A month later means the same day of the month, or its last day.
+- **Return:** total return with splits and dividends, as under Adjusted prices. Taxes and trading costs are left out.
+- **Against the market:** the share's return minus SPY's between the same two closes, in percentage points. Unavailable if SPY lacks either day.
+- **Words beside a look back:** under 5 points of difference, the result says little. Under a year, chance decides most of it. For a share you passed on or sold, falling behind the market counts as going your way. These limits are rules of thumb.
+- **When to look back:** after the planned time, or a year without one.
+
 ## Traps to test
 - Arista's proxy statement gives net income as 3511, without the millions, and is filed after the annual report.
 - General Mills, BlackRock and Hershey have put part of their sales under the plain "Revenues" label. Mastercard's lower figure is real: it is after rebates.

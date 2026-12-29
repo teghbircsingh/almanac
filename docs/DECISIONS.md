@@ -251,3 +251,20 @@ tags:
 **Problem:** a rising price feels like proof, and a falling one like failure.
 **Chosen:** the verdict uses only the assumptions. The price change stands beside it, with a sentence when the two disagree.
 **Good:** teaches the difference. **Bad:** two answers to read instead of one.
+
+## 52. The paper watchlist is made of journal entries (2026-12-28)
+**Problem:** a second list of companies you passed on could disagree with the journal.
+**Chosen:** an entry of the kind "passed" is the watchlist item. It gained what drew you to it, coming events and a planned time.
+**Alternatives:** the empty `watchlist` table from the start, which has no room for reasons and allows one entry per company. It waits for companies you follow in M5.
+**Good:** written once, locked once. **Bad:** a bare "watch this" without a reason is not possible yet.
+
+## 53. Judge the decision before seeing the result (2026-12-28)
+**Problem:** once you know the result, the decision looks better or worse than it was.
+**Chosen:** the list and the page keep results folded until you have judged the decision. You can open them anyway. The list goes by date, never by gain.
+**Alternatives:** gains in the list, as most apps do, which feeds the fear of missing out.
+**Good:** fairer lessons. **Bad:** one more click, and you may know the price already.
+
+## 54. Later results are measured on equal days (2026-12-28)
+**Problem:** a share and a fund with different last days cannot be compared.
+**Chosen:** both run from the same close to the same close, with dividends reinvested. If the fund lacks one of the two days, the comparison is unavailable. A price more than a week old is never used.
+**Good:** an honest difference. **Bad:** more gaps when prices are not up to date.

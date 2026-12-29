@@ -138,6 +138,10 @@ Passing tests prove only what they check. The first restore bug passed every tes
 
 **Hindsight bias.** Once you know the result, it feels as if you had known all along. A locked note from before is the cure.
 
+**Decision and result.** A sensible choice can end badly, and a careless one can end well, because chance plays a part. Almanac asks you to judge the choice first and shows the result afterwards.
+
+**Benchmark.** Something simple to compare with. If a share rose 20% while the whole market rose 25%, passing on it cost you nothing. Almanac uses a fund of 500 large US companies.
+
 **Append-only.** Records can be added but never changed or deleted. The database itself refuses, not only the buttons on the page.
 
 **CSV file.** A table saved as plain text, with commas between the columns. Every broker names the columns differently, so Almanac guesses and shows you the guess.

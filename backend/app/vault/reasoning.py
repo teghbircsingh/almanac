@@ -1,4 +1,5 @@
-"""Notes made from the user's own reasoning: one per thesis, and one journal per year.
+"""Notes made from the user's own reasoning: one per thesis, one journal and
+one note of decision reviews per year, and one for lessons.
 
 The database keeps the originals and refuses to change them. These notes are copies. A dollar
 amount is read from the database only when the user asked for amounts in the vault.
@@ -8,12 +9,14 @@ import re
 import sqlite3
 from datetime import date
 
-from ..journal import diary
+from ..journal import decisions, diary
+from ..journal.aftermath import period_name
 from ..journal.diary import day_of
 from ..journal.thesis import FIELDS
 from ..research import money, percent
 from .blocks import Note
 from .company import APP, _callout, _document, _value, cell, note_id, table
+from .library import _link_text
 
 TESTS = {"at_least": "at least", "at_most": "at most", "rises": "higher than a year earlier",
          "falls": "lower than a year earlier"}  # fmt: skip
@@ -220,9 +223,17 @@ def by_year(conn: sqlite3.Connection, amounts: bool) -> dict[str, list[dict]]:
     return out
 
 
-def _entry(e: dict, conn: sqlite3.Connection, link) -> str:
-    what = " ".join(filter(None, (diary.KINDS[e["kind"]], e["ticker"])))
-    out = [f"## {e['day']}: {what}", ""]
+def _heading(e: dict) -> str:
+    return f"{e['day']}: " + " ".join(filter(None, (diary.KINDS[e["kind"]], e["ticker"])))
+
+
+def _to_entry(e: dict, link) -> str:
+    year = e["day"][:4]
+    return link(f"almanac-journal-{year}", _heading(e), _link_text(_heading(e)))
+
+
+def _entry(e: dict, conn: sqlite3.Connection, link, looked_back) -> str:
+    out = [f"## {_heading(e)}", ""]
     if e["mistake"]:
         out += ["> [!warning] You marked this entry as a mistake.", ""]
     company = e["company_id"] and conn.execute(
@@ -233,13 +244,20 @@ def _entry(e: dict, conn: sqlite3.Connection, link) -> str:
     if e["price"]:
         out.append(f"- **Price:** ${e['price']:,.2f}, close on {e['price_day']}")
     if e["amount"]:
-        out.append(f"- **Amount:** ${float(e['amount']):,.2f}")
+        label = "Imagined amount" if e["kind"] == "passed" else "Amount"
+        out.append(f"- **{label}:** ${float(e['amount']):,.2f}")
+    if e["hold_months"]:
+        out.append(f"- **Planned time:** {period_name(e['hold_months'])}")
     if e["thesis_id"]:
         made = conn.execute("SELECT created_at FROM theses WHERE id = ?",
                             (e["thesis_id"],)).fetchone()[0]  # fmt: skip
         out.append(f"- **Thesis:** {link(thesis_id(e['thesis_id'], made), day_of(made))}")
     if e["days_late"]:
         out.append(f"- **Written:** {day_of(e['written_at'])}, {e['days_late']} days afterwards")
+    years = sorted({day_of(r["written_at"])[:4] for r in looked_back})
+    if years:
+        out.append("- **Looked back:** " + ", ".join(
+            link(f"almanac-reviews-{y}", f"Decision reviews {y}") for y in years))  # fmt: skip
     for key, title in diary.PARTS.items():
         if key in e["body"]:
             out += ["", f"**{title}**", "", _own(e["body"][key])]
@@ -248,14 +266,82 @@ def _entry(e: dict, conn: sqlite3.Connection, link) -> str:
     return "\n".join(out)
 
 
-def journal_note(year: str, entries: list[dict], conn: sqlite3.Connection, link) -> Note:
+def journal_note(year: str, entries: list[dict], conn: sqlite3.Connection, link, reviews) -> Note:
     blocks = {"about": "> [!summary] Why you decided what you did, in your own words.\n\n"
                        "Entries are locked in Almanac. Add later thoughts there, or below under "
                        "My Personal Notes."}  # fmt: skip
     for e in entries:
-        blocks[f"entry-{e['id']}-{_stamp(e['written_at'])}"] = _entry(e, conn, link)
+        blocks[f"entry-{e['id']}-{_stamp(e['written_at'])}"] = _entry(
+            e, conn, link, reviews.get(e["id"], ())
+        )
     today, title = date.today().isoformat(), f"Journal {year}"
     return Note(title, {
         "id": f"almanac-journal-{year}", "title": title, "note_type": "journal", "created": today,
         "updated": today, "generated_by": "user", "tags": ["journal"],
+    }, _dollars(blocks))  # fmt: skip
+
+
+# --- looking back, and lessons ---
+
+
+def reviews_by_year(reviews: dict[int, list[dict]]) -> dict[str, list[dict]]:
+    out: dict[str, list[dict]] = {}
+    for r in sorted((r for rows in reviews.values() for r in rows), key=lambda r: r["id"]):
+        out.setdefault(day_of(r["written_at"])[:4], []).append(r)
+    return out
+
+
+def _review(r: dict, e: dict, link) -> str:
+    out = [f"## {day_of(r['written_at'])}: Looking Back at {e['ticker']}", "",
+           f"- **Decision:** {_to_entry(e, link)}",
+           f"- **The decision, judged by you:** {r['quality_label']}",
+           f"- **What decided the result, in your view:** {r['luck_label']}"]  # fmt: skip
+    if found := r["result"]:
+        market = "unavailable" if found["market"] is None else percent(found["market"])
+        out.append(f"- **The share, {found['from']} to {found['to']}:** {percent(found['value'])}, "
+                   f"splits and dividends included. The market fund: {market}.")  # fmt: skip
+    out += ["", r["apart"]]
+    for key, title in decisions.QUESTIONS.items():
+        if key in r["body"]:
+            out += ["", f"**{title}**", "", _own(r["body"][key])]
+    return "\n".join(out)
+
+
+def reviews_note(year: str, rows: list[dict], entries: dict[int, dict], link) -> Note:
+    blocks = {"about": "> [!summary] How your decisions look later. The decision and its result "
+                       "are judged apart.\n\nThe results are as they stood on the day of each "
+                       "review."}  # fmt: skip
+    for r in rows:
+        blocks[f"review-{r['id']}-{_stamp(r['written_at'])}"] = _review(
+            r, entries[r["entry_id"]], link)  # fmt: skip
+    today, title = date.today().isoformat(), f"Decision reviews {year}"
+    return Note(title, {
+        "id": f"almanac-reviews-{year}", "title": title, "note_type": "decision_review",
+        "created": today, "updated": today, "generated_by": "user", "tags": ["journal"],
+    }, _dollars(blocks))  # fmt: skip
+
+
+def _lesson(x: dict, link) -> str:
+    out = [f"## {day_of(x['written_at'])}: {x['topic_label']}", ""]
+    if x["retired"]:
+        out += ["> [!warning] You no longer hold this to be true.", ""]
+    out += [_own(x["text"])]
+    if x["next_time"]:
+        out += ["", "**Next time**", "", _own(x["next_time"])]
+    if x["entry"]:
+        out += ["", f"Learned from {_to_entry(x['entry'], link)}."]
+    for n in x["notes"]:
+        out += ["", f"**Added {day_of(n['written_at'])}**", "", _own(n["text"])]
+    return "\n".join(out)
+
+
+def lessons_note(rows: list[dict], link) -> Note:
+    blocks = {"about": "> [!summary] What your own decisions taught you, in your own words.\n\n"
+                       "Locked in Almanac. If one stops being true, say so there."}  # fmt: skip
+    for x in sorted(rows, key=lambda x: x["id"]):
+        blocks[f"lesson-{x['id']}-{_stamp(x['written_at'])}"] = _lesson(x, link)
+    today = date.today().isoformat()
+    return Note("Lessons learned", {
+        "id": "almanac-lessons", "title": "Lessons learned", "note_type": "lessons",
+        "created": today, "updated": today, "generated_by": "user", "tags": ["journal"],
     }, _dollars(blocks))  # fmt: skip

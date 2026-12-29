@@ -8,10 +8,9 @@ from typing import Annotated, Literal
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from .. import db, keychain, storage
+from .. import db
 from ..config import Config
 from ..ingest import alpaca
-from ..ingest.client import NoDataError, SourceError
 from . import store
 from .imports import tidy_ticker
 from .risk_page import ratings, risk_view, stress_view
@@ -261,18 +260,7 @@ def routes(config: Config) -> APIRouter:
             need(conn, portfolio_id)
             wanted = {r["security_id"]: r["ticker"] for r in store.rows(conn, portfolio_id)
                       if r["kind"] == "buy"}  # fmt: skip
-        problems, loaded = [], 0
-        for security_id, ticker in sorted(wanted.items(), key=lambda item: item[1]):
-            try:
-                alpaca.load_security(config, security_id, ticker)
-                loaded += 1
-            except NoDataError as error:
-                if str(error) == alpaca.NO_KEYS:
-                    raise
-                problems.append(f"{ticker}: {error}")
-            except (SourceError, storage.StorageLimitError, keychain.KeychainError) as error:
-                problems.append(f"Stopped at {ticker}: {error}")
-                break
+        loaded, problems = alpaca.load_many(config, wanted)
         with db.session(config.db_path) as conn:
             return {"loaded": loaded, "problems": problems, "view": view(conn, portfolio_id)}
 

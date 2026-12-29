@@ -6,17 +6,10 @@ import { Dialog } from "../components/Dialog";
 import { Badge, Button, Card, Loading, Problem } from "../components/ui";
 import { calendarDate, dayOf, price } from "../format";
 import { Area, Words } from "./Text";
-import { KINDS } from "./words";
+import { FromLessons } from "./Lessons";
+import { KINDS, PARTS } from "./words";
 
-const PARTS: Record<string, string> = {
-  why: "Why",
-  expected: "What I expect to happen",
-  unsure: "What I am unsure about",
-  evidence: "What influenced me",
-  feeling: "How I feel about it",
-  change_mind: "What would change my mind",
-  horizon: "How long I plan to hold or wait",
-};
+const PLANS = [[1, "1 month"], [3, "3 months"], [6, "6 months"], [12, "1 year"], [24, "2 years"], [36, "3 years"], [60, "5 years"], [120, "10 years"]] as const;
 const WHY: Record<JournalKind, string> = {
   bought: "Why did you buy?",
   sold: "Why did you sell?",
@@ -28,7 +21,10 @@ function Write({ onSaved, onCancel }: { onSaved: (entries: JournalEntry[]) => vo
   const [search] = useSearchParams();
   const companies = useApi<Company[]>("companies");
   const theses = useApi<ThesisRow[]>("theses");
-  const [kind, setKind] = useState<JournalKind>("bought");
+  const [kind, setKind] = useState<JournalKind>(() => {
+    const asked = search.get("kind");
+    return asked && asked in KINDS ? (asked as JournalKind) : "bought";
+  });
   const [ticker, setTicker] = useState(search.get("ticker") ?? "");
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
@@ -49,6 +45,7 @@ function Write({ onSaved, onCancel }: { onSaved: (entries: JournalEntry[]) => vo
           day: form.get("day"),
           ticker: ticker.trim() || null,
           thesis_id: Number(form.get("thesis_id")) || null,
+          hold_months: Number(form.get("hold_months")) || null,
           amount: text("amount")?.replace(/[$,\s]/g, "") ?? null,
           ...Object.fromEntries(Object.keys(PARTS).map((k) => [k, k === "why" ? String(form.get(k) ?? "") : text(k)])),
         }),
@@ -84,11 +81,20 @@ function Write({ onSaved, onCancel }: { onSaved: (entries: JournalEntry[]) => vo
               {companies.data?.map((c) => c.ticker && <option key={c.id} value={c.ticker}>{c.name}</option>)}
             </datalist>
           </label>
-          {(kind === "bought" || kind === "sold") && (
+          {kind !== "note" && (
             <label className="block font-medium">
-              Amount in dollars
+              {kind === "passed" ? "Imagined amount in dollars" : "Amount in dollars"}
               <input name="amount" className={`${field} figures`} inputMode="decimal" autoComplete="off" placeholder="Optional" />
               <span className="text-sm font-normal text-muted">Stays on this Mac. Left out of Obsidian unless you change that in Settings.</span>
+            </label>
+          )}
+          {kind !== "note" && (
+            <label className="block font-medium">
+              {kind === "bought" ? "How long I plan to hold" : "How long before I look back"}
+              <select name="hold_months" className={field} defaultValue="">
+                <option value="">No plan (look back after a year)</option>
+                {PLANS.map(([months, label]) => <option key={months} value={months}>{label}</option>)}
+              </select>
             </label>
           )}
           {mine.length > 0 && (
@@ -101,16 +107,18 @@ function Write({ onSaved, onCancel }: { onSaved: (entries: JournalEntry[]) => vo
             </label>
           )}
         </div>
+        <FromLessons />
+        {kind === "passed" && <Area name="drew" label={PARTS.drew} hint="The case for it, as you saw it. You will want both sides later." rows={2} />}
         <Area name="why" label={WHY[kind]} rows={4} required />
         <Area name="expected" label={PARTS.expected} rows={2} />
-        <Area name="unsure" label={PARTS.unsure} rows={2} />
+        <Area name="unsure" label={PARTS.unsure} hint="Include your biggest worry." rows={2} />
         <Area name="change_mind" label={PARTS.change_mind} rows={2} />
         <details>
           <summary className="min-h-11 cursor-pointer py-2.5 underline underline-offset-4">More questions</summary>
           <div className="space-y-5">
             <Area name="evidence" label={PARTS.evidence} hint="An article, a friend, a figure, a rising price?" rows={2} />
             <Area name="feeling" label={PARTS.feeling} hint="Excited, worried, afraid of missing out? It helps later." rows={2} />
-            <Area name="horizon" label={PARTS.horizon} rows={1} />
+            <Area name="catalysts" label={PARTS.catalysts} hint="A launch, a court ruling, the next report." rows={2} />
           </div>
         </details>
         {problem && <p role="alert" className="text-negative">{problem}</p>}
@@ -161,7 +169,7 @@ function Entry({ e, onAdd }: { e: JournalEntry; onAdd: () => void }) {
       </div>
       <p className="figures text-sm text-muted">
         {e.ticker && (e.price !== null && e.price_day ? `Price ${price(e.price)}, close on ${calendarDate(e.price_day)}. ` : "Price that day unavailable. ")}
-        {e.amount && `Amount ${price(Number(e.amount))}. `}
+        {e.amount && `${e.kind === "passed" ? "Imagined amount" : "Amount"} ${price(Number(e.amount))}. `}
         {e.days_late && `Written ${dayOf(e.written_at)}, ${e.days_late} ${e.days_late === 1 ? "day" : "days"} afterwards. `}
         {e.thesis_id && <Link to={`/research/theses/${e.thesis_id}`} className="underline underline-offset-4">Open its thesis</Link>}
       </p>
@@ -180,7 +188,8 @@ function Entry({ e, onAdd }: { e: JournalEntry; onAdd: () => void }) {
           </div>
         ))}
       </dl>
-      <div className="mt-4">
+      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+        {e.kind !== "note" && !e.mistake && <Link to={`/research/decisions/${e.id}`} className="inline-flex min-h-11 items-center underline underline-offset-4">Look back at this decision</Link>}
         <Button tone="quiet" aria-label={`Add to the entry of ${calendarDate(e.day)}`} onClick={onAdd}>Add a later thought</Button>
       </div>
     </li>
@@ -190,7 +199,7 @@ function Entry({ e, onAdd }: { e: JournalEntry; onAdd: () => void }) {
 export function Journal() {
   const [search] = useSearchParams();
   const { data, error, reload, setData } = useApi<JournalEntry[]>("journal");
-  const [writing, setWriting] = useState(search.has("ticker"));
+  const [writing, setWriting] = useState(search.has("ticker") || search.has("kind"));
   const [adding, setAdding] = useState<JournalEntry | null>(null);
   const [only, setOnly] = useState("");
   if (error && !data) return <Problem message={error} onRetry={reload} />;

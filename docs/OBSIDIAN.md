@@ -11,7 +11,7 @@ tags:
 
 **In one sentence:** Almanac stays the research engine and the source of truth for numbers; Obsidian becomes the permanent, readable memory and the home of your own writing.
 
-**Status:** the foundation (M3B) is built. Briefs, theses and journal notes come later. The full request is in [OBSIDIAN_SPEC](specs/OBSIDIAN_SPEC.md) (30 sections). Read only the section you are building.
+**Status:** the foundation (M3B) is built. Theses, journal, decision reviews and lessons are built too. Briefs come later. The full request is in [OBSIDIAN_SPEC](specs/OBSIDIAN_SPEC.md) (30 sections). Read only the section you are building.
 
 ## Who owns what
 | Content | Owner | Other side |
@@ -110,7 +110,7 @@ Until M7, notes update only while Almanac is open. M7 adds an optional macOS bac
 | M3A ✓ | Relationship data that notes can link to | 13 |
 | M3B ✓ | Connect a vault, safe sync, privacy, conflicts, company profiles with their connections, Learn, App Guide and Development notes, settings panel | 2, 4, 9, 12, 13 (links), 14-16, 20-24, 26, 27 |
 | M4C ✓ | Thesis notes with updates and assumptions, one journal note per year | 10, 18 |
-| M4D | Decision reviews and lessons | 18 |
+| M4D ✓ | Decision reviews, one note per year, and one note for lessons | 18 |
 | M5 | Discovery and alternative-data notes, What Changed, Mark as reviewed | 3, 11 |
 | M6 | Options research and options lessons | 14-16 |
 | M7 | Background service, full Home note, morning, evening and weekly briefs, macro notes, industry maps | 5-8, 13, 25 |

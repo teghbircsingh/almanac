@@ -21,8 +21,8 @@ tags:
 | M4A ✓ | Portfolio basics: several portfolios, entries by hand, broker CSV files, gains, returns kept apart from deposits | Returns match worked examples | Larger medium (math), Standard (screens) |
 | M4B ✓ | Portfolio risk: comparison with the market, falls, volatility, sectors, stress tests, health section, Home card | Risk figures match an independent reference | Larger medium (math), Standard (screens) |
 | M4C ✓ | Journal, thesis and assumption cards, saved valuation assumptions, and their Obsidian notes | An old thesis cannot be rewritten, and each assumption shows its evidence | Standard high |
-| **M4D** | Paper watchlist, decision reviews and lessons, with their notes | Later results include splits and dividends, beside a benchmark | Standard high |
-| M4E | Same-bet checker, portfolio view of the map, try adding a company | Every overlap can be traced to its source | Larger medium |
+| M4D ✓ | Paper watchlist, decision reviews and lessons, with their notes | Later results include splits and dividends, beside a benchmark | Standard high |
+| **M4E** | Same-bet checker, portfolio view of the map, try adding a company | Every overlap can be traced to its source | Larger medium |
 | M5 | Discovery, question-based screens, filing changes, alternative data, What Changed, Mark as reviewed | Each card shows evidence and gaps | Standard high |
 | M6 | Options and options lessons | Prices match published references | Larger medium (math) |
 | M7 | Macro, calendar, background service, briefs, news to metrics, What happens if, Follow the money, event replay | Every item has source and date; missed briefs recover after sleep | Standard high |
@@ -46,7 +46,7 @@ Section numbers are from [VISUAL_SPEC](specs/VISUAL_SPEC.md).
 | 14 | Metric warnings | M3A | Figures we already have |
 | 15 | Thesis and assumption cards | M4C ✓ | Company totals only; figures by division are missing (issue 16) |
 | 16 | Question-based screens | M5 | A saved summary of many companies |
-| 17 | Paper watchlist and lessons | M4D | Prices we already have |
+| 17 | Paper watchlist and lessons | M4D ✓ | Prices we already have |
 | 18, 19 | Money flow and driver tree | M3C | Statements and valuation we already have |
 | 20 | Event replay | M7 | Prices and filing dates; no record of what was expected |
 | 21 | Why these two companies? | M3C | Map and prices |
@@ -56,11 +56,11 @@ Section numbers are from [VISUAL_SPEC](specs/VISUAL_SPEC.md).
 ## Feature status
 | Status | Features |
 |---|---|
-| Verified (tests, and used in the running app) | Start and stop, Home, Settings, backup and restore, phone layout, SEC company download, statement mapping, price download, adjusted prices, Keychain storage, company search, company page, price chart, figure sources, metric help, valuation, price against its own past, research summary, DCF calculator, connections map, saved maps, metric warnings, outlook ratings, Obsidian vault, money flow, driver tree, company comparison, correlation, other map views, portfolio entries, CSV import, holdings and returns, portfolio risk, stress tests, health checks, Home portfolio card, theses and assumptions, journal, saved valuations |
+| Verified (tests, and used in the running app) | Start and stop, Home, Settings, backup and restore, phone layout, SEC company download, statement mapping, price download, adjusted prices, Keychain storage, company search, company page, price chart, figure sources, metric help, valuation, price against its own past, research summary, DCF calculator, connections map, saved maps, metric warnings, outlook ratings, Obsidian vault, money flow, driver tree, company comparison, correlation, other map views, portfolio entries, CSV import, holdings and returns, portfolio risk, stress tests, health checks, Home portfolio card, theses and assumptions, journal, saved valuations, paper watchlist, look backs, lessons |
 | Tested (automated only) | Market fund and portfolio price downloads, your own prices, storage guard, log redaction, crash recovery, append-only history, web protections |
-| Implemented, waiting for data | Tables for predictions and the watchlist |
+| Implemented, waiting for data | Table for predictions. The `watchlist` table waits for companies you follow (M5) |
 | In progress | Nothing |
-| Planned | Everything in M4D to M9 |
+| Planned | Everything in M4E to M9 |
 | Blocked | Nothing |
 | Deferred | Desktop wrapper, local AI model, brokerage connection |
 | Not possible free | Licensed transcripts, analyst estimates, real options quotes, full supplier and customer lists |
@@ -158,10 +158,12 @@ Moved out: looking inside funds (M4E); events and thesis changes in the health s
 Moved out: written memos and the track record of predictions (M8); assumptions about single divisions (issue 16).
 
 **M4D: paper watchlist and lessons**
-- [ ] Companies you passed on: price, reason and planned holding time
-- [ ] What happened later, beside a benchmark, without hindsight blame
-- [ ] Review questions that keep the decision apart from the result
-- [ ] Lessons learned, with their Obsidian notes
+- [x] Companies you passed on: price, reason and planned holding time
+- [x] What happened later, beside a benchmark, without hindsight blame
+- [x] Review questions that keep the decision apart from the result
+- [x] Lessons learned, with their Obsidian notes
+
+Not yet tried: Get latest prices for a decision with a real account. It needs you.
 
 **M4E: same-bet checker**
 - [ ] Shared customers, suppliers, sectors and themes across holdings

@@ -178,6 +178,13 @@ function MyTheses({ company }: { company: Overview }) {
           Write down why you would own {company.name}, or not
         </Link>
       </p>
+      {company.ticker && (
+        <p>
+          <Link to={`/research?tab=journal&kind=passed&ticker=${company.ticker}`} className="underline underline-offset-4">
+            Decided not to buy? Keep it on your paper watchlist
+          </Link>
+        </p>
+      )}
     </>
   );
 }

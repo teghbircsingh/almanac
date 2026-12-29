@@ -953,6 +953,7 @@ export type JournalEntry = {
   name: string | null;
   company_id: number | null;
   thesis_id: number | null;
+  hold_months: number | null;
   price: number | null;
   price_day: string | null;
   amount: string | null;
@@ -961,3 +962,54 @@ export type JournalEntry = {
   later: { id: number; written_at: string; text: string; mistake: boolean }[];
   mistake: boolean;
 };
+
+/** A total return and the market fund's, over exactly the same days. */
+export type Outcome = {
+  from: string;
+  to: string;
+  value: number;
+  market: number | null;
+  difference: number | null;
+  market_missing: string | null;
+  worth?: number;
+  market_worth?: number | null;
+};
+export type OutcomeRow = { id: string; label: string; target: string; planned: boolean } & (
+  | ({ state: "done"; missing: null } & Outcome)
+  | { state: "waiting" | "missing"; missing: string | null }
+);
+export type Quality = "reasonable" | "mixed" | "weak" | "unsure";
+export type Luck = "luck" | "both" | "reasons" | "unsure";
+export type DecisionReview = {
+  id: number;
+  written_at: string;
+  quality: Quality;
+  quality_label: string;
+  luck: Luck;
+  luck_label: string;
+  body: Record<string, string>;
+  result: Outcome | null;
+  apart: string;
+};
+export type DecisionRow = JournalEntry & {
+  plan: string | null;
+  prices_to: string | null;
+  spin_offs: number;
+  due_on: string;
+  due: boolean;
+  reviews: DecisionReview[];
+  after: { missing: string | null; start: { day: string; close: number } | null; rows: OutcomeRow[]; so_far: Outcome | null };
+};
+export type LessonTopic = "reasoning" | "information" | "valuation" | "patience" | "feelings" | "luck" | "other";
+export type Lesson = {
+  id: number;
+  written_at: string;
+  topic: LessonTopic;
+  topic_label: string;
+  text: string;
+  next_time: string | null;
+  entry: { id: number; kind: JournalKind; day: string; ticker: string | null } | null;
+  notes: { id: number; written_at: string; text: string; retired: boolean }[];
+  retired: boolean;
+};
+export type Decision = DecisionRow & { fund: { ticker: string; name: string }; lessons: Lesson[] };

@@ -9,15 +9,15 @@ tags:
 ---
 # Development command center
 
-**Now:** M4C is built. Research holds your theses and your journal. Almanac checks each thesis against new reports, and saves your valuation assumptions.
-**Next:** M4D, the paper watchlist and lessons. M4 is split into five parts in the [roadmap](TASKS.md).
+**Now:** M4D is built. Research has a paper watchlist of companies you passed on, look backs at your decisions, and lessons.
+**Next:** M4E, the same-bet checker. M4 is split into five parts in the [roadmap](TASKS.md).
 
 ## At a glance
 | Works | Placeholder only | Not started |
 |---|---|---|
-| Start, stop, crash recovery | Discover, Markets | Watchlist and lessons (M4D) |
-| Database, backups, restore | Options | Same-bet checker (M4E) |
-| Storage guard, logs, web protections | | Macro and alternative data; AI features |
+| Start, stop, crash recovery | Discover, Markets | Same-bet checker (M4E) |
+| Database, backups, restore | Options | Macro and alternative data; AI features |
+| Storage guard, logs, web protections | | |
 | Home, Settings, Design system | | |
 | Company search, price chart, key figures | | |
 | Yearly and quarterly statements, with sources | | |
@@ -36,21 +36,22 @@ tags:
 | Portfolio risk: market comparison, stress tests, health checks | | |
 | Theses with assumptions checked against reports, journal | | |
 | Saved valuation assumptions | | |
+| Paper watchlist, look backs beside the market, lessons | | |
 
 - **Tests:** see [Test results](TEST_RESULTS.md)
 - **Open problems:** see [Issues](ISSUES.md)
 - **Blocked:** nothing.
 
 ## Next exact task
-**M4D:** paper watchlist, decision reviews and lessons, using the checklist in the [roadmap](TASKS.md). A journal entry of the kind "passed" already keeps the date, price and reasons, so build on `journal_entries` before adding a table. The total return since a day is worked out in `backend/app/journal/thesis.py`, and the market fund is already used by Portfolio.
+**M4E:** same-bet checker, using the checklist in the [roadmap](TASKS.md). Holdings come from `backend/app/portfolio/view.py`, sectors from `portfolio/sectors.py`, and customers, suppliers and competitors from `backend/app/connections/`. The map covers 12 researched companies, so a missing link must read as "not known". Check first whether a free and permitted source shows what funds hold.
 
-**You can help by** writing one real thesis under Research and saying which questions feel useless. Also by pressing Download the market fund under Portfolio, Risk and market. It has never run with your real keys. Importing a real broker file helps too: say in words which rows look wrong, and do not paste account details into a chat.
+**You can help by** adding one company you really passed on, under Research, Paper watchlist. Also by writing one real thesis under Research and saying which questions feel useless. Then press Get latest prices there: it also downloads the market fund, which has never run with your real keys. Importing a real broker file helps too: say in words which rows look wrong, and do not paste account details into a chat.
 
 **When a feature changes,** also change its entry in `backend/app/vault/guide.py`, which becomes its App Guide note. New kinds of notes are added in `backend/app/vault/plan.py`.
 
-**Traps:** The preview folder `/tmp/almanac-preview` may hold an older test database: look before copying over it, and disconnect the vault in any copy of the real one. Portfolio data may never go to an outside service. Test files must use made-up holdings. In `transactions`, `amount` is the change in cash with its sign, fees included. Theses, assumptions and journal entries cannot be deleted, so never write test ones into the real database. Also, only `backend/app/vault/sync.py` may write to the vault. Test on temporary vaults, never on the user's. Documents on www.sec.gov need the user's contact email, so ask first.
+**Traps:** The preview folder `/tmp/almanac-preview` may hold an older test database: look before copying over it, and disconnect the vault in any copy of the real one. Portfolio data may never go to an outside service. Test files must use made-up holdings. In `transactions`, `amount` is the change in cash with its sign, fees included. Theses, assumptions, journal entries, look backs and lessons cannot be deleted, so never write test ones into the real database. Also, only `backend/app/vault/sync.py` may write to the vault. Test on temporary vaults, never on the user's. Documents on www.sec.gov need the user's contact email, so ask first.
 
-**Recommended:** new session, standard model at high effort.
+**Recommended:** new session, larger model at medium effort.
 
 ## Find your way
 - **Learn:** [How Almanac works](HOW_IT_WORKS.md) · [Setup and problems](SETUP.md)

@@ -271,6 +271,28 @@ FEATURES = (
         "code": "`backend/app/journal/`",
     },
     {
+        "id": "decisions", "title": "Paper watchlist and lessons",
+        "what": "Shows what followed your decisions, and helps you learn from them fairly.",
+        "brief": ["Companies you passed on are listed with your reasons and the price that day.",
+                  "Later results stand beside a fund that follows the whole market.",
+                  "You judge the decision before you see the result."],
+        "use": "Open Research, then Paper watchlist. Add a company you decided not to buy. After "
+               "a year, or the time you planned, Almanac asks you to look back. Write what you "
+               "learned under Lessons.",
+        "data": "Your journal, and prices from Alpaca already on this Mac.",
+        "how": "The return runs from the last close on or before your decision to the last close "
+               "on or before each later date. Splits are taken out, and dividends are counted as "
+               "reinvested. The fund, SPY, is measured over the same days.",
+        "updated": "When you press Get latest prices, or download the company again.",
+        "read": "Look at the difference from the market, not at the rise alone. Anything under a "
+                "year is mostly chance.",
+        "limits": "Taxes and trading costs are left out. When a company hands out part of itself "
+                  "as a new share, that value is counted as a loss. Reviews and lessons cannot "
+                  "be erased.",
+        "learn": ["paper_watchlist", "decision_quality", "against_market"],
+        "code": "`backend/app/journal/decisions.py`, `aftermath.py` and `lessons.py`",
+    },
+    {
         "id": "vault", "title": "Obsidian notes",
         "what": "Almanac writes its research into this vault, and leaves your writing alone.",
         "brief": ["Numbers go one way: from Almanac to the notes.",

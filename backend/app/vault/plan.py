@@ -6,6 +6,7 @@ from functools import cache
 from .. import outlook
 from ..config import Config
 from ..connections.notes import file_name
+from ..journal import decisions, lessons
 from ..journal.diary import day_of
 from ..journal.thesis import view as thesis_view
 from . import company, library, reasoning
@@ -47,11 +48,24 @@ def plan(conn: sqlite3.Connection, config: Config) -> list[Spec]:
                 lambda link, i=i, t=title: reasoning.thesis_note(thesis(i), t, conn, link),
             ))  # fmt: skip
     shown = conn.execute("SELECT amounts FROM vaults WHERE connected = 1").fetchone()
+    written, everything = decisions.reviews(conn), {}
     for year, entries in reasoning.by_year(conn, bool(shown and shown["amounts"])).items():
+        everything |= {e["id"]: e for e in entries}
         specs.append(Spec(
             f"almanac-journal-{year}", "journal", year, "05 Portfolio and Journal",
             (f"Journal {year}",),
-            lambda link, y=year, e=entries: reasoning.journal_note(y, e, conn, link),
+            lambda link, y=year, e=entries: reasoning.journal_note(y, e, conn, link, written),
+        ))  # fmt: skip
+    for year, rows in reasoning.reviews_by_year(written).items():
+        specs.append(Spec(
+            f"almanac-reviews-{year}", "reviews", year, "05 Portfolio and Journal",
+            (f"Decision reviews {year}",),
+            lambda link, y=year, r=rows: reasoning.reviews_note(y, r, everything, link),
+        ))  # fmt: skip
+    if learned := lessons.listing(conn):
+        specs.append(Spec(
+            "almanac-lessons", "lessons", "lessons", "05 Portfolio and Journal",
+            ("Lessons learned",), lambda link: reasoning.lessons_note(learned, link),
         ))  # fmt: skip
     for category, (title, _) in library.SUBJECTS.items():
         specs.append(Spec(
