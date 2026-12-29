@@ -14,12 +14,14 @@ from ..ingest import alpaca
 from ..ingest.client import NoDataError, SourceError
 from . import store
 from .imports import tidy_ticker
+from .risk_page import ratings, risk_view, stress_view
 from .store import PortfolioError
 from .view import view
 
 GONE = "That portfolio does not exist."
 Number = Annotated[Decimal, Field(ge=0, max_digits=18, decimal_places=8)]
 Signed = Annotated[Decimal, Field(max_digits=18, decimal_places=8)]
+Fall = Annotated[float, Field(gt=0, le=1)]
 
 
 class Strict(BaseModel):
@@ -119,6 +121,16 @@ class OwnPrice(Strict):
     _day = field_validator("day")(_past_day)
 
 
+class StressRequest(Strict):
+    """How far each thing falls. Without a choice, the largest sector and company are used."""
+
+    market: Fall = 0.2
+    sector: str | None = Field(default=None, max_length=60)
+    sector_fall: Fall = 0.3
+    security: int | None = None
+    company_fall: Fall = 0.5
+
+
 def routes(config: Config) -> APIRouter:
     router = APIRouter(prefix="/api/portfolios")
 
@@ -146,6 +158,25 @@ def routes(config: Config) -> APIRouter:
         with db.session(config.db_path) as conn:
             need(conn, portfolio_id)
             return view(conn, portfolio_id)
+
+    # The next three only calculate. Nothing is saved, and nothing leaves this Mac.
+    @router.get("/{portfolio_id}/risk")
+    def see_risk(portfolio_id: int) -> dict:
+        with db.session(config.db_path) as conn:
+            need(conn, portfolio_id)
+            return risk_view(conn, portfolio_id)
+
+    @router.post("/{portfolio_id}/stress")
+    def see_stress(portfolio_id: int, asked: StressRequest) -> dict:
+        with db.session(config.db_path) as conn:
+            need(conn, portfolio_id)
+            return stress_view(conn, portfolio_id, **asked.model_dump())
+
+    @router.get("/{portfolio_id}/ratings")
+    def see_ratings(portfolio_id: int) -> dict:
+        with db.session(config.db_path) as conn:
+            need(conn, portfolio_id)
+            return ratings(conn, portfolio_id)
 
     @router.put("/{portfolio_id}")
     def change(portfolio_id: int, wanted: PortfolioChange) -> dict:

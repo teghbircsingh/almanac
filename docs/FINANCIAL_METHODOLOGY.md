@@ -3,7 +3,7 @@ title: Financial methodology
 note_type: design
 status: active
 created: 2026-12-24
-updated: 2026-12-27
+updated: 2026-12-28
 tags:
   - development
 ---
@@ -136,6 +136,18 @@ Code: `backend/app/outlook.py`. The cut-offs are judgment, set before the test o
 - **Prices:** closes as traded. A price up to 7 days old still counts. A longer gap means the daily return starts after it, or is unavailable.
 - **Cash below zero:** no daily return, because a deposit is probably missing.
 - **Without cash tracking:** each purchase is money put in; each sale and dividend is money taken out.
+
+## Portfolio risk
+- **Base:** daily growth with deposits taken out, the same series as the time-weighted return. Never the plain value.
+- **Same money in the fund:** each deposit buys units of SPY at that day's close, or the next trading day's. Withdrawals sell units. Dividends are reinvested. Both sides end on the same day.
+- **Largest fall:** the lowest value ÷ highest so far − 1. The start counts as a high.
+- **Volatility:** sample standard deviation of daily returns × √252. **Beta:** least-squares slope against SPY on shared days, with a 95% range.
+- **Sharpe:** (average daily return − cash) ÷ standard deviation × √252. Range: ±1.96 × √((1 + r² ÷ 2) ÷ days), where r is the daily ratio. **Sortino:** the same, divided by √(average of squared shortfalls below cash, over all days).
+- **Enough data:** 60 daily returns; 252 for the two ratios. Every holding needs its own price on 95% of trading days. Otherwise the figure is unavailable, because old prices make swings look small.
+- **Equal holdings:** 1 ÷ sum of squared shares, cash left out.
+- **Correlation between holdings:** as above, over up to 252 shared days, at least 60, for the ten largest.
+- **Stress tests:** value × fall, added up. Market fall: beta of each holding over the past year × the fall, never below −100%. Without 60 shared days, beta is taken as 1 and marked as a guess. Past falls run between the S&P 500's closing highs and lows: 2020-02-19 to 2020-03-23, 2022-01-03 to 2022-10-12, 2025-02-19 to 2025-04-08.
+- **Health limits:** one company 20%, one sector 40%, unknown 25%, cash 25%, fewer than 5 equal holdings, average correlation 0.6, beta 1.3, 10% below the high, a daily move over 3 times the usual of the last 60 days.
 
 ## Traps to test
 - Arista's proxy statement gives net income as 3511, without the millions, and is filed after the annual report.

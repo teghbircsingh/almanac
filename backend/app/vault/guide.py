@@ -222,6 +222,31 @@ FEATURES = (
         "code": "`backend/app/portfolio/`",
     },
     {
+        "id": "portfolio-risk", "title": "Portfolio risk",
+        "what": "Shows how rough the ride was, where your money sits, and what a fall could cost.",
+        "brief": ["Compares you with the same deposits put into a market fund.",
+                  "Health checks put what needs attention first.",
+                  "Stress tests show their assumptions. They are not predictions."],
+        "use": "Open Portfolio, then Risk and market. Download the market fund once. Type the "
+               "interest rate on safe cash if you want the Sharpe and Sortino ratios. The health "
+               "section is on Overview, and Home shows the main warnings.",
+        "data": "Your entries, daily prices from Alpaca, and industry codes from the SEC. SPY "
+                "stands for the US market. The cash rate is your own entry.",
+        "how": "Deposits are taken out first, so they cannot hide a fall. Each health check has a "
+               "fixed limit, shown beside it. Past falls use what your holdings really did then, "
+               "or an estimate from beta when they had no price.",
+        "updated": "Worked out each time you open it. The market fund is downloaded only when you "
+                   "press the button.",
+        "read": "Start with the largest fall and ask if you could sit through it twice. Then look "
+                "at the largest company and sector.",
+        "limits": "Needs 60 trading days for most figures and a year for the two ratios. Almanac "
+                  "cannot see inside funds yet. Sectors are its own grouping. No tests for oil or "
+                  "inflation yet.",
+        "learn": ["same_deposits", "largest_fall", "volatility", "beta", "sharpe", "sortino",
+                  "equal_holdings", "stress_test"],
+        "code": "`backend/app/portfolio/`",
+    },
+    {
         "id": "vault", "title": "Obsidian notes",
         "what": "Almanac writes its research into this vault, and leaves your writing alone.",
         "brief": ["Numbers go one way: from Almanac to the notes.",

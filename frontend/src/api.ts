@@ -39,7 +39,7 @@ export type Company = {
   last_price_on: string | null;
   fact_count: number;
 };
-export type Settings = { display_name: string; sec_contact_email: string };
+export type Settings = { display_name: string; sec_contact_email: string; cash_rate: string };
 
 export async function request<T>(path: string, method = "GET", body?: unknown): Promise<T> {
   let response: Response;
@@ -741,3 +741,99 @@ export type ImportPreview = {
     text: string;
   }[];
 };
+
+/** A figure, or the reason there is none. `market` is the same figure for the market fund. */
+export type RiskFigure = { value: number | null; range: [number, number] | null; missing: string | null; market: number | null };
+export type HealthCheck = { id: string; title: string; tone: "good" | "watch" | "unknown"; text: string; rule: string };
+export type ExposureGroup = {
+  name: string;
+  known: boolean;
+  value: number;
+  weight: number;
+  holdings: { ticker: string; weight: number; industry: string | null }[];
+};
+export type RiskFigures = {
+  from: string | null;
+  to: string | null;
+  count: number;
+  market_missing: string | null;
+  cash_rate: number | null;
+  falls: { day: string; value: number }[];
+  fall: RiskFigure & { now: number | null; from: string | null; to: string | null; recovered: string | null };
+  volatility: RiskFigure;
+  beta: RiskFigure;
+  sharpe: RiskFigure;
+  sortino: RiskFigure;
+};
+export type FundComparison = {
+  fund: { ticker: string; name: string; to: string | null; behind: boolean };
+  missing: string | null;
+  from: string | null;
+  to: string | null;
+  yours: number | null;
+  market: number | null;
+  growth: { from: string; yours: number; market: number } | null;
+  days: { day: string; value: number | null; fund: number; put_in: number }[];
+};
+export type Exposure = {
+  sectors: ExposureGroup[];
+  places: ExposureGroup[];
+  currencies: ExposureGroup[];
+  cash: { value: number; weight: number } | null;
+  largest: { ticker: string; weight: number }[];
+  top_five: number;
+  equal_holdings: number | null;
+  correlation: {
+    tickers: string[];
+    cells: (number | null)[][];
+    average: number | null;
+    missing: string | null;
+    closest: { a: string; b: string; value: number } | null;
+    left_out: number;
+    days: number;
+  };
+};
+export type RiskReady = {
+  ready: true;
+  figures: RiskFigures;
+  exposure: Exposure | null;
+  health: HealthCheck[];
+  not_covered: string[];
+  missing: string[];
+  comparison: FundComparison;
+  betas: { ticker: string; value: number | null; range: [number, number] | null; days: number }[];
+};
+export type RiskData = RiskReady | { ready: false };
+export type StressScenario = {
+  id: string;
+  title: string;
+  assumes: string;
+  amount: number | null;
+  percent: number | null;
+  missing: string | null;
+  market: number | null;
+  from: string | null;
+  to: string | null;
+  guessed: string[];
+  rows: { ticker: string; change: number; amount: number; how: string }[];
+};
+export type StressData = {
+  missing: string | null;
+  value: number | null;
+  scenarios: StressScenario[];
+  sectors: string[];
+  sector: string | null;
+  holdings: { security_id: number; ticker: string }[];
+  security_id: number | null;
+};
+export type HoldingRating = {
+  security_id: number;
+  ticker: string;
+  company_id: number;
+  weight: number | null;
+  long: string;
+  lean: "buy" | "hold" | "sell" | null;
+  short: string;
+  price_on: string | null;
+};
+export type Ratings = { holdings: HoldingRating[]; check: HealthCheck | null };

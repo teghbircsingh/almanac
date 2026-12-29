@@ -3,7 +3,7 @@ title: Architecture
 note_type: design
 status: active
 created: 2026-12-24
-updated: 2026-12-27
+updated: 2026-12-28
 tags:
   - development
 ---
@@ -30,6 +30,7 @@ One Python process on this Mac serves the interface and a JSON API at `127.0.0.1
 | Drivers | `backend/app/drivers.py` | Replays last year with your numbers; tests each valuation input |
 | Compare | `backend/app/compare/` | `statistics.py` is pure math; `movement.py` prices; `links.py` paths on the map; `pair.py` joins them |
 | Portfolio | `backend/app/portfolio/` | `ledger.py` and `returns.py` are pure math; `imports.py` reads broker files; `store.py` saves; `view.py` builds the page |
+| Portfolio risk | `backend/app/portfolio/` | `risk.py`, `stress.py`, `health.py` and `sectors.py` are pure rules and math; `risk_page.py` joins them with prices |
 | Connections | `backend/app/connections/` | Checked relationships, walking the map, saved maps; `shapes.py` arranges them in other views |
 | Metric warnings | `backend/app/metric_warnings.py` | Ten fixed rules over stored figures |
 | Help text | `backend/app/explain/` | One entry per line, metric or idea |
@@ -53,6 +54,7 @@ One Python process on this Mac serves the interface and a JSON API at `127.0.0.1
 - Money the user enters is decimal text. Reported facts and prices are floating point.
 - In `transactions`, `amount` is the change in cash with its sign, fees included. Holdings and returns are replayed from it on request and never stored.
 - Every change to a portfolio is replayed before it is saved. An import preview does the real import and takes it back.
+- Risk, stress tests and health are worked out on request and never stored. Ratings beside holdings are kept in memory until their data or the day changes.
 - Prices you type are in `own_prices`, apart from downloaded ones. Imported files are not kept.
 - Theses, predictions and outcomes cannot be updated or deleted; the database refuses.
 - Real and hypothetical portfolios cannot be converted into each other.

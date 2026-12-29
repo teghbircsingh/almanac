@@ -576,6 +576,74 @@ ENTRIES = (
           "it.",
           "The one rate at which all your deposits grow into today's value. Spreadsheets call it "
           "XIRR", ("time_weighted", "money_put_in")),
+    Entry("same_deposits", "The same money in a fund", "idea",
+          "What you would have now if every deposit had bought a fund that follows the whole "
+          "market, on the same day, and every withdrawal had sold some of it.",
+          "A fund is the easy choice. This shows whether picking your own did better or worse.",
+          "Being ahead for a year or two is mostly luck. A riskier portfolio should be ahead in "
+          "good years, so look at the falls too.",
+          "Units bought = deposit ÷ fund price that day. Value = units × price now, dividends "
+          "reinvested", ("time_weighted", "beta", "largest_fall")),
+    Entry("largest_fall", "Largest fall", "idea",
+          "The biggest drop from a high point to a later low point. Also called maximum drawdown.",
+          "It shows what you would have had to sit through. Many people sell near the bottom.",
+          "It only knows the past. A fall of 50% needs a gain of 100% to get back.",
+          "Lowest of (value ÷ highest value so far − 1), with deposits taken out",
+          ("volatility", "stress_test")),
+    Entry("volatility", "Volatility", "idea",
+          "How much the value usually swings, stated for a year.",
+          "The more it swings, the less sure you can be of having enough on a given day.",
+          "Swings up count as much as swings down. Calm years make it look low just before "
+          "trouble, and extreme days happen more often than it suggests.",
+          "Standard deviation of daily returns × √252", ("largest_fall", "beta", "sharpe")),
+    Entry("beta", "Beta", "idea",
+          "How far something has usually moved when the whole market moved 1%.",
+          "Above 1 it swings more than the market, below 1 less. It is the part of the risk that "
+          "owning more companies does not remove.",
+          "It changes over time, and it leaves out trouble that hits one company alone. Two "
+          "portfolios with the same beta can be very different.",
+          "Slope of a straight line through daily returns, yours against the market's",
+          ("volatility", "correlation", "stress_test")),
+    Entry("sharpe", "Sharpe ratio", "idea",
+          "The return above safe cash, for each unit of swing.",
+          "It asks whether the extra return was worth the rougher ride.",
+          "A few years of data leave a wide range, so small differences mean nothing. It treats "
+          "good and bad swings alike.",
+          "(Average daily return − cash) ÷ standard deviation × √252", ("sortino", "volatility")),
+    Entry("sortino", "Sortino ratio", "idea",
+          "Like the Sharpe ratio, but only days worse than safe cash count as risk.",
+          "Big gains are not what people mean by risk.",
+          "It rests on fewer days, so it jumps around more. Compare it only with another Sortino "
+          "ratio.",
+          "(Average daily return − cash) ÷ swing of the days below cash × √252",
+          ("sharpe", "volatility")),
+    Entry("sector_split", "Sectors", "idea",
+          "Groups of companies in a similar business.",
+          "Companies in one sector often suffer at the same time, so ten of them can act like "
+          "one.",
+          "The SEC gives each company one code, and large companies do many things. Funds are not "
+          "opened up yet.",
+          related=("equal_holdings", "correlation")),
+    Entry("equal_holdings", "Equal holdings", "idea",
+          "How many holdings of the same size would be spread as widely as yours.",
+          "Twenty holdings are not a wide spread if one of them is 80% of the money.",
+          "It counts names, not businesses. Five chip makers count as five.",
+          "1 ÷ the sum of each holding's share of the total, squared",
+          ("sector_split", "correlation")),
+    Entry("currency_exposure", "Currency exposure", "idea",
+          "How much of your money depends on currencies other than your own.",
+          "A share priced in dollars can still fall because the company earns in a currency that "
+          "got weaker.",
+          "The currency of the books is only a hint. A US company can sell mostly abroad, and a "
+          "foreign one can earn mostly dollars.",
+          related=("sector_split",)),
+    Entry("stress_test", "Stress test", "idea",
+          "A sum that shows what a large fall would do to what you own today.",
+          "It is easier to decide how much risk you can bear before a fall than during one.",
+          "It is not a prediction, and real crises differ from past ones. Shares that look "
+          "unrelated often fall together.",
+          "Value of each holding × its assumed fall, added up",
+          ("beta", "largest_fall")),
     Entry("warn_low_pe", "Low price against earnings", "warning",
           "The price looks low next to last year's profit, compared with this company's own past.",
           "It can be a bargain. It can also mean buyers expect profit to fall.",

@@ -19,6 +19,7 @@ A private stock research app that runs on your own Mac. It downloads what compan
 - **Connections map:** who supplies, buys from, owns and competes with 12 AI and chip companies. Every line links to the filing that proves it.
 - **Metric warnings:** a note when a company's own figures suggest a number looks better than it is.
 - **Portfolio:** trades by hand or from a broker's CSV file, with gains and returns kept apart from deposits.
+- **Portfolio risk:** you against the same deposits in a market fund, the largest fall, swings, sectors, stress tests with their assumptions, and health checks.
 - **Obsidian notes:** company profiles, lessons and a guide to the app, written into a separate vault. Your own writing in those notes is never changed.
 - **Plain-language help:** a short explanation beside every metric.
 
@@ -50,7 +51,7 @@ Run the tests:
 ```
 
 ## Where it stands
-Company research works from search to valuation. A first map shows how 12 AI and chip companies depend on each other. Research is saved as Obsidian notes. Pictures show where a company's money goes and how two companies compare. A portfolio page tracks trades and shows returns apart from deposits. Next are portfolio risk and a research journal, then stock discovery, options and economic data. See the [roadmap](docs/TASKS.md) and [known issues](docs/ISSUES.md).
+Company research works from search to valuation. A first map shows how 12 AI and chip companies depend on each other. Research is saved as Obsidian notes. Pictures show where a company's money goes and how two companies compare. A portfolio page tracks trades, shows returns apart from deposits, and measures risk. Next is a research journal, then stock discovery, options and economic data. See the [roadmap](docs/TASKS.md) and [known issues](docs/ISSUES.md).
 
 **Learn more:** [How it works](docs/HOW_IT_WORKS.md) · [Financial methodology](docs/FINANCIAL_METHODOLOGY.md) · [Architecture](docs/ARCHITECTURE.md) · [Test results](docs/TEST_RESULTS.md)
 

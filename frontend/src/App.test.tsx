@@ -8,11 +8,11 @@ import { gigabytes, greeting, marketSentence } from "./format";
 const responses: Record<string, unknown> = {
   "/api/market": {
     is_open: false,
-    changes_at: "2026-12-28T09:30:00-05:00",
+    changes_at: "2099-12-28T09:30:00-05:00",
     early_close: true,
     holiday: null,
   },
-  "/api/settings": { display_name: "Sam", sec_contact_email: "" },
+  "/api/settings": { display_name: "Sam", sec_contact_email: "", cash_rate: "" },
   "/api/status": {
     version: "0.1.0",
     storage: {
@@ -72,8 +72,9 @@ test("home explains when the server is unreachable, and recovers", async () => {
   const alerts = await screen.findAllByRole("alert");
   expect(alerts[0].textContent).toContain("isn't responding");
   offline = false;
-  await userEvent.click(screen.getAllByRole("button", { name: "Try again" })[0]);
+  for (const retry of screen.getAllByRole("button", { name: "Try again" })) await userEvent.click(retry);
   await screen.findByText("Add your name");
+  await screen.findByText(/Nothing here yet/);
 });
 
 test.each(["discover", "markets", "options", "research"])(
@@ -167,7 +168,7 @@ test("formatting", () => {
   ).toBe("Open until 1:00 PM ET (early close)");
   expect(
     marketSentence(
-      { is_open: false, early_close: false, holiday: "Christmas", changes_at: "2026-12-28T09:30:00-05:00" },
+      { is_open: false, early_close: false, holiday: "Christmas", changes_at: "2099-12-28T09:30:00-05:00" },
       new Date("2026-12-25T12:00:00-05:00"),
     ),
   ).toBe("Closed for Christmas · opens Monday at 9:30 AM ET");

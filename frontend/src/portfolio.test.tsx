@@ -1,9 +1,9 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
-import type { PortfolioView } from "./api";
+import type { PortfolioView, Ratings, RiskReady, StressData } from "./api";
 import { App } from "./App";
-import { path } from "./portfolio/ValueChart";
+import { path } from "./components/chart";
 import { gain, money } from "./portfolio/words";
 
 // Made-up holdings only.
@@ -35,6 +35,43 @@ const view: PortfolioView = {
     { id: 10, kind: "deposit", day: "2025-03-03", ticker: null, quantity: null, price: null, amount: "1000", fees: "0", note: null, import_id: 4 },
   ],
 };
+const figure = (value: number, market: number | null = null, range: [number, number] | null = null) => ({ value, market, range, missing: null });
+const none = (missing: string) => ({ value: null, market: null, range: null, missing });
+const group = (name: string, known = true) => ({ name, known, value: 660, weight: 0.4, holdings: [{ ticker: "EXA", weight: 0.4, industry: "Made up" }] });
+const risk: RiskReady = {
+  ready: true,
+  figures: {
+    from: "2025-03-03", to: "2025-03-06", count: 2, market_missing: null, cash_rate: null,
+    falls: [{ day: "2025-03-03", value: 0 }, { day: "2025-03-06", value: -0.2 }],
+    fall: { ...figure(-0.2, -0.1), now: -0.2, from: "2025-03-03", to: "2025-03-06", recovered: null },
+    volatility: figure(0.24, 0.15), beta: figure(1.3, 1, [1.1, 1.5]),
+    sharpe: none("Needs the yearly interest rate on safe cash."), sortino: none("Needs a year of daily returns."),
+  },
+  exposure: {
+    sectors: [group("Technology")], places: [group("Reports to the SEC as a US company")], currencies: [group("USD")],
+    cash: { value: 999, weight: 0.6 }, largest: [{ ticker: "EXA", weight: 0.4 }], top_five: 0.4, equal_holdings: 1,
+    correlation: { tickers: ["EXA", "EXB"], cells: [[1, -0.25], [-0.25, 1]], average: -0.25, missing: null, closest: { a: "EXA", b: "EXB", value: -0.25 }, left_out: 0, days: 252 },
+  },
+  health: [
+    { id: "company", title: "Does one company decide a lot?", tone: "watch", text: "EXA is 40% of the total.", rule: "Watch over 20%." },
+    { id: "cash", title: "How much is in cash?", tone: "good", text: "60% is cash.", rule: "Watch above 25%." },
+  ],
+  not_covered: ["Upcoming events."], missing: [],
+  comparison: {
+    fund: { ticker: "SPY", name: "Example fund", to: "2025-03-06", behind: true }, missing: null, from: "2025-03-03", to: "2025-03-06", yours: 1659, market: 1700,
+    growth: { from: "2025-03-03", yours: 0.14, market: 0.05 },
+    days: [{ day: "2025-03-03", value: 999, fund: 1000, put_in: 1000 }, { day: "2025-03-06", value: 1659, fund: 1700, put_in: 1500 }],
+  },
+  betas: [],
+};
+const ratings: Ratings = {
+  holdings: [{ security_id: 5, ticker: "EXA", company_id: 3, weight: 0.4, long: "Avoid for now", lean: "sell", short: "Mixed", price_on: "2025-03-06" }],
+  check: { id: "ratings", title: "Does Almanac's outlook lean against anything?", tone: "watch", text: "It leans sell on EXA.", rule: "Not proven." },
+};
+const stress: StressData = {
+  missing: null, value: 1659, sectors: ["Technology"], sector: "Technology", holdings: [{ security_id: 5, ticker: "EXA" }], security_id: 5,
+  scenarios: [{ id: "market", title: "The whole market falls 20%", assumes: "By beta.", amount: -171.6, percent: -0.103, missing: null, market: null, from: null, to: null, guessed: ["EXA"], rows: [{ ticker: "EXA", change: -0.26, amount: -171.6, how: "Beta 1.30" }] }],
+};
 const row = { line: 2, status: "new", reason: null, kind: "buy", day: "2025-03-03", ticker: "EXA", quantity: "5", price: "10", amount: "-50", fees: "0", text: "Buy" };
 const preview = {
   header: ["Date", "Action"], columns: { date: "Date", kind: "Action" }, problem: null, counts: { new: 1, duplicate: 0, skipped: 1 }, new_tickers: ["EXA"],
@@ -50,13 +87,14 @@ beforeEach(() => {
   refuse = null;
   HTMLDialogElement.prototype.showModal = function () { this.open = true; };
   HTMLDialogElement.prototype.close = function () { this.open = false; };
-  pages = { "/api/explain": [], "/api/portfolios": [saved], "/api/portfolios/1": view };
+  pages = { "/api/explain": [], "/api/portfolios": [saved], "/api/portfolios/1": view, "/api/portfolios/1/risk": risk, "/api/portfolios/1/ratings": ratings };
   vi.stubGlobal("scrollTo", () => {});
   vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
     const method = init?.method ?? "GET";
     if (method !== "GET") {
       sent.push({ url, method, body: init?.body ? JSON.parse(String(init.body)) : null });
       if (refuse) return Response.json({ detail: refuse }, { status: 409 });
+      if (url.endsWith("/stress")) return Response.json(stress);
       if (url.endsWith("/preview")) return Response.json(preview);
       if (url.endsWith("/prices")) return Response.json({ loaded: 0, problems: ["FUNDX: no prices."], view });
       if (url === "/api/portfolios") return Response.json(saved, { status: 201 });
@@ -157,4 +195,48 @@ test("entries that contradict each other show the reason instead of figures", as
 test("numbers and gaps", () => {
   expect([money(-1234.5), money(-0.001), gain(5), gain(0)]).toEqual(["−$1,234.50", "$0.00", "+$5.00", "$0.00"]);
   expect(path([1, null, 2, 3], (i) => i, (v) => v)).toBe("M0.0,1.0M2.0,2.0L3.0,3.0");
+});
+
+test("health puts what needs attention first and the outlook sits beside each holding", async () => {
+  open();
+  const health = (await screen.findByRole("heading", { name: "Portfolio health" })).closest("section")!;
+  await within(health).findByText("It leans sell on EXA.");
+  expect(health.textContent).toContain("2 to watch");
+  expect(within(health).getByText("60% is cash.").closest("details")!.open).toBe(false);
+  await within(screen.getByRole("region", { name: "Holdings" })).findByText("Leans sell");
+});
+
+test("risk compares with the fund, gives reasons for gaps and saves a cash rate", async () => {
+  open();
+  await userEvent.click(await screen.findByRole("button", { name: "Risk and market" }));
+  await screen.findByText(/You have \$41\.00 less than if the same money had gone into SPY/);
+  const chart = screen.getByRole("slider", { name: /market fund/ });
+  expect(chart.getAttribute("aria-valuetext")).toBe("Mar 6, 2025: yours $1,659.00, SPY $1,700.00, $1,500.00 put in");
+  await screen.findByText(/Not made good yet/);
+  await screen.findByText("Needs a year of daily returns.");
+  expect(screen.getByRole("region", { name: "Correlation between holdings" }).textContent).toContain("−0.25");
+  await userEvent.type(screen.getByLabelText(/Interest on safe cash/), "4.2%");
+  await userEvent.click(screen.getByRole("button", { name: "Save rate" }));
+  expect(sent.find((s) => s.method === "PUT")).toMatchObject({ url: "/api/settings", body: { cash_rate: "4.2" } });
+  expect(sent.some((s) => s.url === "/api/market-fund")).toBe(false);
+});
+
+test("a stress test sends the chosen fall and says what is a guess", async () => {
+  open();
+  await userEvent.click(await screen.findByRole("button", { name: "Risk and market" }));
+  await screen.findByText(/Rough guess for EXA/);
+  const fall = screen.getByLabelText("The market falls");
+  await userEvent.clear(fall);
+  await userEvent.type(fall, "35");
+  await vi.waitFor(() => expect(sent.filter((s) => s.url.endsWith("/stress")).at(-1)!.body).toMatchObject({ market: 0.35 }));
+});
+
+test("home shows real money before a hypothetical portfolio", async () => {
+  pages["/api/portfolios"] = [saved, { ...saved, id: 2, name: "Mine", kind: "actual" }];
+  pages["/api/portfolios/2"] = view;
+  pages["/api/portfolios/2/risk"] = risk;
+  render(<MemoryRouter initialEntries={["/"]}><App /></MemoryRouter>);
+  await screen.findByText("EXA is 40% of the total.");
+  await screen.findByText("Real money");
+  expect(screen.getByRole("link", { name: "Open portfolio" }).getAttribute("href")).toBe("/portfolio/2");
 });

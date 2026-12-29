@@ -36,3 +36,19 @@ export function dateTicks(days: string[], count: number, long: boolean): [number
   const every = Math.ceil(found.length / count);
   return found.filter((_, i) => i % every === 0);
 }
+
+/** A gap in prices is a gap in the line, never a straight guess across it. */
+export function path(values: (number | null)[], x: (i: number) => number, y: (v: number) => number): string {
+  let pen = false;
+  return values
+    .map((v, i) => {
+      if (v === null) {
+        pen = false;
+        return "";
+      }
+      const step = `${pen ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`;
+      pen = true;
+      return step;
+    })
+    .join("");
+}

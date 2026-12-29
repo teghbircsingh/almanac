@@ -3,20 +3,20 @@ title: Development command center
 note_type: status
 status: active
 created: 2026-12-24
-updated: 2026-12-27
+updated: 2026-12-28
 tags:
   - development
 ---
 # Development command center
 
-**Now:** M4A is built. The Portfolio page takes trades by hand or from a broker file, and shows gains and returns apart from deposits.
-**Next:** M4B, portfolio risk and comparison with the market. M4 is split into five parts in the [roadmap](TASKS.md).
+**Now:** M4B is built. The Portfolio page compares you with a market fund and shows falls, swings, sectors, stress tests and health checks. Home has a portfolio card.
+**Next:** M4C, the journal and thesis cards. M4 is split into five parts in the [roadmap](TASKS.md).
 
 ## At a glance
 | Works | Placeholder only | Not started |
 |---|---|---|
-| Start, stop, crash recovery | Discover, Markets | Portfolio risk (M4B) |
-| Database, backups, restore | Options, Research | Journal, theses, watchlist, same-bet checker (M4C to M4E) |
+| Start, stop, crash recovery | Discover, Markets | Journal and theses (M4C) |
+| Database, backups, restore | Options, Research | Watchlist, same-bet checker (M4D, M4E) |
 | Storage guard, logs, web protections | | Macro and alternative data; AI features |
 | Home, Settings, Design system | | |
 | Company search, price chart, key figures | | |
@@ -33,21 +33,22 @@ tags:
 | Compare two companies: links, correlation, figures | | |
 | Supply chain, ecosystem and dependency views of the map | | |
 | Portfolios: entries, CSV import, holdings, two kinds of return | | |
+| Portfolio risk: market comparison, stress tests, health checks | | |
 
 - **Tests:** see [Test results](TEST_RESULTS.md)
 - **Open problems:** see [Issues](ISSUES.md)
 - **Blocked:** nothing.
 
 ## Next exact task
-**M4B:** portfolio risk, using the checklist in the [roadmap](TASKS.md). Start with the comparison with a market fund: put the same deposits into the fund on the same days. `performance()` in `backend/app/portfolio/view.py` already gives the daily values and growth that risk figures need.
+**M4C:** journal, theses and saved assumptions, using the checklist in the [roadmap](TASKS.md). Start with the tables that already exist for theses and predictions: the database refuses to change them, so an old thesis stays as written. Then tie each assumption to a stored figure.
 
-**You can help by** importing a real broker file. Read the preview before saving, and say which rows look wrong. Describe them in words; do not paste account details into a chat.
+**You can help by** pressing Download the market fund under Portfolio, Risk and market. It has never run with your real keys. Importing a real broker file helps too: say in words which rows look wrong, and do not paste account details into a chat.
 
 **When a feature changes,** also change its entry in `backend/app/vault/guide.py`, which becomes its App Guide note. New kinds of notes are added in `backend/app/vault/plan.py`.
 
-**Traps:** Portfolio data may never go to an outside service. Test files must use made-up holdings. In `transactions`, `amount` is the change in cash with its sign, fees included. Also, only `backend/app/vault/sync.py` may write to the vault. Test on temporary vaults, never on the user's. Documents on www.sec.gov need the user's contact email, so ask first.
+**Traps:** The preview folder `/tmp/almanac-preview` may hold an older test database: look before copying over it, and disconnect the vault in any copy of the real one. Portfolio data may never go to an outside service. Test files must use made-up holdings. In `transactions`, `amount` is the change in cash with its sign, fees included. Also, only `backend/app/vault/sync.py` may write to the vault. Test on temporary vaults, never on the user's. Documents on www.sec.gov need the user's contact email, so ask first.
 
-**Recommended:** new session, standard model at high effort; larger model for the risk calculations.
+**Recommended:** new session, standard model at high effort.
 
 ## Find your way
 - **Learn:** [How Almanac works](HOW_IT_WORKS.md) · [Setup and problems](SETUP.md)

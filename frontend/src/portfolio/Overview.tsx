@@ -1,12 +1,13 @@
 import { type FormEvent, type ReactNode, useState } from "react";
 import { Link } from "react-router";
-import { type Holding, type PortfolioReturn, type PortfolioView, request } from "../api";
+import { type Holding, type PortfolioReturn, type PortfolioView, type Ratings, type RiskData, request } from "../api";
 import { field } from "../components/data";
 import { Dialog } from "../components/Dialog";
 import { Explain } from "../components/Explain";
 import { Grid } from "../components/Tables";
 import { Badge, Button, Card, Change } from "../components/ui";
 import { calendarDate, percent } from "../format";
+import { Health } from "./Health";
 import { ValueChart } from "./ValueChart";
 import { gain, money, shares } from "./words";
 
@@ -88,8 +89,31 @@ function HoldingDialog(props: { portfolio: number; h: Holding; onClose: () => vo
   );
 }
 
-export function Overview(props: { view: PortfolioView; onChange: (v: PortfolioView) => void; prices: ReactNode }) {
-  const { view } = props;
+/** Almanac's own rating of a company held, worked out separately because it takes longer. */
+function Rating({ h, ratings, error }: { h: Holding; ratings: Ratings | null; error: string | null }) {
+  if (h.company_id === null) return <span className="text-muted">Not downloaded</span>;
+  const found = ratings?.holdings.find((r) => r.security_id === h.security_id);
+  if (!found) return <span className="text-muted">{error ? "Unavailable" : "Working…"}</span>;
+  return (
+    <span>
+      {found.lean ? { buy: "Leans buy", hold: "Leans hold", sell: "Leans sell" }[found.lean] : "Not rated"}
+      <span className="block text-sm text-muted">{found.lean ? found.long : "Too little data"}</span>
+      <span className="block text-sm text-muted">Short term: {found.short}</span>
+    </span>
+  );
+}
+
+export function Overview(props: {
+  view: PortfolioView;
+  risk: RiskData | null;
+  riskError: string | null;
+  ratings: Ratings | null;
+  ratingsError: string | null;
+  onChange: (v: PortfolioView) => void;
+  prices: ReactNode;
+}) {
+  const { view, risk, ratings } = props;
+  const checks = risk?.ready ? [...(ratings?.check ? [ratings.check] : []), ...risk.health] : [];
   const [open, setOpen] = useState<number | null>(null);
   const t = view.totals!;
   const p = view.performance!;
@@ -158,6 +182,9 @@ export function Overview(props: { view: PortfolioView; onChange: (v: PortfolioVi
 
       {p.days.length > 1 && <ValueChart data={p} />}
 
+      {risk?.ready && risk.health.length > 0 && <Health checks={checks} notCovered={risk.not_covered} />}
+      {props.riskError && !risk && <Card title="Portfolio health"><p>Unavailable. <span className="text-muted">{props.riskError}</span></p></Card>}
+
       <Card title="Holdings">
         {view.holdings.length === 0 ? (
           <p className="text-muted">You hold no shares in this portfolio.</p>
@@ -165,7 +192,7 @@ export function Overview(props: { view: PortfolioView; onChange: (v: PortfolioVi
           <Grid
             label="Holdings"
             corner="Holding"
-            columns={["Value", "Share of total", "Gain or loss", "Shares", "Price", "Cost per share"]}
+            columns={["Value", "Share of total", "Gain or loss", "Shares", "Price", "Cost per share", "Outlook"]}
             rows={view.holdings.map((h) => ({
               head: (
                 <button type="button" onClick={() => setOpen(h.security_id)} className="min-h-11 text-left" aria-label={`${h.ticker}, ${h.name}. See details`}>
@@ -188,11 +215,12 @@ export function Overview(props: { view: PortfolioView; onChange: (v: PortfolioVi
                   </span>
                 ),
                 money(h.average_cost),
+                <Rating key="r" h={h} ratings={ratings} error={props.ratingsError} />,
               ],
             }))}
           />
         )}
-        <p className="mt-4 text-sm text-muted">Downloaded prices are end-of-day closes from Alpaca. Not for tax returns: your broker may count sold shares differently.</p>
+        <p className="mt-4 text-sm text-muted">Downloaded prices are end-of-day closes from Alpaca. Not for tax returns: your broker may count sold shares differently. The outlook comes from fixed rules that did not reliably beat owning everything on past data.</p>
         {view.sold.length > 0 && (
           <details className="mt-2">
             <summary className="min-h-11 cursor-pointer py-2.5 text-sm underline underline-offset-4">Sold completely ({view.sold.length})</summary>

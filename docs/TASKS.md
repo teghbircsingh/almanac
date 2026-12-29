@@ -3,7 +3,7 @@ title: Roadmap and tasks
 note_type: roadmap
 status: active
 created: 2026-12-24
-updated: 2026-12-27
+updated: 2026-12-28
 tags:
   - development
 ---
@@ -19,8 +19,8 @@ tags:
 | M3B ✓ | Obsidian foundation: safe sync, company profiles with their connections, Learn and App Guide notes | Checklist in [Obsidian](OBSIDIAN.md) passes | Larger medium (sync), Standard (templates) |
 | M3C ✓ | Visual learning: where each $100 of sales goes, profit to cash, driver tree, compare two companies, correlation | Every picture matches the stored figures | Larger medium (math), Standard (screens) |
 | M4A ✓ | Portfolio basics: several portfolios, entries by hand, broker CSV files, gains, returns kept apart from deposits | Returns match worked examples | Larger medium (math), Standard (screens) |
-| **M4B** | Portfolio risk: comparison with the market, falls, volatility, sectors, stress tests, health section, Home card | Risk figures match an independent reference | Larger medium (math), Standard (screens) |
-| M4C | Journal, thesis and assumption cards, saved valuation assumptions, and their Obsidian notes | An old thesis cannot be rewritten, and each assumption shows its evidence | Standard high |
+| M4B ✓ | Portfolio risk: comparison with the market, falls, volatility, sectors, stress tests, health section, Home card | Risk figures match an independent reference | Larger medium (math), Standard (screens) |
+| **M4C** | Journal, thesis and assumption cards, saved valuation assumptions, and their Obsidian notes | An old thesis cannot be rewritten, and each assumption shows its evidence | Standard high |
 | M4D | Paper watchlist, decision reviews and lessons, with their notes | Later results include splits and dividends, beside a benchmark | Standard high |
 | M4E | Same-bet checker, portfolio view of the map, try adding a company | Every overlap can be traced to its source | Larger medium |
 | M5 | Discovery, question-based screens, filing changes, alternative data, What Changed, Mark as reviewed | Each card shows evidence and gaps | Standard high |
@@ -56,11 +56,11 @@ Section numbers are from [VISUAL_SPEC](specs/VISUAL_SPEC.md).
 ## Feature status
 | Status | Features |
 |---|---|
-| Verified (tests, and used in the running app) | Start and stop, Home, Settings, backup and restore, phone layout, SEC company download, statement mapping, price download, adjusted prices, Keychain storage, company search, company page, price chart, figure sources, metric help, valuation, price against its own past, research summary, DCF calculator, connections map, saved maps, metric warnings, outlook ratings, Obsidian vault, money flow, driver tree, company comparison, correlation, other map views, portfolio entries, CSV import, holdings and returns |
+| Verified (tests, and used in the running app) | Start and stop, Home, Settings, backup and restore, phone layout, SEC company download, statement mapping, price download, adjusted prices, Keychain storage, company search, company page, price chart, figure sources, metric help, valuation, price against its own past, research summary, DCF calculator, connections map, saved maps, metric warnings, outlook ratings, Obsidian vault, money flow, driver tree, company comparison, correlation, other map views, portfolio entries, CSV import, holdings and returns, portfolio risk, stress tests, health checks, Home portfolio card |
 | Tested (automated only) | Market fund and portfolio price downloads, your own prices, storage guard, log redaction, crash recovery, append-only history, web protections |
 | Implemented, waiting for data | Tables for theses and the watchlist |
 | In progress | Nothing |
-| Planned | Everything in M4B to M9 |
+| Planned | Everything in M4C to M9 |
 | Blocked | Nothing |
 | Deferred | Desktop wrapper, local AI model, brokerage connection |
 | Not possible free | Licensed transcripts, analyst estimates, real options quotes, full supplier and customer lists |
@@ -137,11 +137,15 @@ The order matters: risk needs the returns, and the same-bet checker needs the ho
 Not yet tried: a file from a real broker, and downloading prices for a fund. Both need you.
 
 **M4B: risk and comparison**
-- [ ] Comparison with a market fund, using the same deposits
-- [ ] Largest fall, volatility, beta, Sharpe and Sortino ratios, with their limits
-- [ ] Sector and currency split, largest positions, correlation between holdings
-- [ ] Stress tests that show their assumptions
-- [ ] Health section, Outlook beside each holding, portfolio card on Home
+- [x] Comparison with a market fund, using the same deposits
+- [x] Largest fall, volatility, beta, Sharpe and Sortino ratios, with their limits
+- [x] Sector and currency split, largest positions, correlation between holdings
+- [x] Stress tests that show their assumptions
+- [x] Health section, Outlook beside each holding, portfolio card on Home
+
+Not yet tried: the market fund download with a real account. It needs you.
+
+Moved out: looking inside funds (M4E); events and thesis changes in the health section (M4C, M7); stress tests for oil, inflation and interest rates by themselves (M7); sales by country, factor exposure, how fast holdings could be sold, and funds for single sectors (no milestone yet).
 
 **M4C: journal, theses and assumptions**
 - [ ] Journal entries for why you bought, sold or passed

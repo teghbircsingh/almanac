@@ -3,11 +3,19 @@ title: Changelog
 note_type: changelog
 status: active
 created: 2026-12-24
-updated: 2026-12-27
+updated: 2026-12-28
 tags:
   - development
 ---
 # Changelog
+
+## 0.10.0 (2026-12-28): portfolio risk, M4B
+- **What changed:** Portfolio has a new tab, Risk and market. It compares you with the same deposits put into a market fund, and shows the largest fall, volatility, beta, Sharpe and Sortino ratios. It also shows sectors, currencies, how holdings move together, and stress tests. Overview has a health section and Almanac's outlook beside each holding. Home has a portfolio card.
+- **Why:** a good return means little until you know what risk it took, and whether a simple fund did better.
+- **What you can do now:** open Portfolio, then Risk and market, and press Download the market fund. Restart Almanac first.
+- **Privacy:** everything is worked out on this Mac. The fund download asks Alpaca for SPY and says nothing about you.
+- **Database:** no change. The interest rate on safe cash is saved as a setting.
+- **Limits:** Almanac cannot see inside funds, and its sectors are its own grouping. See [Issues](ISSUES.md) 56 to 61.
 
 ## 0.9.0 (2026-12-27): your portfolio, M4A
 - **What changed:** the Portfolio page works. You can keep several portfolios, enter trades by hand or import a broker's CSV file. It shows value, cost, gains and two returns: one for the investments and one for your own dollars.

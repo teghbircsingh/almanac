@@ -3,7 +3,7 @@ title: Decisions
 note_type: decisions
 status: active
 created: 2026-12-24
-updated: 2026-12-27
+updated: 2026-12-28
 tags:
   - development
 ---
@@ -208,3 +208,25 @@ tags:
 **Problem:** many people know their trades but not their deposits. Without deposits, cash goes below zero and returns make no sense.
 **Chosen:** turn it off, and each purchase counts as money put in.
 **Good:** honest returns from trades alone. **Bad:** idle cash is then left out.
+
+## 44. Compare with a fund in dollars first (2026-12-28)
+**Problem:** a percentage against an index hides when you added money.
+**Chosen:** put the same deposits into the fund on the same days and show both in dollars. The percentage without timing stands below.
+**Alternatives:** only a percentage, as most apps do.
+**Good:** answers "would I have more?" directly. **Bad:** if you took out more than the fund would have held, there is no fair answer, so none is shown.
+
+## 45. No cash rate until you type one (2026-12-28)
+**Problem:** the Sharpe and Sortino ratios need the interest on safe cash, and no source is connected. FRED data may not be stored.
+**Chosen:** leave both unavailable until you enter a rate.
+**Alternatives:** assume zero, which makes every portfolio look better, or guess a rate.
+**Good:** nothing invented. **Bad:** one more thing to type.
+
+## 46. Health is a list of checks, not a score (2026-12-28)
+**Problem:** a single grade looks exact and hides what caused it.
+**Chosen:** ten questions, each with its limit beside the answer: watch, unknown or fine. What needs attention comes first.
+**Good:** you can disagree with one limit and still use the rest. **Bad:** the limits are rules of thumb, not proven.
+
+## 47. Stress tests use what really happened (2026-12-28)
+**Problem:** made-up shocks to rates or oil need numbers we cannot support.
+**Chosen:** falls you set yourself, plus three real falls replayed with today's holdings. A holding with no price from then is estimated from its beta and marked.
+**Good:** every number can be traced. **Bad:** the next crisis will not look like the last three.

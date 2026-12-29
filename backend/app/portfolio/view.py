@@ -87,6 +87,7 @@ def performance(book: Book, quotes: dict[int, Quotes], tickers: dict[int, str]) 
         new = [float(a) for _, a in book.flows[flows_done:]]
         flows_done = len(book.flows)
         value: float | None = float(book.cash)
+        exact = all(day in quotes[s].closes for s in book.held())
         for s in book.held():
             close = quotes[s].fresh_at(day)
             if close is None:
@@ -95,9 +96,10 @@ def performance(book: Book, quotes: dict[int, Quotes], tickers: dict[int, str]) 
                 break
             value += float(book.shares(s)) * close
         days.append({
-            "day": day, "value": value, "put_in": float(book.put_in()),
+            "day": day, "value": value, "put_in": float(book.put_in()), "exact": exact,
             "in": sum(a for a in new if a > 0), "out": -sum(a for a in new if a < 0),
         })  # fmt: skip
+    # "exact" says whether every holding had a price that very day, which risk figures need.
     result = {**nothing, "days": days, "to": end, "time_missing": None, "money_missing": None,
               "waiting": sum(e.day > end for e in entries)}  # fmt: skip
 

@@ -16,10 +16,12 @@ def test_status_reports_health_and_source_registry(client):
 
 
 def test_settings_round_trip_and_partial_update(client):
-    assert client.get("/api/settings").json() == {"display_name": "", "sec_contact_email": ""}
+    assert client.get("/api/settings").json() == {
+        "display_name": "", "sec_contact_email": "", "cash_rate": "",
+    }  # fmt: skip
     client.put("/api/settings", json={"display_name": " Sam ", "sec_contact_email": "a@b.co"})
     result = client.put("/api/settings", json={"display_name": "Alex"}).json()
-    assert result == {"display_name": "Alex", "sec_contact_email": "a@b.co"}
+    assert result == {"display_name": "Alex", "sec_contact_email": "a@b.co", "cash_rate": ""}
     assert (
         client.put("/api/settings", json={"sec_contact_email": ""}).json()["sec_contact_email"]
         == ""
@@ -34,6 +36,10 @@ def test_settings_round_trip_and_partial_update(client):
         {"display_name": "x" * 41},
         {"display_name": "a\u202eb"},
         {"surprise": "x"},
+        {"cash_rate": "-1"},
+        {"cash_rate": "26"},
+        {"cash_rate": "nan"},
+        {"cash_rate": "4.2%"},
     ],
 )
 def test_bad_settings_are_rejected(client, body):

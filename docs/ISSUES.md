@@ -3,7 +3,7 @@ title: Issues
 note_type: issues
 status: active
 created: 2026-12-24
-updated: 2026-12-27
+updated: 2026-12-28
 tags:
   - development
 ---
@@ -65,6 +65,12 @@ tags:
 | 53 | Dividends are not added for you. The page says how many seem to be missing and about how much | Low | `portfolio/view.py` | Open |
 | 54 | An old ticker in a file, such as FB for Meta, becomes a separate holding without prices | Low | `portfolio/store.py` | Open; change the ticker in the entry |
 | 55 | PDF statements cannot be read | Low | `portfolio/imports.py` | Accepted; brokers also offer CSV |
+| 56 | Almanac cannot see inside funds, so sectors, stress tests and spread leave them out or call them unknown | Medium | `portfolio/` | Open, M4E |
+| 57 | Sectors come from one SEC code per company, so some look odd: Alphabet counts as technology, and Visa as business services | Low | `portfolio/sectors.py` | Accepted; the page says so |
+| 58 | Sharpe and Sortino use one cash rate for the whole period, typed by you, because no permitted source may be stored yet | Low | `portfolio/risk_page.py` | Accepted; a rate per day may come with M7 |
+| 59 | A spin-off looks like a fall in the largest fall, volatility and past stress tests (see 34) | Medium | `portfolio/` | Open |
+| 60 | Dividends you did not enter make your side of the market comparison look worse, while the fund's are reinvested | Medium | `portfolio/risk_page.py` | Open; the page says so (see 53) |
+| 61 | The holiday list marks a few past days as closed although the market was open, such as 2021-06-18 | Low | `market_hours.py` | Accepted; risk figures do not rely on it |
 
 ## Fixed issues
 **48. Profit almost zero (2026-12-27).** Arista's 2025 net income showed as 3,511 dollars instead of 3.5 billion. Its proxy statement, which covers managers' pay and votes, repeats the figure without the millions, and it was filed last. Proxy statements are now left out of the statements. A test repeats the case.

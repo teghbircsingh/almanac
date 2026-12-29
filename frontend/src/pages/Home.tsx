@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { type Market, type Settings, type Status, useApi } from "../api";
 import { Card, Loading, Page, Problem } from "../components/ui";
+import { HomePortfolio } from "../portfolio/HomeCard";
 import { dateTime, gigabytes, greeting, longDate, marketSentence } from "../format";
 
 function Step(props: { done: boolean; title: string; detail: string }) {
@@ -55,6 +56,9 @@ export function Home() {
         </>
       }
     >
+      <div className="mb-6">
+        <HomePortfolio />
+      </div>
       <div className="grid items-start gap-6 lg:grid-cols-[1.6fr_1fr]">
         <Card title="Set up your research desk">
           {settings.error && !settings.data ? (

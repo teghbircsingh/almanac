@@ -53,7 +53,7 @@ SECURITY_HEADERS = {
     "Cross-Origin-Resource-Policy": "same-origin",
 }
 NOT_LOADED = "That company has not been loaded."
-DEFAULT_SETTINGS = {"display_name": "", "sec_contact_email": ""}
+DEFAULT_SETTINGS = {"display_name": "", "sec_contact_email": "", "cash_rate": ""}
 
 
 class SettingsUpdate(BaseModel):
@@ -61,6 +61,16 @@ class SettingsUpdate(BaseModel):
 
     display_name: str | None = Field(default=None, max_length=40)
     sec_contact_email: str | None = Field(default=None, max_length=254)
+    # Percent a year on safe cash, for the Sharpe and Sortino ratios. Empty means not given.
+    cash_rate: str | None = Field(default=None, max_length=6)
+
+    @field_validator("cash_rate")
+    @classmethod
+    def a_rate(cls, value: str | None) -> str | None:
+        shape = r"\d{1,2}(\.\d{1,3})?"
+        if value and (not re.fullmatch(shape, value, re.ASCII) or float(value) > 25):
+            raise ValueError("Enter a yearly rate from 0 to 25 percent, such as 4.2.")
+        return value
 
     @field_validator("display_name")
     @classmethod

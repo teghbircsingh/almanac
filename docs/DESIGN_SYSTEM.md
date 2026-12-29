@@ -3,7 +3,7 @@ title: Design system
 note_type: design
 status: active
 created: 2026-12-24
-updated: 2026-12-27
+updated: 2026-12-28
 tags:
   - development
 ---
@@ -29,7 +29,8 @@ Muted, positive, negative and gold are darker than the original brief so text re
 - **Figures in tables:** `c` means calculated, `*` means a note or earlier version, a dash means unavailable. Each opens its details.
 - **Charts:** one line in accent, thin gridlines, no second axis. Values are readable by mouse, arrow keys and a table.
 - **Waterfall:** one row per step, so long names fit on a phone. Green is a total, gold takes away, an outline adds. Each row has its number and opens its details.
-- **Portfolio chart:** value is a solid accent line, money put in a dashed gray one. Missing prices leave a gap.
+- **Portfolio chart:** value is a solid accent line, money put in a dashed gray one. Missing prices leave a gap. The market fund is a long-dashed gold line. All these charts share `LineChart.tsx`.
+- **Checks:** an icon and a word, watch, unknown or fine. What needs attention stands open; the rest is one click away.
 - **Correlation charts:** the line chart always runs from −1 to 1, so a small wobble cannot look dramatic.
 - **Map:** solid line direct, long dashes indirect, gold dots ended. Arrow points to who receives. Thickness only for a disclosed share. Undisclosed parties have a dashed border and a question mark. Small text stays readable: the map zooms to the company you open and does not shrink everything.
 - **Layout:** 16px card corners, no shadows, no cards inside cards, 44px minimum touch targets.

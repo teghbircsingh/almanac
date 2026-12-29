@@ -3,11 +3,35 @@ title: Test results
 note_type: report
 status: active
 created: 2026-12-24
-updated: 2026-12-27
+updated: 2026-12-28
 tags:
   - development
 ---
 # Test results
+
+## 2026-12-28, M4B portfolio risk: all passing
+| Check | Result |
+|---|---|
+| Backend tests | 532 passed (29 new) |
+| Interface tests | 99 passed (4 new) |
+| Lint, format, type check, production build | Clean |
+
+| Requirement | How it was checked |
+|---|---|
+| Beta and its range | A published data set (Anscombe: slope 0.500, standard error 0.118), and Python's statistics library over 50 random cases |
+| Sortino | The published example by Red Rock Capital (4.417) |
+| Sharpe, volatility | By hand, and a second calculation through the whole app |
+| Largest fall | By hand, and against trying every pair of days in 60 random histories |
+| Same money in a fund | By hand. Also a portfolio that holds only the fund: both sides agree every day |
+| Stress tests | By hand, with a negative beta, a missing beta, cash, and a fall beyond 100% |
+| Gaps | Too few days, weekly prices, missing price, missing deposit, no fund, a fund that starts late or runs dry |
+| Privacy | The risk pages make no outside request |
+
+**Used in the running app (a throwaway database):** six holdings over almost six years, at 1280 pixels and phone width. NVIDIA and Apple had real prices; the other holdings' and the fund's prices were made up. No browser errors.
+
+**Found by using it, then fixed:** volatility was slightly off (17.785% instead of 17.779%), because our holiday list wrongly marks a past day as closed. A second calculation from the daily values now agrees.
+
+**Not tested:** the market fund download with a real Alpaca account, a portfolio of real holdings, Safari, screen readers.
 
 ## 2026-12-27, M4A portfolio: all passing
 | Check | Result |

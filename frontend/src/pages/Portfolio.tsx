@@ -1,7 +1,7 @@
 import { ChartPie } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import { type Portfolio as Saved, type PortfolioKind, type PortfolioView, request, useApi } from "../api";
+import { type Portfolio as Saved, type PortfolioKind, type PortfolioView, type Ratings, type RiskData, request, useApi } from "../api";
 import { field } from "../components/data";
 import { Dialog } from "../components/Dialog";
 import { ExplainProvider } from "../components/Explain";
@@ -12,6 +12,7 @@ import { Entries } from "../portfolio/Entries";
 import { EntryDialog } from "../portfolio/EntryDialog";
 import { ImportFile } from "../portfolio/ImportFile";
 import { Overview } from "../portfolio/Overview";
+import { Risk } from "../portfolio/Risk";
 import { KINDS } from "../portfolio/words";
 
 const INTRO = "What you own and how it's doing. Your shares and amounts stay on this Mac.";
@@ -112,17 +113,24 @@ function Edit(props: { saved: Saved; onClose: () => void; onChanged: () => void;
   );
 }
 
-type Tab = "overview" | "entries" | "import";
+type Tab = "overview" | "risk" | "entries" | "import";
 
 function One({ id, onListChanged, onDeleted }: { id: number; onListChanged: () => void; onDeleted: () => void }) {
   const { data, error, reload, setData } = useApi<PortfolioView>(`portfolios/${id}`);
+  const risk = useApi<RiskData>(`portfolios/${id}/risk`);
+  const ratings = useApi<Ratings>(`portfolios/${id}/ratings`);
   const [tab, setTab] = useState<Tab>("overview");
   const [dialog, setDialog] = useState<"add" | "edit" | null>(null);
   const [busy, setBusy] = useState(false);
   const [prices, setPrices] = useState<{ ok: boolean; text: string } | null>(null);
 
-  function changed(view: PortfolioView) {
+  function show(view: PortfolioView) {
     setData(view);
+    void risk.reload();
+    void ratings.reload();
+  }
+  function changed(view: PortfolioView) {
+    show(view);
     onListChanged();
   }
   async function getPrices() {
@@ -130,7 +138,7 @@ function One({ id, onListChanged, onDeleted }: { id: number; onListChanged: () =
     setPrices(null);
     try {
       const found = await request<{ loaded: number; problems: string[]; view: PortfolioView }>(`portfolios/${id}/prices`, "POST");
-      setData(found.view);
+      show(found.view);
       setPrices({ ok: found.problems.length === 0, text: found.problems.length ? found.problems.join(" ") : "Prices are up to date." });
     } catch (problem) {
       setPrices({ ok: false, text: (problem as Error).message });
@@ -152,8 +160,8 @@ function One({ id, onListChanged, onDeleted }: { id: number; onListChanged: () =
         <Button tone="quiet" onClick={() => setDialog("edit")}>Settings</Button>
       </div>
       {error && <Problem message={error} onRetry={reload} />}
-      <Toggle label="Section" value={tab} options={[["overview", "Overview"], ["entries", "Entries"], ["import", "Import a file"]]} onChange={setTab} />
-      {tab === "overview" &&
+      <Toggle label="Section" value={tab} options={[["overview", "Overview"], ["risk", "Risk and market"], ["entries", "Entries"], ["import", "Import a file"]]} onChange={setTab} />
+      {(tab === "overview" || tab === "risk") &&
         (empty ? (
           <EmptyState icon={ChartPie} title="Nothing entered yet">
             <p>Start with a deposit and a purchase, or import a file from your broker. Nothing you enter leaves this Mac.</p>
@@ -164,10 +172,22 @@ function One({ id, onListChanged, onDeleted }: { id: number; onListChanged: () =
             <p role="alert">{data.problem}</p>
             <div className="mt-4"><Button tone="quiet" onClick={() => setTab("entries")}>See the entries</Button></div>
           </Card>
+        ) : tab === "risk" ? (
+          risk.error ? (
+            <Problem message={risk.error} onRetry={risk.reload} />
+          ) : risk.data?.ready ? (
+            <Risk portfolio={id} data={risk.data} reload={risk.reload} />
+          ) : (
+            <Loading label="Working out the risk figures…" />
+          )
         ) : (
           <Overview
             view={data}
-            onChange={setData}
+            risk={risk.data}
+            riskError={risk.error}
+            ratings={ratings.data}
+            ratingsError={ratings.error}
+            onChange={show}
             prices={
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                 <Button tone={behind ? "primary" : "quiet"} disabled={busy} onClick={getPrices}>{busy ? "Getting prices…" : "Get latest prices"}</Button>
@@ -198,6 +218,7 @@ function One({ id, onListChanged, onDeleted }: { id: number; onListChanged: () =
           onDeleted={onDeleted}
           onChanged={() => {
             void reload();
+            void risk.reload();
             onListChanged();
           }}
         />

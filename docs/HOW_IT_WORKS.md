@@ -3,7 +3,7 @@ title: How Almanac works
 note_type: explanation
 status: active
 created: 2026-12-24
-updated: 2026-12-27
+updated: 2026-12-28
 tags:
   - development
 ---
@@ -119,6 +119,16 @@ Passing tests prove only what they check. The first restore bug passed every tes
 **Ledger.** A list of everything that happened, in order. Almanac stores only your entries and replays them to find what you hold. Correct one old entry and every later figure corrects itself.
 
 **Time-weighted and money-weighted return.** You put in $100 and it doubles to $200. Then you add $1,000, and everything falls by half, to $600. The investment is back where it began: a time-weighted return of 0%. You put in $1,100 and have $600, so your own dollars lost a lot. Both are true. The first judges the investment, the second also judges your timing.
+
+**The same money in a fund.** Suppose you added $1,000 in January and $1,000 in June. Almanac pretends both went into a market fund on those days, and shows what you would have now. That is the fair question: did picking your own beat the easy choice?
+
+**Largest fall (drawdown).** The biggest drop from a high to a later low. Losses are harder than they look: after −50% you need +100% to get back.
+
+**Volatility and beta.** Volatility is how much something swings by itself. Beta is how far it moves when the market moves 1%. A share can swing wildly and still have a low beta, if its swings have nothing to do with the market.
+
+**Sharpe and Sortino.** Return above safe cash, divided by risk. Sharpe counts all swings, Sortino only bad ones. With a few years of data the likely range is wide, so 0.8 and 1.0 are not really different.
+
+**Stress test.** A sum, not a forecast: if this fell by that much, what would I lose? Do it before a fall, while you are calm.
 
 **First in, first out (FIFO).** When you sell some shares, the oldest are counted as sold. This decides how much of your gain is realized.
 
