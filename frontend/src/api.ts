@@ -805,6 +805,81 @@ export type RiskReady = {
   betas: { ticker: string; value: number | null; range: [number, number] | null; days: number }[];
 };
 export type RiskData = RiskReady | { ready: false };
+export type Route = { ticker: string; weight: number; share: number; fund: boolean };
+export type HeldCompany = {
+  key: string;
+  name: string;
+  ticker: string | null;
+  company_id: number | null;
+  matched: boolean;
+  weight: number;
+  direct: number;
+  routes: Route[];
+};
+export type FundReport = { name: string; period_end: string; filed_on: string; url: string; shares: number; old: boolean };
+export type LookGroup = { name: string; known: boolean; weight: number; companies: { name: string; weight: number }[] };
+export type SharedPartner = {
+  role: "customer" | "supplier";
+  key: string;
+  name: string;
+  held: number | null;
+  weight: number;
+  companies: { key: string; name: string; weight: number; link: string }[];
+};
+export type OverlapReady = {
+  ready: true;
+  missing: null;
+  opened: boolean;
+  closed: string[];
+  holdings: { ticker: string; weight: number; state: "company" | "fund" | "closed"; problem: string | null; report: FundReport | null }[];
+  companies: HeldCompany[];
+  company_count: number;
+  in_companies: number;
+  parts: { id: string; name: string; weight: number }[];
+  cash: number | null;
+  top_ten: number;
+  equal: number | null;
+  twice: { count: number; weight: number };
+  pairs: { tickers: string[]; cells: number[][]; left_out: number } | null;
+  sectors: LookGroup[];
+  industries: LookGroup[];
+  countries: LookGroup[];
+  to_look_up: { count: number; weight: number };
+  theme: { name: string; weight: number; companies: { key: string; name: string; weight: number; routes: string[] }[] };
+  shared: SharedPartner[];
+  map: ConnectionMap;
+  limits: string[];
+};
+export type OverlapData = OverlapReady | { ready: false; missing: string };
+export type LookMeasures = {
+  largest: { name: string; weight: number } | null;
+  top_ten: number;
+  sector: { name: string; weight: number } | null;
+  sector_unknown: number;
+  theme: number;
+  equal: number | null;
+};
+export type TryResult =
+  | { ready: false; missing: string; can_open: boolean }
+  | {
+      ready: true;
+      missing: null;
+      ticker: string;
+      name: string;
+      amount: number;
+      new_money: boolean;
+      weight: number;
+      is_fund: boolean;
+      report: FundReport | null;
+      before: LookMeasures;
+      after: LookMeasures;
+      verdict: { id: "more" | "less" | "mixed" | "same" | "unknown"; label: string; text: string };
+      already: { share: number; new: number; new_count: number; rest: number };
+      new_sectors: string[];
+      shared: SharedPartner[];
+      map: ConnectionMap;
+      moves: { ticker: string; value: number; days: number; to: string }[];
+    };
 export type StressScenario = {
   id: string;
   title: string;

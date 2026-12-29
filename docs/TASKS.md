@@ -22,8 +22,8 @@ tags:
 | M4B ✓ | Portfolio risk: comparison with the market, falls, volatility, sectors, stress tests, health section, Home card | Risk figures match an independent reference | Larger medium (math), Standard (screens) |
 | M4C ✓ | Journal, thesis and assumption cards, saved valuation assumptions, and their Obsidian notes | An old thesis cannot be rewritten, and each assumption shows its evidence | Standard high |
 | M4D ✓ | Paper watchlist, decision reviews and lessons, with their notes | Later results include splits and dividends, beside a benchmark | Standard high |
-| **M4E** | Same-bet checker, portfolio view of the map, try adding a company | Every overlap can be traced to its source | Larger medium |
-| M5 | Discovery, question-based screens, filing changes, alternative data, What Changed, Mark as reviewed | Each card shows evidence and gaps | Standard high |
+| M4E ✓ | Same-bet checker, portfolio view of the map, try adding a company | Every overlap can be traced to its source | Larger medium |
+| **M5** | Discovery, question-based screens, filing changes, alternative data, What Changed, Mark as reviewed | Each card shows evidence and gaps | Standard high |
 | M6 | Options and options lessons | Prices match published references | Larger medium (math) |
 | M7 | Macro, calendar, background service, briefs, news to metrics, What happens if, Follow the money, event replay | Every item has source and date; missed briefs recover after sleep | Standard high |
 | M8 | AI memos, thesis notes, evaluations, longer reviews, knowledge checks | Mismatched numbers are flagged | Larger high |
@@ -40,7 +40,7 @@ Section numbers are from [VISUAL_SPEC](specs/VISUAL_SPEC.md).
 | 7 | Other map views | M3C, M4E, M7 | Same data |
 | 8 | Correlation, not causation | M3C | Prices we already have |
 | 9, 10 | What happens if, Follow the money | M7 | A well-filled map |
-| 11 | Same-bet checker | M4E | Holdings; fund look-through is untested |
+| 11 | Same-bet checker | M4E ✓ | Holdings, and the reports funds file with the SEC |
 | 12 | Filing changes | M5 | Filing text, not only figures |
 | 13 | News to metrics | M7 | Filings and official releases only |
 | 14 | Metric warnings | M3A | Figures we already have |
@@ -56,11 +56,11 @@ Section numbers are from [VISUAL_SPEC](specs/VISUAL_SPEC.md).
 ## Feature status
 | Status | Features |
 |---|---|
-| Verified (tests, and used in the running app) | Start and stop, Home, Settings, backup and restore, phone layout, SEC company download, statement mapping, price download, adjusted prices, Keychain storage, company search, company page, price chart, figure sources, metric help, valuation, price against its own past, research summary, DCF calculator, connections map, saved maps, metric warnings, outlook ratings, Obsidian vault, money flow, driver tree, company comparison, correlation, other map views, portfolio entries, CSV import, holdings and returns, portfolio risk, stress tests, health checks, Home portfolio card, theses and assumptions, journal, saved valuations, paper watchlist, look backs, lessons |
-| Tested (automated only) | Market fund and portfolio price downloads, your own prices, storage guard, log redaction, crash recovery, append-only history, web protections |
+| Verified (tests, and used in the running app) | Start and stop, Home, Settings, backup and restore, phone layout, SEC company download, statement mapping, price download, adjusted prices, Keychain storage, company search, company page, price chart, figure sources, metric help, valuation, price against its own past, research summary, DCF calculator, connections map, saved maps, metric warnings, outlook ratings, Obsidian vault, money flow, driver tree, company comparison, correlation, other map views, portfolio entries, CSV import, holdings and returns, portfolio risk, stress tests, health checks, Home portfolio card, theses and assumptions, journal, saved valuations, paper watchlist, look backs, lessons, same-bet checker, trying a company, portfolio on the map |
+| Tested (automated only) | Downloading fund reports and industries, market fund and portfolio price downloads, your own prices, storage guard, log redaction, crash recovery, append-only history, web protections |
 | Implemented, waiting for data | Table for predictions. The `watchlist` table waits for companies you follow (M5) |
 | In progress | Nothing |
-| Planned | Everything in M4E to M9 |
+| Planned | Everything in M5 to M9 |
 | Blocked | Nothing |
 | Deferred | Desktop wrapper, local AI model, brokerage connection |
 | Not possible free | Licensed transcripts, analyst estimates, real options quotes, full supplier and customer lists |
@@ -166,12 +166,14 @@ Moved out: written memos and the track record of predictions (M8); assumptions a
 Not yet tried: Get latest prices for a decision with a real account. It needs you.
 
 **M4E: same-bet checker**
-- [ ] Shared customers, suppliers, sectors and themes across holdings
-- [ ] Look inside funds, if a free and permitted source exists
-- [ ] Portfolio view on the Connections map
-- [ ] Try adding a company and see the change
+- [x] Shared customers, suppliers, sectors and themes across holdings
+- [x] Look inside funds, if a free and permitted source exists: the SEC's form N-PORT
+- [x] Portfolio view on the Connections map
+- [x] Try adding a company and see the change
 
-Moved out: options positions (M6), with the options page.
+Not yet tried: downloading a fund's report from inside the app. It needs your contact email.
+
+Moved out: sensitivity to interest rates and raw materials (M7); company size and other factors, and sales by country (no milestone yet); options positions (M6), with the options page.
 
 ## Extra ideas approved with the plan
 Filing diff · growth base rates · kill criteria · time machine · pre-mortem · decision vs. outcome review

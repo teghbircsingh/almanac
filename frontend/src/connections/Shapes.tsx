@@ -10,6 +10,7 @@ export const VIEWS = [
   ["chain", "Supply chain"],
   ["ecosystem", "Ecosystem"],
   ["dependency", "Dependency"],
+  ["portfolio", "Your portfolio"],
 ] as const;
 export type View = (typeof VIEWS)[number][0];
 
@@ -174,7 +175,7 @@ function Dependency({ data, onLink }: Props) {
 /** The map's connections arranged by stage of supply, by industry or by dependence. */
 export function Shapes(props: {
   center: string;
-  view: Exclude<View, "network">;
+  view: Exclude<View, "network" | "portfolio">;
   checkedOn?: string | null;
   onCenter: (key: string) => void;
 }) {

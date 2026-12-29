@@ -268,3 +268,21 @@ tags:
 **Problem:** a share and a fund with different last days cannot be compared.
 **Chosen:** both run from the same close to the same close, with dividends reinvested. If the fund lacks one of the two days, the comparison is unavailable. A price more than a week old is never used.
 **Good:** an honest difference. **Bad:** more gaps when prices are not up to date.
+
+## 55. Fund holdings come from SEC reports (2026-12-28)
+**Problem:** a fund's name does not say what it holds.
+**Chosen:** form N-PORT, which funds must file. It is free, official and the same for every fund.
+**Alternatives:** the fund companies' own websites, which are fresher, but each has its own layout and terms.
+**Finding the newest report:** the SEC's own feed of a fund's filings, read once for each fund when you press the button. The feed's address is in a part of the site that the SEC asks search robots to stay out of. Almanac does not crawl it: it opens one address because you asked, at half the permitted speed.
+**Good:** every share can be traced to a filing. **Bad:** the list is months old.
+
+## 56. A doubtful name is never guessed (2026-12-28)
+**Problem:** fund reports give names such as "Schwab (Charles) Corp", without a ticker.
+**Chosen:** a name counts as a listed company only when exactly one fits. Otherwise it stands apart and is marked.
+**Good:** no invented overlap. **Bad:** some real overlap is missed.
+
+## 57. A verdict from two measures (2026-12-28)
+**Problem:** "does this add diversification?" has no single answer.
+**Chosen:** the spread over companies and the largest known sector. If they disagree, the page says "better in one way, worse in another". If something is unopened, it says that it cannot be judged.
+**Alternatives:** one score from 0 to 100, which hides the disagreement.
+**Good:** easy to check. **Bad:** it ignores how shares move together, which stands beside it instead.

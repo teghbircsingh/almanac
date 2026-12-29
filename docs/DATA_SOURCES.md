@@ -3,7 +3,7 @@ title: Data sources
 note_type: reference
 status: active
 created: 2026-12-24
-updated: 2026-12-27
+updated: 2026-12-28
 tags:
   - development
 ---
@@ -14,6 +14,7 @@ The live registry is the `sources` table, shown in Settings. **SEC EDGAR and Alp
 | Source | Use | Checked | Limits and notes |
 |---|---|---|---|
 | SEC EDGAR | Filings, financials | In use | 10 requests/s; we use 5. `data.sec.gov` answers without an email; `www.sec.gov` (ticker list, documents) returns 403 without one |
+| SEC form N-PORT | What funds hold | Six funds read in a browser on 2026-12-28 | US government data, free. One month per quarter, about 60 days later. Names without tickers. From 28 KB to 19 MB each. Needs the contact email |
 | Alpaca free | Prices since 2016, options | Docs read | 200 calls/min; latest 15 min excluded; options quotes modified, history from Feb 2024. In use with paper-account keys, at half the limit |
 | Tiingo free | Longer price history | Pricing page read | 500 symbols/month, 50/hour, 1,000/day, 1 GB/month; personal use only |
 | US Treasury | Yields | Tested | Daily |
@@ -25,6 +26,8 @@ The live registry is the `sources` table, shown in Settings. **SEC EDGAR and Alp
 | NYSE calendar | Market hours | 2026-2028 dates match our rules | Taken from a search summary of NYSE's page |
 
 **Annual reports read for the map (2026-12-26):** 13 documents from www.sec.gov, sent with the user's permission to use their contact email. Each connection keeps the link, filing date and the words to search for. TSMC and ASML file a 20-F, the yearly report for foreign companies.
+
+**How a fund is found:** the SEC's list `company_tickers_mf.json` gives each fund's number. Its feed of filings gives the newest report, and `primary_doc.xml` holds the list. Each is read only when you press a button. The feed lies under an address that the SEC asks search robots to skip; see [decision 55](DECISIONS.md). A few old funds, such as SPY, are found by company number instead.
 
 ## Rejected or limited
 - **FRED:** legal terms forbid storing or caching through the API, and use in developing AI. https://fred.stlouisfed.org/legal/

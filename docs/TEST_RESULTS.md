@@ -9,6 +9,29 @@ tags:
 ---
 # Test results
 
+## 2026-12-28, M4E same-bet checker: all passing
+| Check | Result |
+|---|---|
+| Backend tests | 663 passed (35 new) |
+| Interface tests | 121 passed (5 new) |
+| Lint, format, type check, production build | Clean |
+
+| Requirement | How it was checked |
+|---|---|
+| Every overlap can be traced to its source | Each company lists its holdings, each fund its report and dates, each shared partner its document |
+| Look-through math | Against a separate calculation, and parts always add up to the whole |
+| Names | Real spellings, legal forms, word order, and two companies that fit one name |
+| Reading fund reports | Short positions, funds inside funds, missing sizes, damaged files, corrections filed later |
+| Nothing invented | An unopened fund stays "not opened", and the verdict then says it cannot be judged |
+
+**Real data:** the layouts of real reports from six funds were read in a browser. The newest one of the S&P 500 fund SPY has 504 rows that add up to 99.97%. An excerpt of it went through the app's reader correctly.
+
+**Used in the running app (a throwaway database):** two made-up funds beside made-up holdings. The overlap of 28.2% and several company shares were checked by hand. Also trying a purchase, opening the document behind a shared supplier, and the portfolio map. At 1211 pixels and phone width. No browser errors, apart from two refused test entries of ours.
+
+**Found by using it, then fixed:** the map opened without lines, the ordinary one too. One sentence sounded as if you owned 8.6% of TSMC itself.
+
+**Not tested:** downloading a fund report or industries from inside the app, because that sends the user's email to the SEC. Safari and screen readers.
+
 ## 2026-12-28, M4D paper watchlist and lessons: all passing
 | Check | Result |
 |---|---|

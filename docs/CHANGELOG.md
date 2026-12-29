@@ -9,6 +9,16 @@ tags:
 ---
 # Changelog
 
+## 0.13.0 (2026-12-28): the same-bet checker, M4E
+- **What changed:** Portfolio has a new tab, Same bet?. It opens your funds and counts each company once, however you hold it. It shows how much two holdings have in common, your sectors with funds included, and suppliers or customers that several of your companies share. You can try adding a company or fund and see what would change. Connections has a new view, Your portfolio.
+- **Why:** three holdings with different names can be one bet.
+- **What you can do now:** open Portfolio, then Same bet?, and press Look inside your funds. It needs your contact email in Settings. Restart Almanac first.
+- **Privacy:** the SEC learns which tickers you look up, and your contact email. Shares and amounts stay on this Mac.
+- **Portfolio risk:** once a fund is opened, the health checks and the stress test for one sector count what is inside it.
+- **Fixed:** the connections map could open without its lines.
+- **Database:** migration `0009` adds fund lists, fund reports and industries.
+- **Limits:** see [Issues](ISSUES.md) 71 to 76.
+
 ## 0.12.0 (2026-12-28): paper watchlist, look backs and lessons, M4D
 - **What changed:** Research has two new tabs. Paper watchlist lists companies you decided not to buy, with your reasons and the price that day. Lessons keeps what you learned. Every decision in your journal has a page that shows what the share did after a week, 1, 3 and 6 months, a year and the time you planned, beside a market fund.
 - **Why:** a missed gain is not always a bad decision, and a missed loss not always a good one. You judge the decision first, and only then see the result.

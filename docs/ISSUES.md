@@ -65,7 +65,6 @@ tags:
 | 53 | Dividends are not added for you. The page says how many seem to be missing and about how much | Low | `portfolio/view.py` | Open |
 | 54 | An old ticker in a file, such as FB for Meta, becomes a separate holding without prices | Low | `portfolio/store.py` | Open; change the ticker in the entry |
 | 55 | PDF statements cannot be read | Low | `portfolio/imports.py` | Accepted; brokers also offer CSV |
-| 56 | Almanac cannot see inside funds, so sectors, stress tests and spread leave them out or call them unknown | Medium | `portfolio/` | Open, M4E |
 | 57 | Sectors come from one SEC code per company, so some look odd: Alphabet counts as technology, and Visa as business services | Low | `portfolio/sectors.py` | Accepted; the page says so |
 | 58 | Sharpe and Sortino use one cash rate for the whole period, typed by you, because no permitted source may be stored yet | Low | `portfolio/risk_page.py` | Accepted; a rate per day may come with M7 |
 | 59 | A spin-off looks like a fall in the largest fall, volatility and past stress tests (see 34) | Medium | `portfolio/` | Open |
@@ -80,8 +79,18 @@ tags:
 | 68 | After a spin-off, a share's later result looks worse than it was (see 34) | Medium | `journal/aftermath.py` | Open; the page says so when it happened |
 | 69 | The market fund holds 500 large US companies, so it is a rough yardstick for small or foreign ones | Low | `journal/aftermath.py` | Accepted; the help text says so |
 | 70 | Almanac does not remind you outside the Research page when a decision is ready for a look back | Low | `research/Watchlist.tsx` | Open; reminders fit with the briefs in M7 |
+| 71 | Downloading fund reports has been tested only with stand-in answers. The layout was compared with real reports read in a browser | Medium | `ingest/funds.py` | Open; press Look inside your funds to try it |
+| 72 | Fund lists are 2 to 5 months old, because funds publish one month per quarter, about 60 days later | Low | SEC data | Accepted; each list shows its dates |
+| 73 | Fund reports give names, not tickers. Names that fit no listed company, or two, are counted apart, so an overlap can be missed. Foreign companies are missed most | Medium | `portfolio/names.py` | Accepted; the page marks unmatched names |
+| 74 | Funds inside funds are not opened, and swaps and futures are only named. A leveraged fund looks calmer than it is | Medium | `portfolio/overlap.py` | Open; the page says so |
+| 75 | Shared suppliers and customers are known only for the small group of companies on the map | Medium | `connections/starter.json` | Open; the page says which part is not known |
+| 76 | Some old funds that share one SEC number with others cannot be told apart, and money market funds use another form | Low | `ingest/funds.py` | Accepted; the page gives the reason |
 
 ## Fixed issues
+**56. Funds were closed boxes (2026-12-28).** Same bet? reads what a fund reported to the SEC. Health checks and the sector stress test then count the companies inside. Until you open a fund, they still call it unknown.
+
+**77. A map without lines (2026-12-28).** After a fresh page load, the connections map could show its cards and no lines. The library measured where lines attach, and a redraw could lose that. The positions are now given instead of measured, and a test covers the portfolio map.
+
 **19. Lost assumptions (2026-12-28).** The Valuation tab now saves what you changed. The newest saved set loads by itself, with its date shown. If saved sets cannot be loaded, the page says so and shows the starting values.
 
 **48. Profit almost zero (2026-12-27).** Arista's 2025 net income showed as 3,511 dollars instead of 3.5 billion. Its proxy statement, which covers managers' pay and votes, repeats the figure without the millions, and it was filed last. Proxy statements are now left out of the statements. A test repeats the case.

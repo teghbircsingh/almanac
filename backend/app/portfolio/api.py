@@ -10,9 +10,10 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 from .. import db
 from ..config import Config
-from ..ingest import alpaca
+from ..ingest import alpaca, funds
 from . import store
 from .imports import tidy_ticker
+from .overlap_page import overlap_view, to_look_up, to_open, try_adding
 from .risk_page import ratings, risk_view, stress_view
 from .store import PortfolioError
 from .view import view
@@ -130,6 +131,31 @@ class StressRequest(Strict):
     company_fall: Fall = 0.5
 
 
+def _known_shape(value: str) -> str:
+    if (ticker := tidy_ticker(value)) is None:
+        raise ValueError("That does not look like a ticker.")
+    return ticker
+
+
+class OpenRequest(Strict):
+    """Without a ticker, everything in the portfolio that may be a fund."""
+
+    ticker: str | None = Field(default=None, max_length=12)
+
+    @field_validator("ticker")
+    @classmethod
+    def shape(cls, value: str | None) -> str | None:
+        return _known_shape(value) if value else None
+
+
+class TryRequest(Strict):
+    ticker: str = Field(min_length=1, max_length=12)
+    amount: Annotated[float, Field(gt=0, le=1e12)]
+    new_money: bool = True
+
+    _ticker = field_validator("ticker")(_known_shape)
+
+
 def routes(config: Config) -> APIRouter:
     router = APIRouter(prefix="/api/portfolios")
 
@@ -176,6 +202,38 @@ def routes(config: Config) -> APIRouter:
         with db.session(config.db_path) as conn:
             need(conn, portfolio_id)
             return ratings(conn, portfolio_id)
+
+    @router.get("/{portfolio_id}/overlap")
+    def see_overlap(portfolio_id: int) -> dict:
+        with db.session(config.db_path) as conn:
+            need(conn, portfolio_id)
+            return overlap_view(conn, portfolio_id)
+
+    @router.post("/{portfolio_id}/overlap/try")
+    def see_try(portfolio_id: int, asked: TryRequest) -> dict:
+        """Only calculates: nothing is bought and nothing is saved."""
+        with db.session(config.db_path) as conn:
+            need(conn, portfolio_id)
+            return try_adding(conn, portfolio_id, asked.ticker, asked.amount, asked.new_money)
+
+    # Only when asked, because these two tell the SEC which funds and companies interest you.
+    @router.post("/{portfolio_id}/overlap/funds")
+    def open_funds(portfolio_id: int, asked: OpenRequest) -> dict:
+        with db.session(config.db_path) as conn:
+            need(conn, portfolio_id)
+            wanted = [asked.ticker] if asked.ticker else to_open(conn, portfolio_id)
+        problems = funds.open_many(config, wanted)
+        with db.session(config.db_path) as conn:
+            return {"problems": problems, "view": overlap_view(conn, portfolio_id)}
+
+    @router.post("/{portfolio_id}/overlap/industries")
+    def find_industries(portfolio_id: int) -> dict:
+        with db.session(config.db_path) as conn:
+            need(conn, portfolio_id)
+            wanted = to_look_up(conn, portfolio_id)
+        done = funds.load_industries(config, wanted) if wanted else 0
+        with db.session(config.db_path) as conn:
+            return {"done": done, "view": overlap_view(conn, portfolio_id)}
 
     @router.put("/{portfolio_id}")
     def change(portfolio_id: int, wanted: PortfolioChange) -> dict:

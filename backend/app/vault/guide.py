@@ -174,7 +174,8 @@ FEATURES = (
                   "Customers a company does not name stay unnamed.",
                   "It covers 12 AI and chip companies so far."],
         "use": "Open Connections and pick a company. Select a line to see why it exists. Switch to "
-               "Supply chain, Ecosystem or Dependency for a simpler view of the same facts.",
+               "Supply chain, Ecosystem or Dependency for a simpler view of the same facts, or to "
+               "Your portfolio for the companies you own.",
         "data": "Annual reports, read one at a time on 2026-12-26.",
         "how": "Each connection is stored with its document, date and the words to search for.",
         "updated": "Only when someone reads a newer report. Each line shows when it was checked.",
@@ -239,12 +240,36 @@ FEATURES = (
                    "press the button.",
         "read": "Start with the largest fall and ask if you could sit through it twice. Then look "
                 "at the largest company and sector.",
-        "limits": "Needs 60 trading days for most figures and a year for the two ratios. Almanac "
-                  "cannot see inside funds yet. Sectors are its own grouping. No tests for oil or "
-                  "inflation yet.",
+        "limits": "Needs 60 trading days for most figures and a year for the two ratios. Funds "
+                  "count as unknown until you open them under Same bet?. Sectors are its own "
+                  "grouping. No tests for oil or inflation yet.",
         "learn": ["same_deposits", "largest_fall", "volatility", "beta", "sharpe", "sortino",
                   "equal_holdings", "stress_test"],
         "code": "`backend/app/portfolio/`",
+    },
+    {
+        "id": "same-bet", "title": "Same-bet checker",
+        "what": "Shows when holdings that look different depend on the same companies.",
+        "brief": ["Opens your funds and counts each company once, however you hold it.",
+                  "Finds suppliers and customers that several of your companies share.",
+                  "Try adding a company or fund and see what changes. Nothing is saved."],
+        "use": "Open Portfolio, then Same bet?. Choose Look inside your funds once. Then look up "
+               "the industries. For the picture, open Connections and choose Your portfolio.",
+        "data": "Your holdings, the reports funds file with the SEC (form N-PORT), the SEC's "
+                "industry codes, and the connections map.",
+        "how": "Each fund's report lists its holdings by name. Almanac matches the names to the "
+               "SEC's list of companies, multiplies each by your share in the fund, and adds what "
+               "you hold directly.",
+        "updated": "Only when you press the buttons. They tell the SEC which funds and companies "
+                   "you look at, never your shares or amounts. Funds report once a quarter.",
+        "read": "Start with your largest companies, then the table of overlaps. A high overlap is "
+                "not wrong. It means the second fund adds less than you may think.",
+        "limits": "Fund lists are at least two months old. A name that fits two companies, or "
+                  "none, is counted apart. Funds inside funds and derivatives are not opened. The "
+                  "map covers few companies.",
+        "learn": ["look_through", "fund_overlap", "shared_dependency", "equal_holdings"],
+        "code": "`backend/app/portfolio/overlap.py`, `overlap_page.py`, `names.py` and "
+                "`backend/app/ingest/funds.py`",
     },
     {
         "id": "journal", "title": "Theses and journal",

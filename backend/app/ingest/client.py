@@ -114,11 +114,36 @@ def get_json(
     explain: Callable[[int], str | None] = lambda status: None,
 ):
     """Download one JSON document. Returns (data, bytes received)."""
+    headers = {"Accept": "application/json", **(headers or {})}
+    return _get(config, policy, url, headers, expected_bytes, explain, json.loads)
+
+
+def get_bytes(
+    config: Config,
+    policy: Policy,
+    url: str,
+    headers: dict[str, str] | None = None,
+    expected_bytes: int = 10 * MB,
+    explain: Callable[[int], str | None] = lambda status: None,
+) -> tuple[bytes, int]:
+    """Download one document as it is. Returns (document, bytes received)."""
+    return _get(config, policy, url, headers or {}, expected_bytes, explain, bytes)
+
+
+def _get[T](
+    config: Config,
+    policy: Policy,
+    url: str,
+    headers: dict[str, str],
+    expected_bytes: int,
+    explain: Callable[[int], str | None],
+    read: Callable[[bytes], T],
+) -> tuple[T, int]:
     parts = urlsplit(url)
     if parts.scheme != "https" or parts.netloc not in policy.hosts:
         raise SourceError(f"{policy.label} may not be reached at that address.")
     storage.require_space(config, expected_bytes)
-    headers = {"Accept-Encoding": "gzip", "Accept": "application/json", **(headers or {})}
+    headers = {"Accept-Encoding": "gzip", **headers}
     problem = "did not answer"
     for attempt in range(ATTEMPTS):
         reply = None
@@ -126,7 +151,7 @@ def get_json(
         try:
             reply = _send(url, headers, policy.max_bytes)
             if reply.status == 200:
-                return json.loads(_unpack(reply, policy.max_bytes)), len(reply.body)
+                return read(_unpack(reply, policy.max_bytes)), len(reply.body)
             problem = f"answered with error {reply.status}"
         except (OSError, HTTPException, zlib.error):
             problem = "could not be reached, or the connection dropped"

@@ -20,7 +20,7 @@ One Python process on this Mac serves the interface and a JSON API at `127.0.0.1
 | Logs | `backend/app/logs.py` | JSON, redacted, about 8 MB at most |
 | Market hours | `backend/app/market_hours.py` | Scheduled NYSE sessions |
 | Downloads | `backend/app/ingest/client.py` | The only way out to the internet: allowed hosts, speed limits, retries |
-| Sources | `ingest/sec.py`, `ingest/alpaca.py` | Turn each source's answer into rows |
+| Sources | `ingest/sec.py`, `ingest/funds.py`, `ingest/alpaca.py` | Turn each source's answer into rows |
 | Statements | `backend/app/fundamentals/` | Tags to statement lines, years and quarters |
 | Company page | `backend/app/companies.py`, `fundamentals/metrics.py` | Search, market value, ratios |
 | Valuation | `backend/app/valuation/` | `engine.py` is pure math; `company.py` picks a method and starting assumptions; `multiples.py` compares with the past |
@@ -31,6 +31,7 @@ One Python process on this Mac serves the interface and a JSON API at `127.0.0.1
 | Compare | `backend/app/compare/` | `statistics.py` is pure math; `movement.py` prices; `links.py` paths on the map; `pair.py` joins them |
 | Portfolio | `backend/app/portfolio/` | `ledger.py` and `returns.py` are pure math; `imports.py` reads broker files; `store.py` saves; `view.py` builds the page |
 | Portfolio risk | `backend/app/portfolio/` | `risk.py`, `stress.py`, `health.py` and `sectors.py` are pure rules and math; `risk_page.py` joins them with prices |
+| Same-bet checker | `backend/app/portfolio/` | `overlap.py` is pure math; `names.py` matches names in fund reports to listed companies; `overlap_page.py` joins them with the map |
 | Theses and journal | `backend/app/journal/` | `measures.py` holds the pure rules that judge an assumption; `thesis.py` saves versions and builds the page; `diary.py` keeps the journal |
 | Look backs and lessons | `backend/app/journal/` | `aftermath.py` holds the pure rules for what followed; `decisions.py` joins them with prices and keeps reviews; `lessons.py` keeps lessons |
 | Connections | `backend/app/connections/` | Checked relationships, walking the map, saved maps; `shapes.py` arranges them in other views |
@@ -57,6 +58,7 @@ One Python process on this Mac serves the interface and a JSON API at `127.0.0.1
 - In `transactions`, `amount` is the change in cash with its sign, fees included. Holdings and returns are replayed from it on request and never stored.
 - Every change to a portfolio is replayed before it is saved. An import preview does the real import and takes it back.
 - Risk, stress tests and health are worked out on request and never stored. Ratings beside holdings are kept in memory until their data or the day changes.
+- Each fund report is kept in `fund_reports` with its dates; a newer one is added beside it. Overlaps are worked out on request.
 - Prices you type are in `own_prices`, apart from downloaded ones. Imported files are not kept.
 - Theses, assumptions, reviews, journal entries, look backs, lessons, predictions and outcomes cannot be updated or deleted; the database refuses.
 - The status of an assumption is worked out on request from the statements and never stored. `known_to` holds the newest period known when it was written; only later ones count.

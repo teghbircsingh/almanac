@@ -100,7 +100,7 @@ function AboutEntity(props: {
   links: Connection[];
   onPick: (pick: Pick) => void;
   onCenter: (key: string) => void;
-  onToggle: (key: string) => void;
+  onToggle?: (key: string) => void;
 }) {
   const { map, id } = props;
   const e = map.nodes.find((n) => n.key === id);
@@ -115,8 +115,8 @@ function AboutEntity(props: {
         {id !== map.center && e.kind !== "undisclosed" && (
           <Button onClick={() => props.onCenter(id)}>Center the map here</Button>
         )}
-        {id !== map.center && (e.open || e.hidden > 0) && (
-          <Button tone="quiet" onClick={() => props.onToggle(id)}>
+        {props.onToggle && id !== map.center && (e.open || e.hidden > 0) && (
+          <Button tone="quiet" onClick={() => props.onToggle?.(id)}>
             {e.open ? "Close its connections" : `Show ${e.hidden} more`}
           </Button>
         )}
@@ -162,7 +162,7 @@ export function Panel(props: {
   onClose: () => void;
   onPick: (pick: Pick) => void;
   onCenter: (key: string) => void;
-  onToggle: (key: string) => void;
+  onToggle?: (key: string) => void;
 }) {
   const { pick, map } = props;
   const heading = useRef<HTMLHeadingElement>(null);

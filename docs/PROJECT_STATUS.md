@@ -9,13 +9,13 @@ tags:
 ---
 # Development command center
 
-**Now:** M4D is built. Research has a paper watchlist of companies you passed on, look backs at your decisions, and lessons.
-**Next:** M4E, the same-bet checker. M4 is split into five parts in the [roadmap](TASKS.md).
+**Now:** M4E is built, and with it all of M4. Portfolio has a same-bet checker that looks inside funds, and Connections can show your portfolio.
+**Next:** M5, discovery and screens. Split it into parts first, in the [roadmap](TASKS.md).
 
 ## At a glance
 | Works | Placeholder only | Not started |
 |---|---|---|
-| Start, stop, crash recovery | Discover, Markets | Same-bet checker (M4E) |
+| Start, stop, crash recovery | Discover, Markets | Discovery and screens (M5) |
 | Database, backups, restore | Options | Macro and alternative data; AI features |
 | Storage guard, logs, web protections | | |
 | Home, Settings, Design system | | |
@@ -37,15 +37,16 @@ tags:
 | Theses with assumptions checked against reports, journal | | |
 | Saved valuation assumptions | | |
 | Paper watchlist, look backs beside the market, lessons | | |
+| Same-bet checker, a look inside funds, your portfolio on the map | | |
 
 - **Tests:** see [Test results](TEST_RESULTS.md)
 - **Open problems:** see [Issues](ISSUES.md)
 - **Blocked:** nothing.
 
 ## Next exact task
-**M4E:** same-bet checker, using the checklist in the [roadmap](TASKS.md). Holdings come from `backend/app/portfolio/view.py`, sectors from `portfolio/sectors.py`, and customers, suppliers and competitors from `backend/app/connections/`. The map covers 12 researched companies, so a missing link must read as "not known". Check first whether a free and permitted source shows what funds hold.
+**M5:** discovery, question-based screens, filing changes, alternative data, What Changed and Mark as reviewed. It is large, so first split it into parts in the [roadmap](TASKS.md), then build only the first. Question-based screens need a saved summary of many companies, and the requirements are sections 12 and 16 of [VISUAL_SPEC](specs/VISUAL_SPEC.md) plus the discovery part of [ORIGINAL_SPEC](specs/ORIGINAL_SPEC.md).
 
-**You can help by** adding one company you really passed on, under Research, Paper watchlist. Also by writing one real thesis under Research and saying which questions feel useless. Then press Get latest prices there: it also downloads the market fund, which has never run with your real keys. Importing a real broker file helps too: say in words which rows look wrong, and do not paste account details into a chat.
+**You can help by** opening a real fund: add your contact email in Settings, then press Look inside your funds under Portfolio, Same bet?. The download has never run against the real SEC. Also by adding one company you really passed on, under Research, Paper watchlist. Also by writing one real thesis under Research and saying which questions feel useless. Then press Get latest prices there: it also downloads the market fund, which has never run with your real keys. Importing a real broker file helps too: say in words which rows look wrong, and do not paste account details into a chat.
 
 **When a feature changes,** also change its entry in `backend/app/vault/guide.py`, which becomes its App Guide note. New kinds of notes are added in `backend/app/vault/plan.py`.
 

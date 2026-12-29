@@ -165,22 +165,25 @@ type Props = {
   nodes: MapEntity[];
   links: Connection[];
   narrow: boolean;
-  full: boolean;
+  full?: boolean;
   spots: Record<string, Spot>;
   pick: Pick;
   onPick: (pick: Pick | ((now: Pick) => Pick)) => void;
   onMove: (spots: Record<string, Spot>) => void;
   onResetSpots: () => void;
   onToggle: (key: string) => void;
-  onFull: () => void;
+  onFull?: () => void;
+  /** Places and a line of text for each card, for maps without a company in the middle. */
+  layout?: Record<string, Spot>;
+  about?: Record<string, string>;
 };
 
 function Flow(props: Props) {
-  const { map, narrow, pick, full } = props;
+  const { map, narrow, pick, full = false } = props;
   const flow = useReactFlow();
   const frame = useRef<HTMLDivElement>(null);
   const size = sizes(narrow);
-  const automatic = useMemo(() => place(map, narrow), [map, narrow]);
+  const automatic = useMemo(() => props.layout ?? place(map, narrow), [props.layout, map, narrow]);
   const spot = (key: string) => props.spots[key] ?? automatic[key] ?? { x: 0, y: 0 };
 
   // Choosing something fades whatever is not connected to it.
@@ -192,7 +195,7 @@ function Flow(props: Props) {
   if (pick?.kind === "node") near.add(`@${pick.key}`);
 
   const nodes: Node<CardData>[] = props.nodes.map((e) => {
-    const role = rolesOf(map, props.links, e.key);
+    const role = props.about?.[e.key] ?? rolesOf(map, props.links, e.key);
     const parent = map.nodes.find((n) => n.key === e.parent);
     const amount = props.links.find(
       (l) => l.amount?.is_share && [l.from, l.to].includes(e.key) && [l.from, l.to].includes(e.parent ?? ""),
@@ -204,17 +207,22 @@ function Flow(props: Props) {
       position: { x: at.x - size.w / 2, y: at.y - size.h / 2 },
       width: size.w,
       height: size.h,
+      // Given, not measured: a redraw at the wrong moment would lose the measurement and every line.
+      handles: [
+        { type: "source", position: Position.Right, x: size.w, y: size.h / 2, width: 1, height: 1 },
+        { type: "target", position: Position.Left, x: 0, y: size.h / 2, width: 1, height: 1 },
+      ],
       selected: pick?.kind === "node" && pick.key === e.key,
       ariaLabel: [
         e.name,
-        role && `${role} (${parent?.name})`,
+        role && (parent ? `${role} (${parent.name})` : role),
         amount && amountText(amount),
         e.hidden > 0 && `${e.hidden} more not shown`,
       ].filter(Boolean).join(". "),
       data: {
         entity: e,
         center: e.key === map.center,
-        role: e.distance > 1 ? `${role} · ${parent?.name}` : role,
+        role: parent && e.distance > 1 ? `${role} · ${parent?.name}` : role,
         share: amount ? `${amount.amount}% of ${amount.amount_of?.replace(/^.*?'s /, "")}` : "",
         faded: !!pick && !near.has(`@${e.key}`),
         onToggle: () => props.onToggle(e.key),
@@ -358,9 +366,9 @@ function Flow(props: Props) {
         {Object.keys(props.spots).length > 0 && (
           <Tool label="Put cards back in place" onClick={props.onResetSpots}><RotateCcw size={18} aria-hidden /></Tool>
         )}
-        <Tool label={full ? "Leave full screen" : "Full screen"} pressed={full} onClick={props.onFull}>
+        {props.onFull && <Tool label={full ? "Leave full screen" : "Full screen"} pressed={full} onClick={props.onFull}>
           {full ? <Minimize2 size={18} aria-hidden /> : <Maximize2 size={18} aria-hidden />}
-        </Tool>
+        </Tool>}
       </div>
     </div>
   );

@@ -621,15 +621,37 @@ ENTRIES = (
           "Groups of companies in a similar business.",
           "Companies in one sector often suffer at the same time, so ten of them can act like "
           "one.",
-          "The SEC gives each company one code, and large companies do many things. Funds are not "
-          "opened up yet.",
-          related=("equal_holdings", "correlation")),
+          "The SEC gives each company one code, and large companies do many things. Funds count "
+          "here as unknown; the Same bet? tab opens them.",
+          related=("equal_holdings", "correlation", "look_through")),
     Entry("equal_holdings", "Equal holdings", "idea",
           "How many holdings of the same size would be spread as widely as yours.",
           "Twenty holdings are not a wide spread if one of them is 80% of the money.",
           "It counts names, not businesses. Five chip makers count as five.",
           "1 ÷ the sum of each holding's share of the total, squared",
-          ("sector_split", "correlation")),
+          ("sector_split", "correlation", "look_through")),
+    Entry("look_through", "Looking inside funds", "idea",
+          "Counting the companies your funds own as if you held them yourself.",
+          "Two funds and three shares can look like five holdings and still be mostly the same "
+          "few companies.",
+          "Funds publish their list about 60 days after each quarter, so it is always a little "
+          "old. Some names cannot be matched with certainty and are counted apart.",
+          "Direct share + (share in each fund × the company's part of that fund)",
+          ("fund_overlap", "equal_holdings", "sector_split")),
+    Entry("fund_overlap", "Overlap between holdings", "idea",
+          "How much of two holdings is invested in the same companies.",
+          "Two funds with an overlap of 80% are nearly one fund with two names.",
+          "A low overlap does not make them independent. Two funds with different chip makers "
+          "share none, and still depend on the same demand.",
+          "For each company in both, the smaller of its two shares, added up",
+          ("look_through", "shared_dependency", "correlation")),
+    Entry("shared_dependency", "Shared customers and suppliers", "idea",
+          "One outside company that several of your companies need, as a supplier or a customer.",
+          "If it stumbles, several of your holdings can suffer at once, even with different names "
+          "and products.",
+          "Only relationships found in a filing are shown, for a small group of chip and AI "
+          "companies. No line means not known, not safe.",
+          related=("fund_overlap", "look_through", "correlation")),
     Entry("currency_exposure", "Currency exposure", "idea",
           "How much of your money depends on currencies other than your own.",
           "A share priced in dollars can still fall because the company earns in a currency that "

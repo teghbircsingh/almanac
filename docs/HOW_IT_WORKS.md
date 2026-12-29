@@ -130,6 +130,12 @@ Passing tests prove only what they check. The first restore bug passed every tes
 
 **Stress test.** A sum, not a forecast: if this fell by that much, what would I lose? Do it before a fall, while you are calm.
 
+**Looking inside a fund.** If half your money is in a fund and the fund has 8% in Apple, then 4% of your money is in Apple. Add the Apple shares you own yourself, and you see what you really depend on.
+
+**Fund overlap.** Take each company that two funds share, keep the smaller of its two shares, and add them up. At 80%, the second fund is mostly a copy of the first.
+
+**Shared dependency.** Two companies can differ in everything and still need the same supplier. If that supplier stops, both suffer.
+
 **First in, first out (FIFO).** When you sell some shares, the oldest are counted as sold. This decides how much of your gain is realized.
 
 **Thesis.** Your reason to own a share, or not to, written before you know the result. A useful one says what would prove it wrong.

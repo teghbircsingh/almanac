@@ -13,6 +13,7 @@ import { EntryDialog } from "../portfolio/EntryDialog";
 import { ImportFile } from "../portfolio/ImportFile";
 import { Overview } from "../portfolio/Overview";
 import { Risk } from "../portfolio/Risk";
+import { SameBet } from "../portfolio/SameBet";
 import { KINDS } from "../portfolio/words";
 
 const INTRO = "What you own and how it's doing. Your shares and amounts stay on this Mac.";
@@ -113,7 +114,7 @@ function Edit(props: { saved: Saved; onClose: () => void; onChanged: () => void;
   );
 }
 
-type Tab = "overview" | "risk" | "entries" | "import";
+type Tab = "overview" | "risk" | "same" | "entries" | "import";
 
 function One({ id, onListChanged, onDeleted }: { id: number; onListChanged: () => void; onDeleted: () => void }) {
   const { data, error, reload, setData } = useApi<PortfolioView>(`portfolios/${id}`);
@@ -160,8 +161,8 @@ function One({ id, onListChanged, onDeleted }: { id: number; onListChanged: () =
         <Button tone="quiet" onClick={() => setDialog("edit")}>Settings</Button>
       </div>
       {error && <Problem message={error} onRetry={reload} />}
-      <Toggle label="Section" value={tab} options={[["overview", "Overview"], ["risk", "Risk and market"], ["entries", "Entries"], ["import", "Import a file"]]} onChange={setTab} />
-      {(tab === "overview" || tab === "risk") &&
+      <Toggle label="Section" value={tab} options={[["overview", "Overview"], ["risk", "Risk and market"], ["same", "Same bet?"], ["entries", "Entries"], ["import", "Import a file"]]} onChange={setTab} />
+      {(tab === "overview" || tab === "risk" || tab === "same") &&
         (empty ? (
           <EmptyState icon={ChartPie} title="Nothing entered yet">
             <p>Start with a deposit and a purchase, or import a file from your broker. Nothing you enter leaves this Mac.</p>
@@ -172,6 +173,8 @@ function One({ id, onListChanged, onDeleted }: { id: number; onListChanged: () =
             <p role="alert">{data.problem}</p>
             <div className="mt-4"><Button tone="quiet" onClick={() => setTab("entries")}>See the entries</Button></div>
           </Card>
+        ) : tab === "same" ? (
+          <SameBet portfolio={id} tracksCash={data.portfolio.tracks_cash} onOpened={risk.reload} />
         ) : tab === "risk" ? (
           risk.error ? (
             <Problem message={risk.error} onRetry={risk.reload} />

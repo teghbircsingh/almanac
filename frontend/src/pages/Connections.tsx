@@ -15,24 +15,14 @@ import { Button, Card, Loading, Page, Problem } from "../components/ui";
 import { calendarDate } from "../format";
 import { Graph, type Pick } from "../connections/Graph";
 import { type Filters, visible } from "../connections/layout";
+import { useNarrow } from "../connections/narrow";
 import { Panel } from "../connections/Panel";
 import { Shapes, VIEWS, type View } from "../connections/Shapes";
 import { ConnectionTable } from "../connections/Table";
+import { PortfolioMap } from "../connections/PortfolioMap";
 
 const START = "nvda";
 const NO_FILTERS: Filters = { hidden_types: [], direct_only: false, show_ended: true, sector: "", country: "" };
-
-function useNarrow() {
-  const query = "(max-width: 767px)";
-  const [narrow, setNarrow] = useState(() => !!window.matchMedia?.(query).matches);
-  useEffect(() => {
-    const media = window.matchMedia?.(query);
-    const update = () => setNarrow(media.matches);
-    media?.addEventListener("change", update);
-    return () => media?.removeEventListener("change", update);
-  }, []);
-  return narrow;
-}
 
 /** While the map fills the screen, nothing behind it can be reached by keyboard. */
 function useOnlyThis(box: React.RefObject<HTMLElement | null>, on: boolean) {
@@ -263,7 +253,7 @@ export function Connections() {
     setOpened([]);
     setSpots({});
     setPick(null);
-    place(key);
+    place(key, view === "portfolio" ? "network" : view);
   }
   function toggle(key: string) {
     setOpened((now) => (now.includes(key) ? now.filter((k) => k !== key) : [...now, key]));
@@ -293,7 +283,8 @@ export function Connections() {
         {directory.error && !directory.data && <Problem message={directory.error} onRetry={directory.reload} />}
         {directory.data && <Search directory={directory.data} onChoose={goTo} />}
         <Toggle label="How to show the connections" value={view} options={VIEWS} onChange={(v) => place(center, v)} />
-        {view !== "network" && (
+        {view === "portfolio" && <PortfolioMap onCenter={goTo} />}
+        {view !== "network" && view !== "portfolio" && (
           <Shapes key={`${center} ${view}`} center={center} view={view} checkedOn={directory.data?.checked_on} onCenter={goTo} />
         )}
         {view === "network" && loaded.error && !(map && map.center === center) && (

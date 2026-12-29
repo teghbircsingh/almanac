@@ -105,6 +105,36 @@ export function place(map: ConnectionMap, narrow: boolean): Record<string, Spot>
   return spots;
 }
 
+/** Your companies in the middle, shared suppliers on the left, shared customers on the right. */
+export function placeHeld(map: ConnectionMap, narrow: boolean): Record<string, Spot> {
+  const size = sizes(narrow);
+  const down = size.h + GAP;
+  const spots: Record<string, Spot> = {};
+  const held = map.nodes.filter((n) => n.distance === 0);
+  const own = new Set(held.map((n) => n.key));
+  const partners = map.nodes.filter((n) => n.distance > 0);
+  const supplies = (key: string) => map.links.some((l) => l.from === key && own.has(l.to) && !l.two_way);
+  const [left, right] = [partners.filter((n) => supplies(n.key)), partners.filter((n) => !supplies(n.key))];
+  if (narrow) {
+    const rows = [left, held, right].flatMap((group) => chunk(group, 2));
+    rows.forEach((pair, row) =>
+      pair.forEach((n, i) => {
+        spots[n.key] = { x: (i - 0.5) * (size.w + 28), y: spread(row, rows.length, down) };
+      }),
+    );
+    return spots;
+  }
+  const columns = [...chunk(left, 5).reverse(), ...chunk(held, 5), ...chunk(right, 5)];
+  columns.forEach((column, c) => {
+    // Neighboring columns are half a step apart, so lines pass between the cards.
+    const step = c % 2 ? down / 4 : -down / 4;
+    column.forEach((n, i) => {
+      spots[n.key] = { x: spread(c, columns.length, size.w + 80), y: spread(i, column.length, down * 1.15) + step };
+    });
+  });
+  return spots;
+}
+
 /** Where a line from the middle of a card leaves the card. */
 export function border(from: Spot, to: Spot, size: Size): Spot {
   const [dx, dy] = [to.x - from.x, to.y - from.y];

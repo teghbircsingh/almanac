@@ -11,7 +11,7 @@ from ..companies import files_abroad
 from ..compare.statistics import aligned_returns, correlation
 from ..ingest.alpaca import MARKET_FUND, market_fund
 from ..journal.thesis import holdings_check
-from . import risk, store
+from . import overlap_page, risk, store
 from .health import NOT_COVERED, health, ratings_check, unusual_move, urgent_first
 from .returns import ReturnError
 from .sectors import SECTORS
@@ -274,7 +274,8 @@ def risk_view(conn: sqlite3.Connection, portfolio_id: int) -> dict:
             "equal_holdings": risk.equal_holdings([h["value"] for h in holdings]),
             "correlation": _together(assets),
         }  # fmt: skip
-        checks = health(holdings, exposure, measured, [], cash and cash / value, unusual)
+        checks = health(holdings, exposure, measured, [], cash and cash / value, unusual,
+                        overlap_page.summary(overlap_page.look(conn, holdings)))  # fmt: skip
     if reasons := holdings_check(conn, holdings):
         checks = urgent_first([*checks, reasons])
     return {
@@ -300,8 +301,12 @@ def stress_view(conn: sqlite3.Connection, portfolio_id: int, market: float,
         return {**empty, "missing": "There are no priced holdings to test yet."}
     seen, fund, _, assets, _ = loaded
     value = seen["totals"]["value"]
-    known = [s for s in SECTORS if any(a.sector == s for a in assets)]
-    weights = {s: sum(a.value for a in assets if a.sector == s) for s in known}
+    if value and value > 0:
+        inside = overlap_page.summary(overlap_page.look(conn, seen["holdings"]))["inside"]
+        for a in assets:
+            a.inside = inside.get(a.ticker)
+    known = [s for s in SECTORS if any(a.share_in(s) for a in assets)]
+    weights = {s: sum(a.value * a.share_in(s) for a in assets) for s in known}
     if sector not in known:
         sector = max(known, key=weights.get) if known else None
     if security not in {a.security_id for a in assets}:

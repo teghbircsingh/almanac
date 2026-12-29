@@ -229,7 +229,7 @@ function Owned({ e }: { e: Exposure }) {
           </div>
         </div>
       </div>
-      <p className="mt-4 text-sm text-muted">Sectors are Almanac's own groups, made from the SEC's industry codes. “Not known” means a fund, or a company you have not downloaded.</p>
+      <p className="mt-4 text-sm text-muted">Sectors are Almanac's own groups, made from the SEC's industry codes. “Not known” means a fund, or a company you have not downloaded. The Same bet? tab opens your funds.</p>
     </Card>
   );
 }

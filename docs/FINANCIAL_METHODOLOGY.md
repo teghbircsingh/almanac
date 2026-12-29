@@ -149,6 +149,17 @@ Code: `backend/app/outlook.py`. The cut-offs are judgment, set before the test o
 - **Stress tests:** value × fall, added up. Market fall: beta of each holding over the past year × the fall, never below −100%. Without 60 shared days, beta is taken as 1 and marked as a guess. Past falls run between the S&P 500's closing highs and lows: 2020-02-19 to 2020-03-23, 2022-01-03 to 2022-10-12, 2025-02-19 to 2025-04-08.
 - **Health limits:** one company 20%, one sector 40%, unknown 25%, cash 25%, fewer than 5 equal holdings, average correlation 0.6, beta 1.3, 10% below the high, a daily move over 3 times the usual of the last 60 days.
 
+## Same-bet checker
+- **Company share:** what you hold directly, plus for each fund your share in it × the company's percent of the fund. Percentages come from form N-PORT; what is missing to 100% counts as cash inside the fund. Short positions count as negative.
+- **Overlap of two holdings:** for each company in both, the smaller of the two shares, added up. A single share counts as 100% of its own company.
+- **Equal companies:** 1 ÷ sum of squared shares, with your own cash left out. Unavailable while a holding is unopened, or when over 1% of a fund is in other funds.
+- **Held twice:** companies that reach you through more than one holding. The health check watches above 10%.
+- **Sectors:** as under Portfolio risk, for companies inside funds too. What is unknown is shown as unknown.
+- **Theme:** companies on the connections map, which is one group: AI chips and data centers.
+- **Shared partner:** a supplier or customer of at least two of your companies, from connections with a document. Ended ones do not count.
+- **Trying a purchase:** all shares are scaled to the new total, or cash pays for it. More concentrated: fewer equal companies by over 1%, or the largest known sector up by over 1 point, while the other does not improve. Less: the reverse. If they disagree, the verdict is mixed.
+- **Stress test for one sector:** a fund falls by its known part in that sector × the fall.
+
 ## Testing an assumption
 - **What counts:** periods that ended after the newest period known when the assumption was written.
 - **At least, at most:** the reported value against your level. Equal counts as held.

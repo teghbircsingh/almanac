@@ -3,7 +3,7 @@ title: Connections and visual learning
 note_type: design
 status: active
 created: 2026-12-26
-updated: 2026-12-27
+updated: 2026-12-28
 tags:
   - development
 ---
@@ -81,7 +81,7 @@ The first set is a small, hand-checked group from AI and semiconductors. Each co
 | Network, with a table beside it | M3A |
 | Two companies compared: path, correlation, differences | M3C ✓ |
 | Supply chain, ecosystem, dependency | M3C ✓ |
-| Your portfolio | M4E |
+| Your portfolio: companies you hold, also through funds, and the partners they share | M4E ✓ |
 | What happens if, Follow the money | M7 |
 
 ## What free data cannot do
@@ -91,7 +91,7 @@ The first set is a small, hand-checked group from AI and semiconductors. Each co
 | Money flowing between companies | Amounts are rarely disclosed, so most flows are shown without numbers |
 | Units sold, customer numbers, prices per unit | Not in the SEC data feed; some can be read in filings by hand |
 | News, and what the market expected before an event | No free licensed source. We use filings and official releases |
-| Look-through of funds | Funds file holdings with the SEC, with a delay. Not tested yet |
+| Fresh look inside funds | Funds file their holdings with the SEC once a quarter, about 60 days later |
 | Company logos | Trademark rules vary, so ticker badges are used |
 
 ## M3A is done when

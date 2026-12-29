@@ -35,6 +35,12 @@ class Asset:
     beta: float | None = None
     beta_days: int = 0
     beta_range: tuple[float, float] | None = field(default=None)
+    inside: dict[str, float] | None = None  # for an opened fund, the known share of each sector
+
+    def share_in(self, sector: str) -> float:
+        if self.inside is not None:
+            return self.inside.get(sector, 0.0)
+        return float(self.sector == sector)
 
 
 def measure_beta(asset: Asset, fund: Sequence[tuple[str, float]]) -> None:
@@ -90,13 +96,20 @@ def scenarios(assets: Sequence[Asset], total: float, fund: Sequence[tuple[str, f
         assets, total, lambda a: _like_market(a, -market),
     )]  # fmt: skip
     if sector:
+
+        def in_sector(a: Asset) -> tuple[float, str]:
+            share = a.share_in(sector)
+            if a.inside is not None:
+                return -sector_fall * share, f"{share:.0%} of this fund is known to be in it"
+            if share:
+                return -sector_fall, "In this sector"
+            return 0.0, a.sector or "Not known to be in this sector"
+
         out.append(_scenario(
             "sector", f"{sector} falls {sector_fall:.0%}",
-            "Only the holdings Almanac puts in this sector fall. Funds that own the same "
-            "companies would fall too, but Almanac cannot see inside them yet.",
-            assets, total,
-            lambda a: (-sector_fall, "In this sector") if a.sector == sector
-            else (0.0, "Not known to be in this sector" if a.sector is None else a.sector),
+            "Only what Almanac puts in this sector falls. Funds count for the part it knows, "
+            "once you open them under Same bet?.",
+            assets, total, in_sector,
         ))  # fmt: skip
     if hit := next((a for a in assets if a.security_id == security), None):
         out.append(_scenario(

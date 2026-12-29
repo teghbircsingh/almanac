@@ -8,10 +8,8 @@ from statistics import stdev
 LARGE_COMPANY, LARGE_SECTOR, HIDDEN = 0.20, 0.40, 0.25
 MUCH_CASH, FEW_HOLDINGS, ALIKE = 0.25, 5, 0.6
 BIG_BETA, BELOW_HIGH, UNUSUAL, USUAL_DAYS = 1.3, -0.10, 3, 60
-NOT_COVERED = (
-    "Upcoming events, such as earnings dates: planned with the calendar.",
-    "The same company held twice, directly and inside a fund: planned with the same-bet checker.",
-)
+MUCH_TWICE = 0.10
+NOT_COVERED = ("Upcoming events, such as earnings dates: planned with the calendar.",)
 
 
 def _check(name: str, title: str, watch: bool | None, text: str, rule: str) -> dict:
@@ -56,8 +54,12 @@ def ratings_check(rated: list[dict]) -> dict | None:
 
 
 def health(holdings: list[dict], exposure: dict, risk: dict, missing: list[str],
-           cash: float | None, unusual: list[dict]) -> list[dict]:  # fmt: skip
-    """`holdings` have weights; `unusual` lists holdings whose latest move stands out."""
+           cash: float | None, unusual: list[dict], inside: dict | None = None,
+           ) -> list[dict]:  # fmt: skip
+    """`holdings` have weights; `unusual` lists holdings whose latest move stands out.
+
+    `inside` is what the same-bet checker found. Once a fund is open, its companies count too.
+    """
     limit = f"Watch when one holding is over {LARGE_COMPANY:.0%}."
     if missing:
         have = "has" if len(missing) == 1 else "have"
@@ -65,9 +67,24 @@ def health(holdings: list[dict], exposure: dict, risk: dict, missing: list[str],
         return [_check("prices", "Is everything priced?", None, text,
                        "Shares of the total need a price for every holding.")]  # fmt: skip
     out = []
+    opened = inside is not None and inside["opened"]
     companies = [h for h in holdings if h["sector"]]
-    other = [h for h in holdings if not h["sector"]]
-    if companies:
+    other = [h for h in holdings if (h["ticker"] in inside["closed"] if inside else
+                                     not h["sector"])]  # fmt: skip
+    if opened and inside["top"]:
+        top = inside["top"]
+        out.append(_check(
+            "company", "Does one company decide a lot?", top["weight"] > LARGE_COMPANY,
+            f"Counting what your funds hold, your largest company, {top['name']}, is "
+            f"{_pct(top['weight'])} of the total. If it halved, you would lose "
+            f"{_pct(top['weight'] / 2)}.", limit))  # fmt: skip
+        if first := inside["sector"]:
+            out.append(_check(
+                "sector", "Does one sector decide a lot?", first["weight"] > LARGE_SECTOR,
+                f"Counting what your funds hold, your largest known sector, {first['name']}, is at "
+                f"least {_pct(first['weight'])} of the total.",
+                f"Watch when one sector is over {LARGE_SECTOR:.0%}."))  # fmt: skip
+    elif companies:
         top = max(companies, key=lambda h: h["weight"])
         out.append(_check(
             "company", "Does one company decide a lot?", top["weight"] > LARGE_COMPANY,
@@ -83,15 +100,31 @@ def health(holdings: list[dict], exposure: dict, risk: dict, missing: list[str],
         "hidden", "Can Almanac see what you own?", hidden > HIDDEN,
         f"{_pct(hidden)} is in {', '.join(h['ticker'] for h in other)}. Each is a fund, or a "
         "company you have not downloaded. A fund may be widely spread, or hold the companies you "
-        "already own." if other else "Yes. Every holding is a company you have downloaded.",
+        "already own. Open them under Same bet?." if other else
+        "Yes. Every holding is a known company or a fund whose report you opened." if opened else
+        "Yes. Every holding is a known company.",
         f"Watch when more than {HIDDEN:.0%} is unknown."))  # fmt: skip
-    equal = exposure["equal_holdings"]
+    if inside is not None:
+        twice = sum(t["weight"] for t in inside["twice"])
+        names = ", ".join(f"{t['name']} ({' and '.join(t['tickers'][:3])})"
+                          for t in inside["twice"][:3])  # fmt: skip
+        out.append(_check(
+            "twice", "Do you own the same company twice?",
+            True if twice > MUCH_TWICE else None if other else False,
+            f"{_pct(twice)} of the total is in companies you hold in more than one way, such as "
+            f"{names}." if inside["twice"] else
+            f"Unknown until you open {', '.join(h['ticker'] for h in other)}." if other else
+            "No company appears in two of your holdings.",
+            f"Watch above {MUCH_TWICE:.0%}. It means less spread than the number of holdings "
+            "suggests."))  # fmt: skip
+    equal = inside["equal"] if opened else exposure["equal_holdings"]
+    count = "Your holdings, funds included," if opened else f"Your {len(holdings)} holdings"
     out.append(_check(
         "spread", "Is it spread out?", equal < FEW_HOLDINGS if equal and not other else None,
-        "This cannot be judged while a holding may be a fund with many companies inside."
-        if other else f"Your {len(holdings)} holdings are spread about as well as "
-        f"{equal:.1f} equal ones.",
-        f"Watch below {FEW_HOLDINGS} equal holdings. Not judged with funds."))  # fmt: skip
+        "This cannot be judged while something you hold is not opened, or holds no shares."
+        if other or not equal else f"{count} are spread about as well as {equal:.1f} equal "
+        f"{'companies' if opened else 'ones'}.",
+        f"Watch below {FEW_HOLDINGS}. Not judged while a fund is not opened."))  # fmt: skip
     average = exposure["correlation"]["average"]
     out.append(_check(
         "alike", "Do your holdings move together?", None if average is None else average > ALIKE,
