@@ -79,7 +79,7 @@ tags:
 | 68 | After a spin-off, a share's later result looks worse than it was (see 34) | Medium | `journal/aftermath.py` | Open; the page says so when it happened |
 | 69 | The market fund holds 500 large US companies, so it is a rough yardstick for small or foreign ones | Low | `journal/aftermath.py` | Accepted; the help text says so |
 | 70 | Almanac does not remind you outside the Research page when a decision is ready for a look back | Low | `research/Watchlist.tsx` | Open; reminders fit with the briefs in M7 |
-| 71 | Downloading fund reports has been tested only with stand-in answers. The layout was compared with real reports read in a browser | Medium | `ingest/funds.py` | Open; press Look inside your funds to try it |
+| 71 | Downloading was tried for real with one fund, SPY, which uses a company number. Funds found by their fund number, the usual kind, and the industry lookup have run only with stand-in answers | Low | `ingest/funds.py` | Open; press Look inside your funds to try it |
 | 72 | Fund lists are 2 to 5 months old, because funds publish one month per quarter, about 60 days later | Low | SEC data | Accepted; each list shows its dates |
 | 73 | Fund reports give names, not tickers. Names that fit no listed company, or two, are counted apart, so an overlap can be missed. Foreign companies are missed most | Medium | `portfolio/names.py` | Accepted; the page marks unmatched names |
 | 74 | Funds inside funds are not opened, and swaps and futures are only named. A leveraged fund looks calmer than it is | Medium | `portfolio/overlap.py` | Open; the page says so |

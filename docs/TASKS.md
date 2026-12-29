@@ -57,7 +57,7 @@ Section numbers are from [VISUAL_SPEC](specs/VISUAL_SPEC.md).
 | Status | Features |
 |---|---|
 | Verified (tests, and used in the running app) | Start and stop, Home, Settings, backup and restore, phone layout, SEC company download, statement mapping, price download, adjusted prices, Keychain storage, company search, company page, price chart, figure sources, metric help, valuation, price against its own past, research summary, DCF calculator, connections map, saved maps, metric warnings, outlook ratings, Obsidian vault, money flow, driver tree, company comparison, correlation, other map views, portfolio entries, CSV import, holdings and returns, portfolio risk, stress tests, health checks, Home portfolio card, theses and assumptions, journal, saved valuations, paper watchlist, look backs, lessons, same-bet checker, trying a company, portfolio on the map |
-| Tested (automated only) | Downloading fund reports and industries, market fund and portfolio price downloads, your own prices, storage guard, log redaction, crash recovery, append-only history, web protections |
+| Tested (automated only) | Downloading industries, market fund and portfolio price downloads, your own prices, storage guard, log redaction, crash recovery, append-only history, web protections |
 | Implemented, waiting for data | Table for predictions. The `watchlist` table waits for companies you follow (M5) |
 | In progress | Nothing |
 | Planned | Everything in M5 to M9 |
@@ -171,7 +171,7 @@ Not yet tried: Get latest prices for a decision with a real account. It needs yo
 - [x] Portfolio view on the Connections map
 - [x] Try adding a company and see the change
 
-Not yet tried: downloading a fund's report from inside the app. It needs your contact email.
+Tried for real with one fund, SPY. Not yet tried: other funds, and looking up industries.
 
 Moved out: sensitivity to interest rates and raw materials (M7); company size and other factors, and sales by country (no milestone yet); options positions (M6), with the options page.
 

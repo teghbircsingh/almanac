@@ -24,13 +24,15 @@ tags:
 | Reading fund reports | Short positions, funds inside funds, missing sizes, damaged files, corrections filed later |
 | Nothing invented | An unopened fund stays "not opened", and the verdict then says it cannot be judged |
 
-**Real data:** the layouts of real reports from six funds were read in a browser. The newest one of the S&P 500 fund SPY has 504 rows that add up to 99.97%. An excerpt of it went through the app's reader correctly.
+**Real data:** the layouts of real reports from six funds were read in a browser. The newest one of the S&P 500 fund SPY has 504 rows that add up to 99.97%. With the user's permission to use their contact email, the app then downloaded it itself, in under a second: all 503 names and percentages are identical to the original. 494 of the names match a listed company. The 9 others, such as US Bancorp and Warner Bros, are 0.5% of the fund.
 
 **Used in the running app (a throwaway database):** two made-up funds beside made-up holdings. The overlap of 28.2% and several company shares were checked by hand. Also trying a purchase, opening the document behind a shared supplier, and the portfolio map. At 1211 pixels and phone width. No browser errors, apart from two refused test entries of ours.
 
 **Found by using it, then fixed:** the map opened without lines, the ordinary one too. One sentence sounded as if you owned 8.6% of TSMC itself.
 
-**Not tested:** downloading a fund report or industries from inside the app, because that sends the user's email to the SEC. Safari and screen readers.
+**Also seen:** the first try was refused because this Mac had about 5 GB free, which is the app's limit for downloads. The guard worked as intended.
+
+**Not tested:** downloading other funds, and looking up industries. Safari and screen readers.
 
 ## 2026-12-28, M4D paper watchlist and lessons: all passing
 | Check | Result |
